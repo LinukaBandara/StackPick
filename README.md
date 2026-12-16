@@ -3,6 +3,8 @@
 Honest, budget-focused software comparisons for freelancers and small teams. Next.js 14
 (App Router) + TypeScript + Tailwind CSS.
 
+[Browse StackPick](https://www.stackpick.tech/) · [Explore the comparison routes](app/best/) · [Software directory data](lib/software.ts)
+
 ## Setup
 
 ```bash
