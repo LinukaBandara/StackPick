@@ -49,3 +49,10 @@ The handbook warns that Z-scores and cut-offs vary with annual performance, cour
 A first release may provide official minimum-condition checks, course-specific eligibility checks after the prerequisite dataset is verified, and exact historical cut-off comparisons with year and district visible.
 
 A statistical probability is a separate feature. It requires suitable historical applicant/cohort outcome data, an explicit target definition, a defensible training/validation split, calibration checks, and measured performance. If those data are unavailable, show a transparent historical comparison and no probability.
+
+
+## Institution-published subject guidance
+
+Institutional course/faculty pages may be used as source leads for independently authored, normalized factual metadata. Keep each entry separate from UGC Uni-Code eligibility unless the mapping is explicit and verified for the correct admission cycle. Store the original URL, exact section, access date, and limitations. Do not copy page prose, logos, prospectus layouts or other protected expression. A public webpage is not, by itself, an explicit commercial reuse licence.
+
+The initial Faculty of Science subject-combination records from the University of Colombo are published as guidance only. They remain unavailable to the eligibility engine until current-cycle applicability and UGC course-code mapping are independently confirmed. The Wayamba entry-qualifications page reviewed on 2026-12-24 concerns a specific programme context and was not generalized into national UGC degree requirements.
