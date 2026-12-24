@@ -4,6 +4,11 @@ export const metadata = {
   title: "University Admissions & Course Matching",
   description: "Explore university admission guidance by country, starting with Sri Lanka G.C.E. Advanced Level admissions and official source references.",
   alternates: { canonical: "/university" },
+  openGraph: {
+    title: "University Admissions & Course Matching | StackPick",
+    description: "Explore university admission guidance by country, starting with Sri Lanka G.C.E. Advanced Level admissions and official source references.",
+    url: "/university",
+  },
 };
 
 const countries = [
