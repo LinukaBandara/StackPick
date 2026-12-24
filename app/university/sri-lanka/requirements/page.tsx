@@ -2,7 +2,7 @@ import Link from "next/link";
 import { sriLankaFacultyGuidance } from "@/lib/university/sri-lanka/faculty-guidance";
 
 export const metadata = {
-  title: "Sri Lanka University Course Subject Requirements | StackPick",
+  title: "Sri Lanka University Course Subject Requirements",
   description: "Explore university-published A/L subject combinations for selected Sri Lankan undergraduate science intakes, with original official source links and clear verification notes.",
   alternates: { canonical: "/university/sri-lanka/requirements" },
   openGraph: {
