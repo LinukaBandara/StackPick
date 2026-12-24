@@ -11,7 +11,31 @@ export type SourceRecord = {
   examinationYear?: number;
   url: string;
   sourceType: "handbook" | "notice" | "selection_portal" | "copyright_notice" | "institution_webpage";
-  supports: string[];
+  supports: string[  {
+    id: "uom-academic-programmes",
+    authority: "official_institution",
+    publisher: "University of Moratuwa",
+    title: "Academic Programs",
+    academicYear: "Not confirmed for current UGC cycle; page references 2024/2025 handbook",
+    url: "https://www.uom.ac.lk/eap/academicprograms",
+    sourceType: "institution_webpage",
+    supports: [
+      "University-published programme descriptions and stated A/L subject eligibility for selected undergraduate programmes",
+      "Engineering Common programme subject requirement: Chemistry, Combined Mathematics and Physics",
+    ],
+    limitations: [
+      "The page identifies the linked UGC handbook as 2024/2025 and explicitly warns that rules may be revised.",
+      "University course code 008 is not assumed to be a UGC Uni-Code.",
+      "This normalized factual reference is informational only pending current-cycle confirmation and independent Uni-Code mapping.",
+      "No permission to reproduce page text or branding is implied; link to the university source.",
+    ],
+    checkedOn: "2026-12-24",
+    exactReferences: [
+      "Academic Programs page, lines 516-522: UGC selection context and warning that rules may be revised",
+      "Physical Science Stream, Engineering Common (Course Code 008): three passes in Chemistry, Combined Mathematics and Physics",
+    ],
+  },
+];
   limitations: string[];
   checkedOn: string;
   exactReferences: string[];
