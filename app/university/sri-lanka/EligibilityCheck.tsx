@@ -44,7 +44,7 @@ export default function EligibilityCheck() {
     return { title: "Check your previous Common General Paper result", body: "The UGC allows a qualifying 30% result from a previous attempt within the three-attempt limit to be considered. If you sat more than once, check your official result records.", tone: "neutral" };
   }, [subjects, attempts, paper, previous]);
 
-  const choice = (value: string, label: string, selected: string, set: (v: Answer) => void) => (
+  const choice = <T extends string,>(value: T, label: string, selected: string, set: (v: T) => void) => (
     <button type="button" onClick={() => set(value as Answer)} aria-pressed={selected === value} className={`rounded-full border px-5 py-2.5 text-sm transition ${selected === value ? "border-[#001D39] bg-[#001D39] text-white" : "border-[#D2D2D7] bg-white text-[#1D1D1F] hover:border-[#8E8E93]"}`}>{label}</button>
   );
 
