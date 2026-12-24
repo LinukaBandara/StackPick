@@ -7291,7 +7291,7 @@
       "course": "SPORTS SCIENCE",
       "university": "University of Kelaniya",
       "allIslandMerit": false,
-      "aptitudeTest": false,
+      "aptitudeTest": true,
       "districtCutoffs": {
         "Colombo": 0.7496,
         "Gampaha": 0.7521,
@@ -9581,7 +9581,7 @@
       "course": "MUSIC",
       "university": "University of Sri Jayewardenepura",
       "allIslandMerit": false,
-      "aptitudeTest": false,
+      "aptitudeTest": true,
       "districtCutoffs": {
         "Colombo": 0.1863,
         "Gampaha": 0.0673,
@@ -9628,7 +9628,7 @@
       "course": "MUSIC",
       "university": "University of the Visual & Performing Arts",
       "allIslandMerit": false,
-      "aptitudeTest": false,
+      "aptitudeTest": true,
       "districtCutoffs": {
         "Colombo": 0.4125,
         "Gampaha": 0.2635,
@@ -9925,7 +9925,7 @@
       "course": "MUSIC",
       "university": "Swami Vipulananda Institute of Aesthetic Studies",
       "allIslandMerit": false,
-      "aptitudeTest": false,
+      "aptitudeTest": true,
       "districtCutoffs": {
         "Colombo": 1.0697,
         "Gampaha": null,
