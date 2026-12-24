@@ -13,6 +13,7 @@ const ROUTES = [
   "/university",
   "/university/sri-lanka",
   "/university/sri-lanka/universities",
+  "/university/sri-lanka/cutoffs",
   "/best/invoicing-software",
   "/best/multi-currency-invoicing",
   "/best/accounting-software",
