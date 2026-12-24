@@ -10,8 +10,32 @@ export type SourceRecord = {
   academicYear: string;
   examinationYear?: number;
   url: string;
-  sourceType: "handbook" | "notice" | "selection_portal" | "copyright_notice";
-  supports: string[];
+  sourceType: "handbook" | "notice" | "selection_portal" | "copyright_notice" | "institution_webpage";
+  supports: string[  {
+    id: "uoc-faculty-science-undergraduate-programmes",
+    authority: "official_institution",
+    publisher: "Faculty of Science, University of Colombo",
+    title: "Undergraduate Programmes — Faculty of Science",
+    academicYear: "Not cycle-specific",
+    url: "https://science.cmb.ac.lk/undergraduate-programmes/",
+    sourceType: "institution_webpage",
+    supports: [
+      "Faculty-published subject combinations for five science intakes",
+      "Faculty overview of internal undergraduate science degree pathways",
+    ],
+    limitations: [
+      "This is faculty guidance, not a substitute for the current UGC Uni-Code entry requirements.",
+      "The page does not identify a current UGC Uni-Code for each intake.",
+      "Subject combinations must be reconfirmed against the applicable admission cycle before use in an eligibility decision.",
+      "No permission to reproduce page text or branding is implied; StackPick stores normalized factual subject metadata and links to the original source.",
+    ],
+    checkedOn: "2026-12-24",
+    exactReferences: [
+      "Page sections Physical Science, Biological Science, Industrial Statistics & Mathematical Finance, Biochemistry & Molecular Biology, and Medical Imaging Technology",
+      "Physical Science and Biological Science detailed entry subject combinations",
+    ],
+  },
+];
   limitations: string[];
   checkedOn: string;
   exactReferences: string[];
