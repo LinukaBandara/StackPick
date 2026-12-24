@@ -78,7 +78,7 @@ for (const course of data.courses) {
       assert(csvValue === "NQC", "NQC mismatch: " + id + " / " + district);
     } else {
       scores++;
-      assert(Number.isFinite(value) && Math.round(value * 10000) === value * 10000, "Invalid 4-decimal score: " + id + " / " + district);
+      assert(Number.isFinite(value) && Math.abs(value * 10000 - Math.round(value * 10000)) < 1e-7, "Invalid 4-decimal score: " + id + " / " + district);
       assert(Number(csvValue) === value, "Score mismatch: " + id + " / " + district);
     }
   }
