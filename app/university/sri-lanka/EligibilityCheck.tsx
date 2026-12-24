@@ -45,7 +45,7 @@ export default function EligibilityCheck() {
   }, [subjects, attempts, paper, previous]);
 
   const choice = <T extends string,>(value: T, label: string, selected: string, set: (v: T) => void) => (
-    <button type="button" onClick={() => set(value as Answer)} aria-pressed={selected === value} className={`rounded-full border px-5 py-2.5 text-sm transition ${selected === value ? "border-[#001D39] bg-[#001D39] text-white" : "border-[#D2D2D7] bg-white text-[#1D1D1F] hover:border-[#8E8E93]"}`}>{label}</button>
+    <button type="button" onClick={() => set(value)} aria-pressed={selected === value} className={`rounded-full border px-5 py-2.5 text-sm transition ${selected === value ? "border-[#001D39] bg-[#001D39] text-white" : "border-[#D2D2D7] bg-white text-[#1D1D1F] hover:border-[#8E8E93]"}`}>{label}</button>
   );
 
   return <section className="rounded-[24px] border border-[#D2D2D7] bg-white p-5 sm:p-7">
