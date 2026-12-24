@@ -44,3 +44,13 @@ The script validates row counts, district coverage, unique course/institution ke
 2. Verify all course-specific A/L and O/L prerequisites against sources whose reuse terms permit the intended publication.
 3. Have a second human reviewer visually compare all 6,500 cut-off cells to the official PDF and record reviewer/date.
 4. Keep probability predictions disabled until suitable applicant/outcome datasets and calibration/backtesting exist.
+
+## Second-review worksheet
+
+A cell-level review worksheet can be generated from the versioned JSON dataset:
+
+```bash
+npm run generate:university-review
+```
+
+This creates `data/university/sri-lanka/review/ugc-cutoffs-2025-2026-cell-review.csv` with one row per course–institution–district cell (6,500 rows). For every row, the second reviewer should compare the imported value with the official UGC PDF, record the official PDF page and observed value, and complete the review result, reviewer, date and notes. Preserve the generated worksheet with the audit evidence when the review is complete. A blank worksheet or a generated worksheet is not evidence that the manual review has been performed; the dataset must remain in its current review state until all cells are checked and signed off.
