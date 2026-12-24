@@ -25,7 +25,10 @@ export function evaluateCourse(applicant: Applicant, rule: CourseRule | undefine
   for (const group of rule.subjectRules) {
     if (!Number.isInteger(group.count) || group.count < 1 || group.count > new Set(group.subjects).size) return "insufficient_evidence";
     const matched = [...new Set(group.subjects)].filter(s => applicant.grades[s] && rank[applicant.grades[s]] >= rank[group.minimumGrade]);
-    if (matched.length < group.count) return "ineligible";
+    if (matched.length < group.count) {
+      const unknown = [...new Set(group.subjects)].filter(s => applicant.grades[s] === undefined).length;
+      return matched.length + unknown >= group.count ? "insufficient_evidence" : "ineligible";
+    }
   }
   return "eligible";
 }
