@@ -51,24 +51,25 @@ export default function CutoffExplorer() {
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div><p className="text-sm text-[#6E6E73]">Matching course–institution options</p><p className="mt-1 text-2xl font-semibold tracking-tight">{results.length} <span className="text-base font-normal text-[#6E6E73]">of {dataset.courses.length}</span></p></div>
-        <p className="text-xs text-[#6E6E73]">District: {district}</p>
+        <p className="text-xs text-[#6E6E73]">Selected district: {district} · all-island merit courses use the same figure nationwide.</p>
       </div>
 
       <div className="mt-4 divide-y divide-[#E5E5EA] border-y border-[#E5E5EA]">
         {results.map((item) => {
           const cutoff = item.districtCutoffs[district];
+          const cutoffLabel = item.allIslandMerit ? "All-island merit cut-off" : "District cut-off";
           return (
             <article key={item.course + item.university} className="grid gap-3 py-5 sm:grid-cols-[1fr_auto] sm:items-center">
               <div>
                 <h2 className="text-base font-semibold tracking-[-0.02em]">{item.course}</h2>
                 <p className="mt-1 text-sm text-[#6E6E73]">{item.university}</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#6E6E73]">
-                  {item.allIslandMerit && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">100% all-island merit</span>}
+                  {item.allIslandMerit && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">All-island merit · same cut-off across districts</span>}
                   {item.aptitudeTest && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">Aptitude / practical test</span>}
                 </div>
               </div>
               <div className="sm:min-w-[210px] sm:text-right">
-                {cutoff == null ? <><p className="text-sm font-semibold">NQC</p><p className="mt-1 text-xs text-[#6E6E73]">No Qualified Candidates</p></> : <><p className="text-2xl font-semibold tabular-nums">{cutoff.toFixed(4)}</p><p className="mt-1 text-xs text-[#6E6E73]">Imported historical figure · not independently verified by StackPick</p>{validScore && <p className="mt-2 text-xs font-medium">{Number(zScore) >= cutoff ? "At or above this historical figure" : "Below this historical figure"}</p>}</>}
+                {cutoff === undefined ? <><p className="text-sm font-semibold">Not available</p><p className="mt-1 text-xs text-[#6E6E73]">No value is recorded for this district.</p></> : cutoff === null ? <><p className="text-sm font-semibold">NQC</p><p className="mt-1 text-xs text-[#6E6E73]">No Qualified Candidates</p></> : <><p className="text-2xl font-semibold tabular-nums">{cutoff.toFixed(4)}</p><p className="mt-1 text-xs font-medium text-[#6E6E73]">{cutoffLabel} · imported historical figure</p><p className="mt-1 text-xs text-[#6E6E73]">Not independently verified by StackPick</p>{validScore && <p className="mt-2 text-xs font-medium">{Number(zScore) >= cutoff ? "At or above this historical figure" : "Below this historical figure"}</p>}</>}
               </div>
             </article>
           );
@@ -81,7 +82,7 @@ export default function CutoffExplorer() {
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#515154]">
           <li>These figures are for the 2025/2026 admission cycle, based on the 2025 A/L examination after re-scrutiny.</li>
           <li>Meeting or exceeding a previous cut-off does not guarantee selection in another year.</li>
-          <li>Courses marked 100% all-island merit are not selected using a district quota.</li>
+          <li>Courses marked all-island merit are not selected using a district quota; the same historical figure applies across districts.</li>
           <li>NQC means “No Qualified Candidates”. It is not a score of zero.</li>
           <li>Course-specific subject prerequisites, O/L requirements and aptitude tests must be checked separately.</li>
           <li>This imported dataset is awaiting StackPick's independent cell-by-cell verification and is not yet approved as an official StackPick predictor.</li>
