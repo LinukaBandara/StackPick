@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "check:links": "node scripts/check-internal-links.mjs",
-    "check:university-data": "node scripts/validate-sri-lanka-cutoffs.mjs"
+    "check:university-data": "node scripts/validate-sri-lanka-cutoffs.mjs",
+    "generate:university-review": "node scripts/generate-university-cutoff-review.mjs"
   },
   "dependencies": {
     "next": "16.4.2",
