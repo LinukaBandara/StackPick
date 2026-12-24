@@ -11,7 +11,14 @@ export type SourceRecord = {
   examinationYear?: number;
   url: string;
   sourceType: "handbook" | "notice" | "selection_portal" | "copyright_notice" | "institution_webpage";
-  supports: string[  {
+  supports: string[];
+  limitations: string[];
+  checkedOn: string;
+  exactReferences: string[];
+};
+
+export const sriLankaSources: SourceRecord[] = [
+  {
     id: "uom-academic-programmes",
     authority: "official_institution",
     publisher: "University of Moratuwa",
@@ -35,13 +42,6 @@ export type SourceRecord = {
       "Physical Science Stream, Engineering Common (Course Code 008): three passes in Chemistry, Combined Mathematics and Physics",
     ],
   },
-];
-  limitations: string[];
-  checkedOn: string;
-  exactReferences: string[];
-};
-
-export const sriLankaSources: SourceRecord[] = [
   {
     id: "ugc-handbook-2025-2026",
     authority: "primary_official",
