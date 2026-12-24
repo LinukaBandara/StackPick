@@ -3,7 +3,7 @@ import { sriLankaFacultyGuidance } from "@/lib/university/sri-lanka/faculty-guid
 
 export const metadata = {
   title: "Sri Lanka University Course Subject Requirements",
-  description: "Explore university-published A/L subject combinations for selected Sri Lankan undergraduate science intakes, with original official source links and clear verification notes.",
+  description: "Explore university-published A/L subject combinations for selected Sri Lankan undergraduate intakes, with original official source links and clear verification notes.",
   alternates: { canonical: "/university/sri-lanka/requirements" },
   openGraph: {
     title: "Sri Lanka University Course Subject Requirements | StackPick",
@@ -25,7 +25,7 @@ export default function SriLankaRequirementsPage() {
         </nav>
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6E6E73]">SRI LANKA · OFFICIAL UNIVERSITY SOURCES</p>
         <h1 className="mt-4 max-w-[850px] text-4xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-6xl">Understand the subjects behind each science intake.</h1>
-        <p className="mt-5 max-w-[760px] text-lg leading-8 text-[#6E6E73]">A first set of subject-combination references published by the University of Colombo Faculty of Science. Each entry links directly to its source and is kept separate from UGC course-code eligibility until the admission-cycle mapping is independently confirmed.</p>
+        <p className="mt-5 max-w-[760px] text-lg leading-8 text-[#6E6E73]">A growing set of subject-combination references published by Sri Lankan university faculties. Each entry links directly to its source and is kept separate from UGC course-code eligibility until the admission-cycle mapping is independently confirmed.</p>
 
         <div className="mt-8 rounded-[20px] border border-[#D2D2D7] p-5 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">HOW TO READ THIS PAGE</p>
@@ -62,6 +62,7 @@ export default function SriLankaRequirementsPage() {
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[#6E6E73]">
             <li>Confirmed current UGC Uni-Code mappings for these faculty intakes.</li>
             <li>All other Sri Lankan universities, courses and streams.</li>
+            <li>Current-cycle confirmation for the University of Moratuwa Engineering Common subject guidance; its page references a 2024/2025 UGC handbook.</li>
             <li>Course-specific O/L conditions, aptitude tests and minimum grades.</li>
             <li>Independent confirmation that each faculty page is current for the relevant admission cycle.</li>
           </ul>
