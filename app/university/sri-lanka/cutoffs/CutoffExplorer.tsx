@@ -63,12 +63,12 @@ export default function CutoffExplorer() {
                 <h2 className="text-base font-semibold tracking-[-0.02em]">{item.course}</h2>
                 <p className="mt-1 text-sm text-[#6E6E73]">{item.university}</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#6E6E73]">
-                  {item.allIslandMerit && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">All-island merit</span>}
+                  {item.allIslandMerit && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">100% all-island merit</span>}
                   {item.aptitudeTest && <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1">Aptitude / practical test</span>}
                 </div>
               </div>
               <div className="sm:min-w-[210px] sm:text-right">
-                {cutoff === null ? <><p className="text-sm font-semibold">NQC</p><p className="mt-1 text-xs text-[#6E6E73]">No Qualified Candidates</p></> : <><p className="text-2xl font-semibold tabular-nums">{cutoff.toFixed(4)}</p><p className="mt-1 text-xs text-[#6E6E73]">Published minimum Z-score</p>{validScore && <p className="mt-2 text-xs font-medium">{Number(zScore) >= cutoff ? "At or above this historical figure" : "Below this historical figure"}</p>}</>}
+                {cutoff == null ? <><p className="text-sm font-semibold">NQC</p><p className="mt-1 text-xs text-[#6E6E73]">No Qualified Candidates</p></> : <><p className="text-2xl font-semibold tabular-nums">{cutoff.toFixed(4)}</p><p className="mt-1 text-xs text-[#6E6E73]">Imported historical figure · not independently verified by StackPick</p>{validScore && <p className="mt-2 text-xs font-medium">{Number(zScore) >= cutoff ? "At or above this historical figure" : "Below this historical figure"}</p>}</>}
               </div>
             </article>
           );
@@ -81,6 +81,7 @@ export default function CutoffExplorer() {
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[#515154]">
           <li>These figures are for the 2025/2026 admission cycle, based on the 2025 A/L examination after re-scrutiny.</li>
           <li>Meeting or exceeding a previous cut-off does not guarantee selection in another year.</li>
+          <li>Courses marked 100% all-island merit are not selected using a district quota.</li>
           <li>NQC means “No Qualified Candidates”. It is not a score of zero.</li>
           <li>Course-specific subject prerequisites, O/L requirements and aptitude tests must be checked separately.</li>
           <li>This imported dataset is awaiting StackPick's independent cell-by-cell verification and is not yet approved as an official StackPick predictor.</li>
