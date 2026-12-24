@@ -1,27 +1,7 @@
 export type FacultySubjectGroup = {
   label: string;
   choose: number;
-  subjects: string[  {
-    id: "uom-engineering-common-intake",
-    institution: "University of Moratuwa",
-    faculty: "Faculty of Engineering",
-    intakeName: "Engineering — Common",
-    summary: "The university's academic-programmes page lists passes in Chemistry, Combined Mathematics and Physics for the Engineering Common programme (university course code 008).",
-    subjectGroups: [
-      { label: "Required subjects", choose: 3, subjects: ["Chemistry", "Combined Mathematics", "Physics"] },
-    ],
-    sourceId: "uom-academic-programmes",
-    sourceUrl: "https://www.uom.ac.lk/eap/academicprograms",
-    sourceSection: "Physical Science Stream — Engineering Common (Course Code 008)",
-    checkedOn: "2026-12-24",
-    status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: [
-      "The displayed code 008 is the university's course code and is not asserted to be a UGC Uni-Code.",
-      "The same page identifies its linked UGC handbook as 2024/2025 and warns that rules may be revised; reconfirm the latest admission cycle.",
-      "This faculty guidance is not connected to StackPick's eligibility engine and does not establish current admission eligibility.",
-    ],
-  },
-];
+  subjects: string[];
 };
 
 export type FacultyIntakeGuidance = {
@@ -44,6 +24,26 @@ export type FacultyIntakeGuidance = {
  * Faculty of Science website. These are not a UGC Uni-Code eligibility engine.
  */
 export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
+  {
+    id: "uom-engineering-common-intake",
+    institution: "University of Moratuwa",
+    faculty: "Faculty of Engineering",
+    intakeName: "Engineering — Common",
+    summary: "The university's academic-programmes page lists passes in Chemistry, Combined Mathematics and Physics for the Engineering Common programme (university course code 008).",
+    subjectGroups: [
+      { label: "Required subjects", choose: 3, subjects: ["Chemistry", "Combined Mathematics", "Physics"] },
+    ],
+    sourceId: "uom-academic-programmes",
+    sourceUrl: "https://www.uom.ac.lk/eap/academicprograms",
+    sourceSection: "Physical Science Stream — Engineering Common (Course Code 008)",
+    checkedOn: "2026-12-24",
+    status: "faculty_published_guidance_needs_cycle_confirmation",
+    limitations: [
+      "The displayed code 008 is the university's course code and is not asserted to be a UGC Uni-Code.",
+      "The same page identifies its linked UGC handbook as 2024/2025 and warns that rules may be revised; reconfirm the latest admission cycle.",
+      "This faculty guidance is not connected to StackPick's eligibility engine and does not establish current admission eligibility.",
+    ],
+  },
   {
     id: "uoc-physical-science-intake",
     institution: "University of Colombo",
