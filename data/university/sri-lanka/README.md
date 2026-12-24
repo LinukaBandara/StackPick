@@ -22,7 +22,16 @@ https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks
 The original dataset is licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
-Attribution: "University cut-off marks from hirantha.me, based on the UGC list." The file is retained without changes. StackPick must preserve this attribution and licence when redistributing or adapting it.
+Attribution: "University cut-off marks from hirantha.me, based on the UGC list." The CSV is an adapted derivative of the CC BY 4.0 dataset. Four aptitude-test flags were corrected after comparison with the official UGC cut-off PDF (printed pages 7 and 10). StackPick preserves the original attribution and licence for the underlying dataset and records the corrections in `docs/university-cutoff-audit-2026-12-24.md`.
+
+### Corrections applied to aptitude-test flags
+
+The following course–institution records are marked as requiring an aptitude/practical test in the official UGC PDF and are set to `true` in both the CSV and JSON derivative:
+
+- SPORTS SCIENCE — University of Kelaniya
+- MUSIC — University of Sri Jayewardenepura
+- MUSIC — University of the Visual & Performing Arts
+- MUSIC — Swami Vipulananda Institute of Aesthetic Studies
 
 ## Primary source
 
