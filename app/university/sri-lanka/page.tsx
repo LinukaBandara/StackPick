@@ -5,6 +5,11 @@ export const metadata = {
   title: "Sri Lanka A/L University Admission Guide",
   description: "Understand Sri Lanka UGC minimum admission conditions, Z-scores, district rules and historical cut-offs using official source references.",
   alternates: { canonical: "/university/sri-lanka" },
+  openGraph: {
+    title: "Sri Lanka A/L University Admission Guide | StackPick",
+    description: "Understand Sri Lanka UGC minimum admission conditions, Z-scores, district rules and historical cut-offs using official source references.",
+    url: "/university/sri-lanka",
+  },
 };
 
 export default function SriLankaUniversityPage() {
