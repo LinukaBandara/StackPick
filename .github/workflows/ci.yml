@@ -15,7 +15,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Install locked dependencies
         run: npm ci
@@ -28,6 +28,8 @@ jobs:
         run: npm run check:links
       - name: Validate Sri Lanka university cutoff dataset
         run: npm run check:university-data
+      - name: Test course eligibility
+        run: npm run test:university-eligibility
       - name: Lint
         run: npm run lint
       - name: Production build
