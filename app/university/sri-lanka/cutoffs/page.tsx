@@ -2,9 +2,14 @@ import Link from "next/link";
 import CutoffExplorer from "./CutoffExplorer";
 
 export const metadata = {
-  title: "Sri Lanka University Cut-off Z-Scores by District (2025/2026) | StackPick",
+  title: "Sri Lanka University Cut-off Z-Scores by District (2025/2026)",
   description: "Search 2025/2026 Sri Lankan university course cut-offs by district and compare a Z-score with historical UGC figures. Historical reference only, not an admission guarantee.",
   alternates: { canonical: "/university/sri-lanka/cutoffs" },
+  openGraph: {
+    title: "Sri Lanka University Cut-off Z-Scores by District (2025/2026) | StackPick",
+    description: "Search 2025/2026 Sri Lankan university course cut-offs by district and compare a Z-score with historical UGC figures. Historical reference only, not an admission guarantee.",
+    url: "/university/sri-lanka/cutoffs",
+  },
 };
 
 export default function SriLankaCutoffsPage() {
