@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "check:links": "node scripts/check-internal-links.mjs"
+    "check:links": "node scripts/check-internal-links.mjs",
+    "check:university-data": "node scripts/validate-sri-lanka-cutoffs.mjs",
+    "generate:university-review": "node scripts/generate-university-cutoff-review.mjs",
+    "test:university-eligibility": "node --experimental-strip-types scripts/test-university-eligibility.mjs"
   },
   "dependencies": {
     "next": "16.4.2",

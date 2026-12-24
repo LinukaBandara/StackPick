@@ -10,6 +10,10 @@ const ROUTES = [
   "/comparisons",
   "/guides",
   "/software",
+  "/university",
+  "/university/sri-lanka",
+  "/university/sri-lanka/universities",
+  "/university/sri-lanka/requirements",
   "/best/invoicing-software",
   "/best/multi-currency-invoicing",
   "/best/accounting-software",
@@ -120,7 +124,6 @@ const ROUTES = [
   "/best/ai-writing-tools-small-businesses",
   "/best/ai-meeting-assistants",
   "/best/ai-meeting-assistant-pricing",
-  "/best/ai-meeting-assistant-pricing",
   "/best/ai-customer-support-tools",
   "/best/ai-productivity-tools-freelancers",
   "/best/ai-tools-marketing-small-businesses",
@@ -135,8 +138,6 @@ const ROUTES = [
   "/contact"
 ];
 
-// Keep lastModified tied to real editorial updates. Do not use the build date,
-// because deploying unrelated changes should not make every URL look freshly updated.
 const LAST_MODIFIED: Record<string, string> = {
   "/best/crm-for-freelancers": "2026-10-10",
   "/best/invoicing-software": "2026-10-10",
@@ -151,10 +152,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [...new Set([...ROUTES, ...SOFTWARE_PROFILES.map((profile) => "/software/" + profile.slug)])];
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,
-    ...(LAST_MODIFIED[path]
-      ? { lastModified: new Date(`${LAST_MODIFIED[path]}T00:00:00.000Z`) }
-      : {}),
+    ...(LAST_MODIFIED[path] ? { lastModified: new Date(`${LAST_MODIFIED[path]}T00:00:00.000Z`) } : {}),
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path === "/best" ? 0.9 : 0.7,
+    priority: path === "/" ? 1 : path === "/best" || path === "/university" ? 0.9 : 0.7,
   }));
 }

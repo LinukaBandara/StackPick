@@ -27,37 +27,17 @@ export default function Header() {
           <span>StackPick</span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          <Link href="/software" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">
-            Software
-          </Link>
-          <Link href="/categories" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">
-            Categories
-          </Link>
-          <Link href="/comparisons" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">
-            Comparisons
-          </Link>
-          <Link href="/guides" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">
-            Guides
-          </Link>
+          <Link href="/software" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Software</Link>
+          <Link href="/university" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">University</Link>
+          <Link href="/categories" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Categories</Link>
+          <Link href="/comparisons" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Comparisons</Link>
+          <Link href="/guides" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Guides</Link>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/best#directory-search"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
-            aria-label="Search comparisons"
-            title="Search comparisons"
-          >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+          <Link href="/best#directory-search" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6e6e73] transition-colors hover:bg-[#f5f5f7] hover:text-[#1d1d1f]" aria-label="Search comparisons" title="Search comparisons">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
           </Link>
-          <Link
-            href="/best"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#001D39] transition-opacity hover:opacity-80 no-underline"
-          >
-            <span>Browse all</span>
-            <ArrowIcon />
-          </Link>
+          <Link href="/best" className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#001D39] transition-opacity hover:opacity-80 no-underline"><span>Browse all</span><ArrowIcon /></Link>
           <details className="sp-mobile-menu relative md:hidden">
             <summary aria-label="Open navigation menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:bg-[#f5f5f7] [&::-webkit-details-marker]:hidden">
               <svg className="sp-menu-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -65,6 +45,7 @@ export default function Header() {
             </summary>
             <nav aria-label="Mobile primary" className="sp-mobile-menu-panel absolute right-0 top-12 z-50 w-[min(88vw,320px)] rounded-2xl border border-black/10 bg-white p-2 shadow-[0_18px_50px_rgba(0,0,0,0.14)]">
               <Link href="/software" className="sp-mobile-nav-link">Software profiles <span>Explore individual tools</span></Link>
+              <Link href="/university" className="sp-mobile-nav-link">University admissions <span>Explore courses and requirements</span></Link>
               <Link href="/categories" className="sp-mobile-nav-link">Categories <span>Explore by need</span></Link>
               <Link href="/comparisons" className="sp-mobile-nav-link">Comparisons <span>Compare tools side by side</span></Link>
               <Link href="/guides" className="sp-mobile-nav-link">Guides <span>Practical buying advice</span></Link>
