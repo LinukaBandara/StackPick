@@ -1,8 +1,8 @@
 # StackPick University — Sri Lanka phase progress
 
 **Last updated:** 2026-12-25  
-**Overall estimate:** 58%  
-(Phase 1 tooling complete · Phase 2 directory largely complete on branch · Phase 3 engine scaffolded with **zero** published course rules · human cutoff review still outstanding)
+**Overall estimate:** 62%  
+(Phase 1 tooling complete · Phase 2 directory + student journey CTAs · Phase 3 engine scaffolded with **zero** published course rules · human cutoff review still outstanding)
 
 ## Phase 1 — Review tooling (45→55%)
 
@@ -27,9 +27,18 @@
 - Sitemap includes safe university routes (not cutoffs)
 - Audit doc: `docs/university/sri-lanka-directory-audit.md`
 
+### Student journey (2026-12-25)
+- Course cards: **View course details** + **Check basic minimums** CTAs
+- Identity detail route `/university/sri-lanka/courses/[id]` (names only; no Uni-Code claims)
+- Directory: pagination (20), clear filters, search includes directory id, `aria-live` on count only
+- Student-facing badge labels (name listing / aptitude / all-island merit with titles)
+- Minimum checker accepts `?course=` context banner: explicit **no verified course rule**
+- Sitemap includes course identity detail routes (not cutoffs); directory focus-visible polish
+
 ### Optional later
 - Additional faculty guidance only with new authoritative sources
 - Richer institution profile pages
+- Uni-Code search after independent mapping review
 
 ## Phase 3 — Course-specific eligibility (65→80%) — SCAFFOLDED
 

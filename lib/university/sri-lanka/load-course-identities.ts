@@ -40,3 +40,7 @@ export function getCourseIdentityStats() {
     examinationYear: rows[0]?.examinationYear ?? 2025,
   };
 }
+
+export function getCourseIdentityById(id: string): CourseIdentity | undefined {
+  return getCourseIdentities().find((c) => c.id === id);
+}
