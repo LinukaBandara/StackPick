@@ -22,13 +22,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Cutoff explorer stays gated until independent review + rights clearance
-        disallow: ["/university/sri-lanka/cutoffs", "/university/sri-lanka/cutoffs/"],
+        // Cutoff explorer stays gated until independent cell review + rights clearance.
+        disallow: ["/university/sri-lanka/cutoffs"],
       },
       ...AI_CRAWLERS.map((agent) => ({
         userAgent: agent,
         allow: "/",
-        disallow: ["/university/sri-lanka/cutoffs", "/university/sri-lanka/cutoffs/"],
+        disallow: ["/university/sri-lanka/cutoffs"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

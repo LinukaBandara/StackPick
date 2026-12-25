@@ -1,54 +1,32 @@
-# StackPick comparison SEO priority (2026-12-25)
+# SEO comparison depth priority
 
-Main commercial focus: freelancers and small teams. University SEO stays secondary until product gates close.
+**Updated:** 2026-12-25
 
-## Indexing rules
+## Pattern (apply to every major /best/* pillar)
 
-| Surface | Index |
-|---------|-------|
-| `/best/*` comparisons | Yes |
-| `/software/*` profiles | Yes |
-| `/university/sri-lanka` landing, courses, universities, requirements | Yes (guidance) |
-| `/university/sri-lanka/cutoffs` | **No** (robots disallow + notFound) |
+1. `buildComparisonMetadata` — title, description, keywords, canonical, OG/Twitter
+2. `ComparisonArticle` with optional `faqs` → FAQPage JSON-LD + on-page FAQ section
+3. Article + ItemList + SoftwareApplication JSON-LD (already in component)
+4. Internal links via RELATED_GUIDES and product profiles
+5. Honest pricing notes; no invented rankings or "guaranteed best"
 
-## Cluster priorities (work in this order)
+## Completed this batch
 
-### P0 — Money pages
-1. CRM: `/best/crm-software`, freelancers, small businesses, free, pricing, HubSpot vs Pipedrive
-2. Invoicing: `/best/invoicing-software`, freelancers, free, Zoho Invoice vs Wave
-3. Accounting: `/best/accounting-software`, freelancers, free, QuickBooks vs Xero
+| Pillar | Metadata helper | FAQs | Notes |
+|--------|-----------------|------|--------|
+| `/best/crm-software` | Yes | 5 | Profiles + workflow table retained |
+| `/best/invoicing-software` | Yes | 4 | Freelancer focus |
+| `/best/accounting-software` | Yes | 4 | Accountant-first framing |
 
-### P1 — High intent support
-- Project management (free + freelancers + Trello/Asana/ClickUp)
-- Email marketing (Mailchimp alternatives + vs pages)
-- Website builders + hosting
+## Next pillars (same pattern)
 
-### P2 — AI / automation
-- AI tools for freelancers / small businesses
-- n8n vs Make vs Zapier
-- AI meeting assistants
+1. `/best/project-management-software` and free/freelancer variants
+2. `/best/email-marketing-software` + Mailchimp vs * pages
+3. `/best/free-crm-software`, `/best/crm-for-freelancers`, `/best/crm-for-small-businesses`
+4. High-intent vs pages: HubSpot vs Pipedrive, QuickBooks vs Xero
 
-## On-page checklist per pillar
+## University SEO (parallel, gated)
 
-- [ ] Title with audience + year
-- [ ] Meta description ≤ ~155 chars, benefit + honesty angle
-- [ ] Canonical
-- [ ] Open Graph + Twitter
-- [ ] Article + ItemList JSON-LD (ComparisonArticle)
-- [ ] 4–6 FAQ pairs + FAQPage schema
-- [ ] Internal links up to pillar and across cluster
-- [ ] Related guides block populated for the slug
-- [ ] `lastModified` in sitemap when content meaningfully updates
-
-## Technical helpers added
-
-- `lib/seo/comparison-metadata.ts` — metadata + FAQ JSON-LD builders
-- `ComparisonArticle` optional `faqs` prop
-- `robots.ts` disallows cutoff routes
-
-## Measurement
-
-Track in Search Console by cluster:
-- Impressions / CTR on P0 titles
-- Pages with position 8–20 (title rewrite candidates)
-- Internal links from related guides
+- Indexable: landing, universities, courses (identity), requirements
+- Disallow + `notFound` + `noindex`: `/university/sri-lanka/cutoffs` until review + rights
+- No course-specific eligibility claims until verified rules exist
