@@ -86,7 +86,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
               id="institution-filter"
               value={institution}
               onChange={(e) => onInstitutionChange(e.target.value)}
-              className="w-full rounded-2xl border border-[#D2D2D7] bg-white px-4 py-3 text-sm text-[#1D1D1F] outline-none ring-[#001D39] focus:ring-2"
+              className="w-full rounded-2xl border border-[#D2D2D7] bg-white px-4 py-3 text-sm text-[#1D1D1F] outline-none ring-[#001D39] focus:ring-2 focus-visible:ring-2"
             >
               <option value="all">All institutions ({institutions.length})</option>
               {institutions.map((name) => (
@@ -109,7 +109,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm font-semibold text-[#001D39] hover:bg-[#F5F5F7]"
+              className="rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm font-semibold text-[#001D39] hover:bg-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
             >
               Clear filters
             </button>
@@ -164,13 +164,13 @@ export default function CourseDirectory({ courses, institutions }: Props) {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href={`/university/sri-lanka/courses/${course.id}`}
-                className="inline-flex rounded-full bg-[#001D39] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00305a]"
+                className="inline-flex rounded-full bg-[#001D39] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00305a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
               >
                 View course details
               </Link>
               <Link
                 href={`/university/sri-lanka?course=${encodeURIComponent(course.id)}#minimum-check`}
-                className="inline-flex rounded-full border border-[#D2D2D7] px-4 py-2 text-xs font-semibold text-[#001D39] hover:bg-[#F5F5F7]"
+                className="inline-flex rounded-full border border-[#D2D2D7] px-4 py-2 text-xs font-semibold text-[#001D39] hover:bg-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
               >
                 Check basic minimums
               </Link>
@@ -198,7 +198,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
             type="button"
             disabled={currentPage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-full border border-[#D2D2D7] px-4 py-2 text-sm font-semibold text-[#001D39] disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full border border-[#D2D2D7] px-4 py-2 text-sm font-semibold text-[#001D39] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
           >
             Previous
           </button>
@@ -209,7 +209,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
             type="button"
             disabled={currentPage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-full border border-[#D2D2D7] px-4 py-2 text-sm font-semibold text-[#001D39] disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full border border-[#D2D2D7] px-4 py-2 text-sm font-semibold text-[#001D39] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
           >
             Next
           </button>
