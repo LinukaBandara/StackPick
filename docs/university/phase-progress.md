@@ -33,6 +33,7 @@
 - Directory: pagination (20), clear filters, search includes directory id, `aria-live` on count only
 - Student-facing badge labels (name listing / aptitude / all-island merit with titles)
 - Minimum checker accepts `?course=` context banner: explicit **no verified course rule**
+- Sitemap includes course identity detail routes (not cutoffs); directory focus-visible polish
 
 ### Optional later
 - Additional faculty guidance only with new authoritative sources

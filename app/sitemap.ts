@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SOFTWARE_PROFILES } from "@/lib/software";
+import { getCourseIdentities } from "@/lib/university/sri-lanka/load-course-identities";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stackpick.tech";
 
@@ -150,11 +151,23 @@ const LAST_MODIFIED: Record<string, string> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [...new Set([...ROUTES, ...SOFTWARE_PROFILES.map((profile) => "/software/" + profile.slug)])];
+  const softwareRoutes = SOFTWARE_PROFILES.map((profile) => "/software/" + profile.slug);
+  // Identity-only course pages (safe to index). Never include cutoffs.
+  const courseIdentityRoutes = getCourseIdentities().map(
+    (c) => `/university/sri-lanka/courses/${c.id}`
+  );
+  const routes = [...new Set([...ROUTES, ...softwareRoutes, ...courseIdentityRoutes])];
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,
     ...(LAST_MODIFIED[path] ? { lastModified: new Date(`${LAST_MODIFIED[path]}T00:00:00.000Z`) } : {}),
-    changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path === "/best" || path === "/university" ? 0.9 : 0.7,
+    changeFrequency: path.startsWith("/university/sri-lanka/courses/") ? "yearly" : "monthly",
+    priority:
+      path === "/"
+        ? 1
+        : path === "/best" || path === "/university"
+          ? 0.9
+          : path.startsWith("/university/sri-lanka/courses/")
+            ? 0.5
+            : 0.7,
   }));
 }
