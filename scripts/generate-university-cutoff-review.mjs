@@ -14,6 +14,7 @@ function csv(value) {
 const columns = [
   "admission_academic_year",
   "examination_year",
+  "review_key",
   "course",
   "institution",
   "district",
@@ -34,6 +35,7 @@ for (const course of dataset.courses) {
     rows.push([
       dataset.admissionAcademicYear,
       dataset.examinationYear,
+      JSON.stringify([dataset.admissionAcademicYear, course.course, course.university, district]),
       course.course,
       course.university,
       district,
@@ -50,7 +52,15 @@ for (const course of dataset.courses) {
 }
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, rows.map((row) => row.map(csv).join(",")).join("\n") + "\n", "utf8");
+try {
+  fs.writeFileSync(outputPath, rows.map((row) => row.map(csv).join(",")).join("\n") + "\n", { encoding: "utf8", flag: "wx" });
+} catch (error) {
+  if (error.code === "EEXIST") {
+    console.error("Review worksheet already exists. Preserve it and move it to a safe location before generating a fresh copy.");
+    process.exit(1);
+  }
+  throw error;
+}
 console.log("Created " + path.relative(root, outputPath));
 console.log((rows.length - 1) + " review rows across " + dataset.courses.length + " course–institution pairs and " + dataset.districts.length + " districts.");
 console.log("For each row, compare imported_value with the official UGC PDF, record the printed/PDF page, enter the observed value, and complete reviewer/date/result.");
