@@ -16,6 +16,8 @@ const ROUTES = [
   "/university/sri-lanka/universities",
   "/university/sri-lanka/courses",
   "/university/sri-lanka/requirements",
+  "/university/sri-lanka/guide",
+  "/university/sri-lanka/scholarships",
   "/best/invoicing-software",
   "/best/multi-currency-invoicing",
   "/best/accounting-software",
