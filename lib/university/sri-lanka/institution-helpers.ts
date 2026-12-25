@@ -11,11 +11,12 @@ export function getInstitutionBySlug(slug: string): UGCInstitution | undefined {
 }
 
 /**
- * Match course identity rows to an institution by exact institutionName.
- * Names come from the cutoff identity table and UGC list — no invented aliases.
+ * Match course identity rows to an institution via explicit identityNames.
+ * Names come from the cutoff identity table — no fuzzy or invented aliases.
  */
 export function getCoursesForInstitution(institution: UGCInstitution): CourseIdentity[] {
-  return getCourseIdentities().filter((c) => c.institutionName === institution.name);
+  const names = new Set(institution.identityNames);
+  return getCourseIdentities().filter((c) => names.has(c.institutionName));
 }
 
 export function listInstitutionIds(): string[] {
@@ -28,3 +29,44 @@ export const INSTITUTION_KIND_LABEL: Record<UGCInstitution["kind"], string> = {
   school: "School / specialised unit",
   institute: "Institute",
 };
+
+/** Coverage check: every cutoff identity institution name maps to exactly one registry record. */
+export function auditInstitutionIdentityCoverage(): {
+  unmatchedCutoffNames: string[];
+  institutionsWithZeroCourses: string[];
+  totalIdentityRows: number;
+  matchedRows: number;
+} {
+  const identities = getCourseIdentities();
+  const matched = new Set<string>();
+  const byName = new Map<string, string>();
+
+  for (const inst of sriLankaUGCInstitutions) {
+    for (const n of inst.identityNames) {
+      byName.set(n, inst.id);
+    }
+  }
+
+  let matchedRows = 0;
+  for (const row of identities) {
+    if (byName.has(row.institutionName)) {
+      matched.add(row.institutionName);
+      matchedRows += 1;
+    }
+  }
+
+  const unmatchedCutoffNames = [
+    ...new Set(identities.map((r) => r.institutionName).filter((n) => !byName.has(n))),
+  ].sort();
+
+  const institutionsWithZeroCourses = sriLankaUGCInstitutions
+    .filter((i) => getCoursesForInstitution(i).length === 0)
+    .map((i) => i.name);
+
+  return {
+    unmatchedCutoffNames,
+    institutionsWithZeroCourses,
+    totalIdentityRows: identities.length,
+    matchedRows,
+  };
+}
