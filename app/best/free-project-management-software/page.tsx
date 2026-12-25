@@ -2,13 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ComparisonArticle from "@/components/ComparisonArticle";
 import SoftwareLogo from "@/components/SoftwareLogo";
+import { buildComparisonMetadata } from "@/lib/seo/comparison-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildComparisonMetadata({
+  path: "/best/free-project-management-software",
   title: "Best Free Project Management Software (2026)",
   description:
-    "Compare free project-management options for freelancers and small teams. Real limits on seats, projects, views, automation and when a paid plan becomes necessary.",
-  alternates: { canonical: "/best/free-project-management-software" },
-};
+    "Honest look at free project management plans for freelancers and small teams — task limits, collaborators, and when free stops working.",
+  keywords: [
+    "best free project management software",
+    "free project management for freelancers",
+    "free Trello alternative",
+    "free Asana plan",
+    "ClickUp free",
+  ],
+});
+
+const FREE_PM_FAQS = [
+  {
+    question: "Is free project management software good enough?",
+    answer: "For solo freelancers and tiny teams, yes — if tasks, due dates, and a simple board or list cover your work. Free plans struggle with large file storage, advanced permissions, and heavy automation.",
+  },
+  {
+    question: "What limits break free PM plans first?",
+    answer: "Active projects or boards, guest collaborators, storage, automation rules, and timeline or Gantt views. Check whether client guests count against seat limits.",
+  },
+  {
+    question: "Should freelancers use Notion, Trello, or Asana free?",
+    answer: "Notion fits notes-plus-light tasks; Trello fits simple boards; Asana free works for structured task lists with limited seats. Match the tool to how you already work, not feature checklists.",
+  },
+  {
+    question: "When is paid project management worth it?",
+    answer: "When clients need shared views, when handoffs between people fail in free tools, or when reporting and workload views save more time than the subscription costs.",
+  },
+];
 
 const FREE_PM_PROFILES = [
   { name: "Trello", url: "https://trello.com/", href: "/software/trello", note: "Visual boards with a usable free tier" },
@@ -20,6 +47,7 @@ const FREE_PM_PROFILES = [
 export default function Page() {
   return (
     <ComparisonArticle
+      faqs={FREE_PM_FAQS}
       title="Best Free Project Management Software"
       slug="free-project-management-software"
       intro="A free project management tool is only useful if it stays usable after the first week. Freelancers and small teams should focus on real limits — seats, projects, views, automation, storage and export — rather than feature lists. This comparison helps you see where the free plan starts to become restrictive."
