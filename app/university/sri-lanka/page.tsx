@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EligibilityCheck from "./EligibilityCheck";
+import { getCourseIdentityById } from "@/lib/university/sri-lanka/load-course-identities";
 
 export const metadata = {
   title: "Sri Lanka A/L University Admission Guide",
@@ -14,7 +15,22 @@ export const metadata = {
   },
 };
 
-export default function SriLankaUniversityPage() {
+type PageProps = {
+  searchParams?: Promise<{ course?: string }>;
+};
+
+export default async function SriLankaUniversityPage({ searchParams }: PageProps) {
+  const params = searchParams ? await searchParams : {};
+  const courseId = typeof params.course === "string" ? params.course : "";
+  const identity = courseId ? getCourseIdentityById(courseId) : undefined;
+  const courseContext = identity
+    ? {
+        id: identity.id,
+        courseTitle: identity.courseTitle,
+        institutionName: identity.institutionName,
+      }
+    : null;
+
   return (
     <div className="min-h-screen bg-white text-[#1D1D1F]">
       <div className="mx-auto max-w-[1040px] px-5 pb-20 pt-12 sm:px-8 sm:pt-16">
@@ -36,7 +52,7 @@ export default function SriLankaUniversityPage() {
           subject guidance. Course-level selection estimates are not yet available.
         </p>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <EligibilityCheck />
+          <EligibilityCheck courseContext={courseContext} />
           <aside className="h-fit rounded-[24px] bg-[#F5F5F7] p-6 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
               IMPORTANT TO KNOW
