@@ -19,13 +19,18 @@
 | `/best/accounting-software` | Yes | 4 | Accountant-first framing |
 | `/best/project-management-software` | Yes | 4 | "You may not need a tool yet" framing |
 | `/best/email-marketing-software` | Yes | 4 | List size + send frequency pricing |
+| `/best/free-crm-software` | Yes | 4 | Free-tier limits framing |
+| `/best/free-project-management-software` | Yes | 4 | Free PM limits |
+| `/best/crm-for-freelancers` | Yes | 4 | Solo operator focus |
+| `/best/project-management-for-freelancers` | Yes | 4 | Freelancer PM setup |
+| `/best/appointment-scheduling-software` | Yes | 4 | Scheduler vs full booking |
+| `/best/hubspot-vs-pipedrive` | Yes | 4 | High-intent vs page |
 
 ## Next pillars (same pattern)
 
-1. `/best/free-project-management-software`, `/best/project-management-for-freelancers`
-2. `/best/free-crm-software`, `/best/crm-for-freelancers`, `/best/crm-for-small-businesses`
-3. High-intent vs pages: HubSpot vs Pipedrive, QuickBooks vs Xero, Mailchimp vs Brevo
-4. `/best/appointment-scheduling-software`, `/best/free-scheduling-software`
+1. `/best/crm-for-small-businesses`, `/best/free-invoicing-software`, `/best/free-accounting-software`
+2. More vs pages: QuickBooks vs Xero, Mailchimp vs Brevo, Asana vs ClickUp
+3. `/best/free-scheduling-software`, `/best/scheduling-for-small-businesses`
 
 ## University SEO (parallel, gated)
 
