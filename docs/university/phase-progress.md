@@ -1,38 +1,37 @@
 # StackPick University — Sri Lanka phase progress
 
 **Last updated:** 2026-12-25  
-**Overall estimate:** 48% (Phase 1 engineering complete; Phase 2 started; human review still outstanding)
+**Overall estimate:** 52% (Phase 1 engineering complete; Phase 2 directory UI live on branch; human cutoff review still outstanding)
 
 ## Phase 1 — Review tooling & source control (target 45→55%)
 
 ### Engineering complete
 - Generator exclusive-create + stable `review_key`
 - Hardened validator with source reconciliation
-- Fixtures for common failure modes
-- Workflow doc + source/rights register
+- Fixtures, workflow doc, source/rights register
 - npm scripts: `generate:university-review`, `validate:university-review`, `check:university-data`
 
 ### Still required (external / human)
 - Independent visual review of all 6,500 cutoff cells against the official UGC PDF
 - Publication/reuse basis recorded in the source-rights register
-- Public cutoff explorer remains **gated** until both are done
-
-Phase 1 percentage is not raised to 55% until the human review process is in active use against the official PDF. Tooling alone does not close the milestone.
+- Public cutoff explorer remains **gated** (`notFound` + `noindex`)
 
 ## Phase 2 — Directory & subject guidance (target 55→65%) — IN PROGRESS
 
-### Done in this batch
+### Done
 - Directory coverage audit document
-- Course identity catalogue helper (titles + institutions only)
-- Explicit separation of guidance layers documented
+- Course identity catalogue helper + loader from cutoff JSON (names only)
+- **`/university/sri-lanka/courses`** searchable directory (260 pairs, institution filter, aptitude filter)
+- Explicit separation of guidance layers; faculty `statusLabel` on requirements page
+- Landing page links to courses / universities / requirements
+- Sitemap entry for courses route
 
-### Next within Phase 2
-- Optional UI: show course identity search without cutoff numbers
-- Expand faculty guidance only with authoritative linked sources
-- Keep “needs cycle confirmation” labels on all provisional entries
-- Do not map Uni-Codes or enable course-specific eligibility yet (Phase 3)
+### Still open within Phase 2
+- Expand faculty guidance only with new authoritative linked sources
+- Optional: deeper institution profile pages (still directory-level is enough)
+- Uni-Code mapping remains Phase 3
 
-## Later phases (unchanged)
+## Later phases
 
 | Phase | Target | Focus |
 |-------|--------|--------|
@@ -43,6 +42,6 @@ Phase 1 percentage is not raised to 55% until the human review process is in act
 
 ## SEO stance
 
-- Live landing + minimum checker may be indexed with accurate titles/descriptions.
-- Gated explorer, unverified cutoffs, and provisional eligibility claims stay out of the index.
-- Software comparison SEO continues in parallel and is not blocked by university data gates.
+- Indexable now (when merged): landing, checker, institutions, requirements, **courses identity directory**
+- Not indexable: cutoff explorer (gated)
+- Software comparison SEO continues in parallel
