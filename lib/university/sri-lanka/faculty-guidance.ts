@@ -15,13 +15,16 @@ export type FacultyIntakeGuidance = {
   sourceUrl: string;
   sourceSection: string;
   checkedOn: string;
+  /** Explicit: this is faculty guidance, not a UGC Uni-Code eligibility rule */
   status: "faculty_published_guidance_needs_cycle_confirmation";
+  /** Short label safe for UI badges */
+  statusLabel: string;
   limitations: string[];
 };
 
 /**
- * Normalized factual subject combinations from the University of Colombo
- * Faculty of Science website. These are not a UGC Uni-Code eligibility engine.
+ * Normalized factual subject combinations from official university faculty pages.
+ * These are not a UGC Uni-Code eligibility engine and must not be treated as one.
  */
 export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
   {
@@ -29,15 +32,21 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     institution: "University of Moratuwa",
     faculty: "Faculty of Engineering",
     intakeName: "Engineering — Common",
-    summary: "The university's academic-programmes page lists passes in Chemistry, Combined Mathematics and Physics for the Engineering Common programme (university course code 008).",
+    summary:
+      "The university's academic-programmes page lists passes in Chemistry, Combined Mathematics and Physics for the Engineering Common programme (university course code 008).",
     subjectGroups: [
-      { label: "Required subjects", choose: 3, subjects: ["Chemistry", "Combined Mathematics", "Physics"] },
+      {
+        label: "Required subjects",
+        choose: 3,
+        subjects: ["Chemistry", "Combined Mathematics", "Physics"],
+      },
     ],
     sourceId: "uom-academic-programmes",
     sourceUrl: "https://www.uom.ac.lk/eap/academicprograms",
     sourceSection: "Physical Science Stream — Engineering Common (Course Code 008)",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
+    statusLabel: "Faculty guidance · needs cycle confirmation",
     limitations: [
       "The displayed code 008 is the university's course code and is not asserted to be a UGC Uni-Code.",
       "The same page identifies its linked UGC handbook as 2024/2025 and warns that rules may be revised; reconfirm the latest admission cycle.",
@@ -53,14 +62,29 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     subjectGroups: [
       { label: "Mathematics", choose: 1, subjects: ["Combined Mathematics", "Higher Mathematics"] },
       { label: "Physics or Chemistry", choose: 1, subjects: ["Chemistry", "Physics"] },
-      { label: "Third subject", choose: 1, subjects: ["Agricultural Science", "Combined Mathematics", "Higher Mathematics", "Biology", "Chemistry", "Physics"] },
+      {
+        label: "Third subject",
+        choose: 1,
+        subjects: [
+          "Agricultural Science",
+          "Combined Mathematics",
+          "Higher Mathematics",
+          "Biology",
+          "Chemistry",
+          "Physics",
+        ],
+      },
     ],
     sourceId: "uoc-faculty-science-undergraduate-programmes",
     sourceUrl: "https://science.cmb.ac.lk/undergraduate-programmes/",
     sourceSection: "Physical Science — Followed AL subjects",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: ["Not linked to a confirmed current UGC Uni-Code.", "Confirm the applicable admission-cycle handbook before relying on this combination."],
+    statusLabel: "Faculty guidance · needs cycle confirmation",
+    limitations: [
+      "Not linked to a confirmed current UGC Uni-Code.",
+      "Confirm the applicable admission-cycle handbook before relying on this combination.",
+    ],
   },
   {
     id: "uoc-biological-science-intake",
@@ -71,21 +95,36 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     subjectGroups: [
       { label: "Biology", choose: 1, subjects: ["Biology"] },
       { label: "Chemistry", choose: 1, subjects: ["Chemistry"] },
-      { label: "Third subject", choose: 1, subjects: ["Physics", "Agricultural Science", "Higher Mathematics", "Mathematics", "Combined Mathematics"] },
+      {
+        label: "Third subject",
+        choose: 1,
+        subjects: [
+          "Physics",
+          "Agricultural Science",
+          "Higher Mathematics",
+          "Mathematics",
+          "Combined Mathematics",
+        ],
+      },
     ],
     sourceId: "uoc-faculty-science-undergraduate-programmes",
     sourceUrl: "https://science.cmb.ac.lk/undergraduate-programmes/",
     sourceSection: "Biological Science — Followed AL subjects",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: ["Not linked to a confirmed current UGC Uni-Code.", "Confirm the applicable admission-cycle handbook before relying on this combination."],
+    statusLabel: "Faculty guidance · needs cycle confirmation",
+    limitations: [
+      "Not linked to a confirmed current UGC Uni-Code.",
+      "Confirm the applicable admission-cycle handbook before relying on this combination.",
+    ],
   },
   {
     id: "uoc-industrial-statistics-mathematical-finance-intake",
     institution: "University of Colombo",
     faculty: "Faculty of Science",
     intakeName: "Industrial Statistics & Mathematical Finance",
-    summary: "Faculty-published subject combination for the Industrial Statistics & Mathematical Finance intake.",
+    summary:
+      "Faculty-published subject combination for the Industrial Statistics & Mathematical Finance intake.",
     subjectGroups: [
       { label: "Required subject", choose: 1, subjects: ["Combined Mathematics"] },
       { label: "Choose two", choose: 2, subjects: ["Higher Mathematics", "Physics", "Chemistry"] },
@@ -95,7 +134,11 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     sourceSection: "Industrial Statistics & Mathematical Finance — Followed AL subjects",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: ["Not linked to a confirmed current UGC Uni-Code.", "Confirm the applicable admission-cycle handbook before relying on this combination."],
+    statusLabel: "Faculty guidance · needs cycle confirmation",
+    limitations: [
+      "Not linked to a confirmed current UGC Uni-Code.",
+      "Confirm the applicable admission-cycle handbook before relying on this combination.",
+    ],
   },
   {
     id: "uoc-biochemistry-molecular-biology-intake",
@@ -113,7 +156,11 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     sourceSection: "Biochemistry & Molecular Biology — Followed AL subjects",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: ["Not linked to a confirmed current UGC Uni-Code.", "Confirm the applicable admission-cycle handbook before relying on this combination."],
+    statusLabel: "Faculty guidance · needs cycle confirmation",
+    limitations: [
+      "Not linked to a confirmed current UGC Uni-Code.",
+      "Confirm the applicable admission-cycle handbook before relying on this combination.",
+    ],
   },
   {
     id: "uoc-medical-imaging-technology-intake",
@@ -131,6 +178,10 @@ export const sriLankaFacultyGuidance: FacultyIntakeGuidance[] = [
     sourceSection: "Medical Imaging Technology — Followed AL subjects",
     checkedOn: "2026-12-24",
     status: "faculty_published_guidance_needs_cycle_confirmation",
-    limitations: ["Not linked to a confirmed current UGC Uni-Code.", "Confirm the applicable admission-cycle handbook before relying on this combination."],
+    statusLabel: "Faculty guidance · needs cycle confirmation",
+    limitations: [
+      "Not linked to a confirmed current UGC Uni-Code.",
+      "Confirm the applicable admission-cycle handbook before relying on this combination.",
+    ],
   },
 ];
