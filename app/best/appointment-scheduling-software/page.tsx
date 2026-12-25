@@ -1,16 +1,44 @@
 import type { Metadata } from "next";
 import ComparisonArticle from "@/components/ComparisonArticle";
+import { buildComparisonMetadata } from "@/lib/seo/comparison-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildComparisonMetadata({
+  path: "/best/appointment-scheduling-software",
   title: "Best Appointment Scheduling Software for Small Business (2026)",
   description:
-    "Compare Calendly, Acuity Scheduling and Cal.com for consultants, coaches and small businesses by free booking limits, calendar connections, payments, intake forms and client workflow.",
-  alternates: { canonical: "/best/appointment-scheduling-software" },
-};
+    "Compare Calendly, Acuity, Cal.com and similar tools for bookings, reminders, payments, and multi-staff calendars — without overbuying.",
+  keywords: [
+    "best appointment scheduling software",
+    "Calendly alternatives",
+    "booking software for small business",
+    "Acuity Scheduling",
+    "Cal.com free",
+  ],
+});
+
+const SCHEDULING_FAQS = [
+  {
+    question: "Do I need Calendly or a full booking system?",
+    answer: "A meeting scheduler is enough for calls and demos. Service businesses that take deposits, packages, or complex intake often need tools closer to Acuity-style appointment management.",
+  },
+  {
+    question: "Are free scheduling plans usable?",
+    answer: "Free tiers often limit event types, calendars, or hosts. Confirm reminder and payment features before publishing a booking link on your site.",
+  },
+  {
+    question: "What should I test before choosing?",
+    answer: "Book, reschedule, cancel, time zones, confirmation emails, and any payment or deposit flow with a real calendar connected.",
+  },
+  {
+    question: "When is multi-staff scheduling worth paying for?",
+    answer: "When two or more people share availability, when no-shows need automated reminders, or when deposits reduce wasted slots enough to cover the plan.",
+  },
+];
 
 export default function Page() {
   return (
     <ComparisonArticle
+      faqs={SCHEDULING_FAQS}
       title="Best Appointment Scheduling Software for Small Business"
       slug="appointment-scheduling-software"
       intro="Consultants and coaches often need a simple booking link, calendar conflict prevention, reminders and a short intake form. Service businesses may also need deposits, packages, recurring sessions, multiple staff calendars or rescheduling rules. This guide separates meeting schedulers from appointment-management tools so you do not pay for a full booking system when a simple consultation link would do."

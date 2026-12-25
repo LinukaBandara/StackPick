@@ -5,238 +5,31 @@ import SoftwareLogo from "@/components/SoftwareLogo";
 import type { ReactNode } from "react";
 
 const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
-  "accounting-for-freelancers": [
-    { href: "/best/accounting-software", title: "Accounting for small businesses" },
-    { href: "/best/free-accounting-software", title: "Free accounting software" },
-    { href: "/best/quickbooks-vs-freshbooks", title: "QuickBooks vs FreshBooks" },
-  ],
-  "accounting-for-small-businesses": [
-    { href: "/best/accounting-for-freelancers", title: "Accounting for freelancers" },
-    { href: "/best/free-accounting-software", title: "Free accounting software" },
-    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
-    { href: "/best/track-business-expenses-without-spreadsheets", title: "Track business expenses" },
-    { href: "/best/quickbooks-vs-xero", title: "QuickBooks vs Xero" },
-  ],
-  "quickbooks-vs-freshbooks": [
-    { href: "/best/accounting-for-freelancers", title: "Accounting for freelancers" },
-    { href: "/best/invoice-clients-as-freelancer", title: "How to invoice freelance clients" },
-    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
-  ],
-  "quickbooks-vs-xero": [
-    { href: "/best/accounting-software", title: "Accounting for small businesses" },
-    { href: "/best/free-accounting-software", title: "Free accounting software" },
-    { href: "/best/track-business-expenses-without-spreadsheets", title: "Track business expenses" },
-  ],
-  "free-accounting-software": [
-    { href: "/best/accounting-software", title: "Accounting for small businesses" },
-    { href: "/best/accounting-for-freelancers", title: "Accounting for freelancers" },
-    { href: "/best/free-invoicing-software", title: "Free invoicing software" },
-    { href: "/best/track-business-expenses-without-spreadsheets", title: "Track expenses without spreadsheets" },
-  ],
-  "crm-for-freelancers": [
-    { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
-    { href: "/best/free-crm-software", title: "Free CRM software" },
-    { href: "/best/manage-customer-leads-as-freelancer", title: "Manage freelance leads" },
-  ],
-  "crm-for-small-businesses": [
-    { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
-    { href: "/best/free-crm-software", title: "Free CRM software" },
-    { href: "/best/hubspot-vs-pipedrive", title: "HubSpot vs Pipedrive" },
-  ],
-  "free-crm-software": [
-    { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
-    { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
-    { href: "/best/hubspot-alternatives-small-businesses", title: "HubSpot alternatives" },
-  ],
-  "invoicing-for-freelancers": [
-    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
-    { href: "/best/free-invoicing-software", title: "Free invoicing software" },
-    { href: "/best/invoice-clients-as-freelancer", title: "How to invoice freelance clients" },
-  ],
-  "invoicing-for-small-businesses": [
-    { href: "/best/invoicing-software", title: "Invoicing software for freelancers" },
-    { href: "/best/free-invoicing-software", title: "Free invoicing software" },
-    { href: "/best/quickbooks-vs-freshbooks", title: "QuickBooks vs FreshBooks" },
-    { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
-  ],
-  "free-invoicing-software": [
-    { href: "/best/invoicing-software", title: "Invoicing software for freelancers" },
-    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
-    { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
-    { href: "/best/freshbooks-vs-wave", title: "FreshBooks vs Wave" },
-  ],
-  "project-management-for-freelancers": [
-    { href: "/best/project-management-software", title: "Project management for small teams" },
-    { href: "/best/free-project-management-software", title: "Free project management software" },
-    { href: "/best/manage-client-projects-without-full-time-team", title: "Manage client projects" },
-  ],
-  "project-management-for-small-teams": [
-    { href: "/best/project-management-for-freelancers", title: "Project management for freelancers" },
-    { href: "/best/free-project-management-software", title: "Free project management software" },
-    { href: "/best/trello-vs-asana", title: "Trello vs Asana" },
-  ],
-  "free-project-management-software": [
-    { href: "/best/project-management-software", title: "Project management for small teams" },
-    { href: "/best/project-management-for-freelancers", title: "Project management for freelancers" },
-    { href: "/best/trello-alternatives", title: "Trello alternatives" },
-  ],
-  "email-marketing-software": [
-    { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
-    { href: "/best/mailchimp-vs-brevo", title: "Mailchimp vs Brevo" },
-    { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
-  ],
-  "mailchimp-vs-brevo": [
-    { href: "/best/email-marketing-software", title: "Email marketing software" },
-    { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
-    { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
-  ],
-  "mailchimp-vs-mailerlite": [
-    { href: "/best/email-marketing-software", title: "Email marketing software" },
-    { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
-    { href: "/best/mailchimp-vs-brevo", title: "Mailchimp vs Brevo" },
-  ],
-  "mailchimp-alternatives": [
-    { href: "/best/email-marketing-software", title: "Email marketing software for small businesses" },
-    { href: "/best/mailchimp-vs-brevo", title: "Mailchimp vs Brevo" },
-    { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
-  ],
-  "free-website-builders": [
-    { href: "/best/website-builders", title: "Website builders for small businesses" },
-    { href: "/best/website-builder-for-freelancers", title: "Website builders for freelancers" },
-    { href: "/best/web-hosting", title: "Web hosting for small businesses" },
-  ],
-  "website-builders": [
-    { href: "/best/free-website-builders", title: "Free website builders" },
-    { href: "/best/website-builder-for-freelancers", title: "Website builders for freelancers" },
-    { href: "/best/web-hosting", title: "Web hosting for small businesses" },
-  ],
-  "website-builder-for-freelancers": [
-    { href: "/best/free-website-builders", title: "Free website builders" },
-    { href: "/best/website-builders", title: "Website builders for small businesses" },
-    { href: "/best/web-hosting", title: "Web hosting for small businesses" },
-  ],
-  "free-scheduling-software": [
-    { href: "/best/appointment-scheduling-software", title: "Appointment scheduling software" },
-    { href: "/best/employee-scheduling-software", title: "Employee scheduling software" },
-    { href: "/best/calendly-vs-google-calendar", title: "Calendly vs Google Calendar" },
-  ],
-  "scheduling-for-small-businesses": [
-    { href: "/best/free-scheduling-software", title: "Free scheduling software" },
-    { href: "/best/appointment-scheduling-software", title: "Appointment scheduling software" },
-    { href: "/best/employee-scheduling-software", title: "Employee scheduling software" },
-  ],
-  "ai-tools-small-businesses": [
-    { href: "/best/free-ai-tools-small-businesses", title: "Free AI tools for small businesses" },
-    { href: "/best/ai-writing-tools-small-businesses", title: "AI writing tools for small businesses" },
-    { href: "/best/ai-automation-tools-small-businesses", title: "AI automation tools" },
-  ],
-  "free-ai-tools-small-businesses": [
-    { href: "/best/ai-tools-small-businesses", title: "AI tools for small businesses" },
-    { href: "/best/ai-tools-marketing-small-businesses", title: "AI tools for small-business marketing" },
-    { href: "/best/ai-writing-tools-small-businesses", title: "AI writing tools" },
-  ],
-  "ai-writing-tools-small-businesses": [
-    { href: "/best/ai-tools-small-businesses", title: "AI tools for small businesses" },
-    { href: "/best/free-ai-tools-small-businesses", title: "Free AI tools for small businesses" },
-    { href: "/best/ai-tools-business-content", title: "AI tools for business content" },
-    { href: "/best/ai-tools-freelancers", title: "AI tools for freelancers" },
-  ],
-  "how-to-choose-software-small-business": [
-    { href: "/best/how-much-business-software-do-you-need", title: "How much business software do you need?" },
-    { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },
-    { href: "/best/switch-business-software-without-losing-data", title: "Switch software without losing data" },
-  ],
-  "how-much-business-software-do-you-need": [
-    { href: "/best/how-to-choose-software-small-business", title: "How to choose business software" },
-    { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },
-    { href: "/best/free-vs-paid-business-software", title: "Free vs paid business software" },
-  ],
-  "simple-small-business-software-stack": [
-    { href: "/best/how-to-choose-software-small-business", title: "How to choose business software" },
-    { href: "/best/how-much-business-software-do-you-need", title: "How much software do you need?" },
-    { href: "/best/automate-repetitive-small-business-tasks", title: "Automate repetitive tasks" },
-  ],
-  "track-business-expenses-without-spreadsheets": [
-    { href: "/best/accounting-software", title: "Accounting for small businesses" },
-    { href: "/best/accounting-for-freelancers", title: "Accounting for freelancers" },
-    { href: "/best/free-accounting-software", title: "Free accounting software" },
-  ],
-  "automate-repetitive-small-business-tasks": [
-    { href: "/best/n8n-vs-make-vs-zapier", title: "n8n vs Make vs Zapier" },
-    { href: "/best/ai-automation-tools-small-businesses", title: "AI automation tools for small businesses" },
-    { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },
-  ],
-  "switch-business-software-without-losing-data": [
-    { href: "/best/how-to-choose-software-small-business", title: "How to choose business software" },
-    { href: "/best/how-much-business-software-do-you-need", title: "How much software do you need?" },
-    { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },
-  ],
-
-  "invoicing-software": [
-    { href: "/best/free-invoicing-software", title: "Best free invoicing software" },
-    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
-    { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
-  ],
   "crm-software": [
     { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
     { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
     { href: "/best/free-crm-software", title: "Best free CRM software" },
     { href: "/best/crm-software-pricing", title: "CRM software pricing for small teams" },
   ],
-  "password-managers": [
-    { href: "/best/business-vpn", title: "Business VPNs for remote teams" },
-    { href: "/best/cloud-storage", title: "Cloud storage for small teams" },
-    { href: "/best/antivirus-endpoint-security", title: "Endpoint security for small business" },
+  "invoicing-software": [
+    { href: "/best/free-invoicing-software", title: "Best free invoicing software" },
+    { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
+    { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
   ],
-  "esignature-software": [
-    { href: "/best/contract-management-software", title: "Contract management software" },
-    { href: "/best/invoicing-software", title: "Invoicing software for freelancers" },
-    { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
+  "accounting-software": [
+    { href: "/best/accounting-for-freelancers", title: "Accounting for freelancers" },
+    { href: "/best/free-accounting-software", title: "Free accounting software" },
+    { href: "/best/quickbooks-vs-xero", title: "QuickBooks vs Xero" },
   ],
-  "form-builders": [
-    { href: "/best/email-marketing-software", title: "Email marketing software" },
-    { href: "/best/survey-nps-software", title: "Survey and customer feedback tools" },
-    { href: "/best/appointment-scheduling-software", title: "Appointment scheduling software" },
-  ],
-  "ai-coding-assistants": [
-    { href: "/best/ai-tools-react-nextjs", title: "AI tools for React and Next.js" },
-    { href: "/best/llm-tools-for-developers", title: "LLM tools for developers" },
-    { href: "/best/github-tools-for-developers", title: "GitHub tools for developers" },
-  ],
-  "ai-meeting-assistants": [
-    { href: "/best/video-conferencing", title: "Video conferencing for small business" },
-    { href: "/best/ai-productivity-tools-freelancers", title: "AI productivity tools for freelancers" },
-    { href: "/best/ai-tools-freelancers", title: "AI tools for freelancers" },
-  ],
-  "chatgpt-vs-claude-for-freelancers": [
-    { href: "/best/ai-tools-freelancers", title: "AI tools for freelancers" },
-    { href: "/best/ai-writing-tools-small-businesses", title: "AI writing tools for small businesses" },
-    { href: "/best/ai-productivity-tools-freelancers", title: "AI productivity tools for freelancers" },
-  ],
-  "ai-tools-freelancers": [
-    { href: "/best/ai-writing-tools-small-businesses", title: "AI writing tools for small business" },
-    { href: "/best/ai-meeting-assistants", title: "AI meeting assistants" },
-    { href: "/best/ai-productivity-tools-freelancers", title: "AI productivity tools for freelancers" },
-  ],
-  "ai-productivity-tools-freelancers": [
-    { href: "/best/ai-tools-freelancers", title: "AI tools for freelancers" },
-    { href: "/best/ai-meeting-assistants", title: "AI meeting assistants" },
-    { href: "/best/automate-repetitive-small-business-tasks", title: "Automate repetitive business tasks" },
-  ],
-  "time-tracking-software": [
-    { href: "/best/invoicing-software", title: "Invoicing software for freelancers" },
-    { href: "/best/invoice-clients-as-freelancer", title: "How to invoice freelance clients" },
+  "project-management-software": [
     { href: "/best/project-management-for-freelancers", title: "Project management for freelancers" },
+    { href: "/best/free-project-management-software", title: "Free project management software" },
+    { href: "/best/trello-vs-asana", title: "Trello vs Asana" },
   ],
-  "appointment-scheduling-software": [
-    { href: "/best/free-scheduling-software", title: "Free scheduling software" },
-    { href: "/best/scheduling-for-small-businesses", title: "Scheduling for small businesses" },
-    { href: "/best/form-builders", title: "Form builders for small business" },
-  ],
-  "n8n-vs-make-vs-zapier": [
-    { href: "/best/automate-repetitive-small-business-tasks", title: "Automate repetitive small-business tasks" },
-    { href: "/best/ai-automation-tools-small-businesses", title: "AI automation tools for small business" },
-    { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },
+  "email-marketing-software": [
+    { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
+    { href: "/best/mailchimp-vs-brevo", title: "Mailchimp vs Brevo" },
+    { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
   ],
 };
 
@@ -248,6 +41,11 @@ export interface ComparisonTool {
   url: string;
 }
 
+export type ComparisonFaq = {
+  question: string;
+  answer: string;
+};
+
 export interface ComparisonArticleProps {
   title: string;
   slug: string;
@@ -255,6 +53,7 @@ export interface ComparisonArticleProps {
   pricingNote?: string;
   tools: ComparisonTool[];
   bottomLine: string;
+  faqs?: ComparisonFaq[];
   children?: ReactNode;
 }
 
@@ -265,6 +64,7 @@ export default function ComparisonArticle({
   pricingNote,
   tools,
   bottomLine,
+  faqs = [],
   children,
 }: ComparisonArticleProps) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stackpick.tech";
@@ -299,6 +99,19 @@ export default function ComparisonArticle({
     ],
   };
 
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }
+      : null;
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -312,6 +125,12 @@ export default function ComparisonArticle({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       {/* Header & Meta */}
       <header className="bg-white border-b border-black/[0.06]">
@@ -476,6 +295,23 @@ export default function ComparisonArticle({
           <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-[#a1a1a6]">{bottomLine}</p>
         </div>
       </section>
+
+      {faqs.length > 0 ? (
+        <section id="faq" className="bg-white border-t border-black/[0.06]">
+          <div className="sp-container py-14 sm:py-16">
+            <p className="sp-eyebrow">Common questions</p>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f]">FAQ</h2>
+            <div className="mt-8 divide-y divide-black/[0.06] border-y border-black/[0.06]">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="py-5">
+                  <h3 className="text-base font-semibold text-[#1d1d1f]">{faq.question}</h3>
+                  <p className="mt-2 max-w-3xl text-sm leading-6 text-[#6e6e73]">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Related guides: contextual internal links to adjacent search intents */}
       {RELATED_GUIDES[slug] && (

@@ -19,8 +19,17 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      ...AI_CRAWLERS.map((agent) => ({ userAgent: agent, allow: "/" })),
+      {
+        userAgent: "*",
+        allow: "/",
+        // Cutoff explorer stays gated until independent cell review + rights clearance.
+        disallow: ["/university/sri-lanka/cutoffs"],
+      },
+      ...AI_CRAWLERS.map((agent) => ({
+        userAgent: agent,
+        allow: "/",
+        disallow: ["/university/sri-lanka/cutoffs"],
+      })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
