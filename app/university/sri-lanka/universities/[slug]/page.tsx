@@ -6,6 +6,7 @@ import {
   INSTITUTION_KIND_LABEL,
   listInstitutionIds,
 } from "@/lib/university/sri-lanka/institution-helpers";
+import { getOfficialWebsite } from "@/lib/university/sri-lanka/official-websites";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +34,7 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
 
   const courses = getCoursesForInstitution(institution);
   const aptitudeCount = courses.filter((c) => c.aptitudeTest).length;
+  const website = getOfficialWebsite(institution.id);
 
   return (
     <main className="min-h-screen bg-white text-[#1D1D1F]">
@@ -57,6 +59,21 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
           Abbreviation in handbook tables: <span className="font-semibold text-[#1D1D1F]">{institution.abbreviation}</span>
         </p>
 
+        {website ? (
+          <p className="mt-4 text-sm">
+            <a href={website.url} target="_blank" rel="noreferrer" className="font-semibold text-[#001D39] hover:underline">
+              Official website ↗
+            </a>
+            <span className="mt-1 block text-xs text-[#6E6E73]">
+              Recorded from {website.sourceTitle} on {website.checkedOn}.
+            </span>
+          </p>
+        ) : (
+          <p className="mt-4 text-sm text-[#6E6E73]">
+            Official website not yet recorded from a primary source.
+          </p>
+        )}
+
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <div className="rounded-[20px] border border-[#D2D2D7] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">Type</p>
@@ -78,6 +95,7 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
           <h2 className="text-lg font-semibold tracking-[-0.02em]">What this profile includes</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-[#6E6E73]">
             <li>Institution identity as listed in the UGC 2025/2026 admissions handbook.</li>
+            <li>Official website only when confirmed on the institution's own site.</li>
             <li>Course titles matched by exact institution name. Not verified Uni-Codes.</li>
             <li>No district cut-offs, no course-specific eligibility rules, and no admission predictions.</li>
           </ul>
@@ -97,7 +115,7 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
         <section className="mt-10">
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">Course–institution pairs ({courses.length})</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6E6E73]">
-            Matched by exact institution name. Course detail routes ship with the student-journey branch.
+            Matched by exact institution name. Detail pages are identity only.
           </p>
           {courses.length === 0 ? (
             <p className="mt-6 rounded-[20px] border border-dashed border-[#D2D2D7] p-8 text-center text-sm text-[#6E6E73]">
@@ -107,12 +125,17 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
           ) : (
             <ul className="mt-6 space-y-3">
               {courses.map((course) => (
-                <li key={course.id} className="rounded-[18px] border border-[#D2D2D7] p-4">
-                  <p className="font-semibold text-[#1D1D1F]">{course.courseTitle}</p>
-                  <p className="mt-1 text-xs text-[#6E6E73]">
-                    Cycle {course.admissionAcademicYear}
-                    {course.aptitudeTest ? " · May need aptitude / practical test" : ""}
-                  </p>
+                <li key={course.id} className="flex flex-col gap-2 rounded-[18px] border border-[#D2D2D7] p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="font-semibold text-[#1D1D1F]">{course.courseTitle}</p>
+                    <p className="mt-1 text-xs text-[#6E6E73]">
+                      Cycle {course.admissionAcademicYear}
+                      {course.aptitudeTest ? " · May need aptitude / practical test" : ""}
+                    </p>
+                  </div>
+                  <Link href={`/university/sri-lanka/courses/${course.id}`} className="text-sm font-semibold text-[#001D39] hover:underline">
+                    View course identity →
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -124,7 +147,7 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
             ← All institutions
           </Link>
           <Link href="/university/sri-lanka" className="text-sm font-semibold text-[#001D39] hover:underline">
-            Sri Lanka admissions guide
+            Sri Lanka overview
           </Link>
         </section>
       </div>
