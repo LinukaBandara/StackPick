@@ -95,6 +95,7 @@ export type EligibilityResult = {
 };
 
 const rank: Record<Grade, number> = { F: 0, S: 1, C: 2, B: 3, A: 4 };
+const allowedMinimumGrades = new Set<Exclude<Grade, "F">>(["S", "C", "B", "A"]);
 
 function isCompleteVerifiedRule(rule: CourseRule): boolean {
   if (rule.review !== "verified" && rule.review !== "published") return false;
@@ -110,7 +111,7 @@ function isCompleteVerifiedRule(rule: CourseRule): boolean {
     if (!Array.isArray(group.subjects) || group.subjects.length === 0) return false;
     if (!Number.isInteger(group.count) || group.count < 1) return false;
     if (group.count > new Set(group.subjects).size) return false;
-    if (!group.minimumGrade || !(group.minimumGrade in rank) || group.minimumGrade === "F") return false;
+    if (!group.minimumGrade || !allowedMinimumGrades.has(group.minimumGrade)) return false;
   }
   return true;
 }
