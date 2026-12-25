@@ -8,6 +8,7 @@ const ITEMS = [
   { href: "/university/sri-lanka#minimum-check", label: "Checker", match: () => false },
   { href: "/university/sri-lanka/courses", label: "Courses", match: (p: string) => p.startsWith("/university/sri-lanka/courses") },
   { href: "/university/sri-lanka/universities", label: "Universities", match: (p: string) => p.startsWith("/university/sri-lanka/universities") },
+  { href: "/university/sri-lanka/compare", label: "Compare", match: (p: string) => p.startsWith("/university/sri-lanka/compare") },
   { href: "/university/sri-lanka/requirements", label: "A/L subjects", match: (p: string) => p.startsWith("/university/sri-lanka/requirements") },
   { href: "/university/sri-lanka/guide", label: "Guide", match: (p: string) => p.startsWith("/university/sri-lanka/guide") },
   { href: "/university/sri-lanka/scholarships", label: "Scholarships", match: (p: string) => p.startsWith("/university/sri-lanka/scholarships") },
