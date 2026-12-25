@@ -31,6 +31,7 @@ export default function SriLankaInstitutionsPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
           <Link href="/university/sri-lanka/courses" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">Browse course–institution pairs →</Link>
+          <Link href="/university/sri-lanka/compare" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">Compare universities →</Link>
           <Link href="/university/sri-lanka/guide" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">Admissions guide →</Link>
           <Link href="/university/sri-lanka/scholarships" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">Scholarships →</Link>
         </div>
@@ -42,7 +43,10 @@ export default function SriLankaInstitutionsPage() {
                   {String(index + 1).padStart(2, "0")} · {INSTITUTION_KIND_LABEL[item.kind]}
                 </p>
                 <h2 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-[#1D1D1F] group-hover:text-[#001D39]">{item.name}</h2>
-                <p className="mt-2 text-sm text-[#6E6E73]">Abbreviation: {item.abbreviation}</p>
+                <p className="mt-2 text-sm text-[#6E6E73]">
+                  {item.location} · {item.province} Province
+                </p>
+                <p className="mt-1 text-xs text-[#6E6E73]">Abbreviation: {item.abbreviation}</p>
                 <span className="mt-4 inline-flex text-xs font-semibold text-[#001D39] group-hover:underline">View institution profile →</span>
               </Link>
               <a href={item.officialWebsite} target="_blank" rel="noopener noreferrer"
@@ -56,7 +60,7 @@ export default function SriLankaInstitutionsPage() {
         <p className="mt-10 text-xs leading-6 text-[#6E6E73]">
           Institution identities: UGC Student Handbook 2025/2026 (English). Official website links
           are sourced from the Ministry of Higher Education directory or the institution's own
-          parent-unit directory. Website links do not imply endorsement or verify admissions claims.
+          parent-unit directory. Locations from the MOHE universities address list. Website links do not imply endorsement or verify admissions claims.
         </p>
       </div>
     </div>
