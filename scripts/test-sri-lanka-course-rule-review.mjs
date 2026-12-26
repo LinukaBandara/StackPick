@@ -21,10 +21,10 @@ const validSyntheticDraft: CourseRuleReviewDraft = {
     status: "reviewed",
     subjectRules: [{ label: "Synthetic required subjects", subjects: ["Physics"], count: 1, minimumGrade: "S" }],
   },
-  olRequirements: { status: "not_applicable", requirements: [] },
-  aptitudeRequirement: { status: "not_applicable", requirement: "unknown" },
-  exceptions: { status: "not_applicable", items: [] },
-  rightsReview: "cleared",
+  olRequirements: { status: "not_applicable", requirements: [], notApplicableReason: "Synthetic source explicitly has no O/L requirement." },
+  aptitudeRequirement: { status: "not_applicable", requirement: "unknown", notApplicableReason: "Synthetic source explicitly has no aptitude requirement." },
+  exceptions: { status: "not_applicable", items: [], notApplicableReason: "Synthetic source explicitly lists no exceptions." },
+  rightsReview: { status: "cleared", evidenceReference: "synthetic written clearance fixture", checkedBy: "rights-reviewer", checkedAt: "2026-12-26" },
   reviewStatus: "verified",
   extractedBy: "extractor-a",
   extractedAt: "2026-12-26",
@@ -36,7 +36,7 @@ const valid = validateCourseRuleReviewDraft(validSyntheticDraft);
 assert.equal(valid.publishable, true);
 assert.deepEqual(valid.blockers, []);
 
-const blockedRights = validateCourseRuleReviewDraft({ ...validSyntheticDraft, rightsReview: "pending" });
+const blockedRights = validateCourseRuleReviewDraft({ ...validSyntheticDraft, rightsReview: { status: "pending" } });
 assert.equal(blockedRights.publishable, false);
 assert.ok(blockedRights.blockers.some((blocker) => blocker.includes("rights")));
 
