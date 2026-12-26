@@ -9,7 +9,7 @@ export default function InternationalPage() {
   return <div className="edu-wrap edu-section">
     <Link href="/university" className="edu-secondary">← University</Link>
     <h1 className="edu-display mt-6">Study beyond borders.</h1>
-    <p className="edu-muted mt-5 max-w-2xl text-lg">Five country-specific starting points for choosing courses, checking entry requirements and finding official funding resources.</p>
+    <p className="edu-muted mt-5 max-w-2xl text-lg">Five country-specific starting points with official institution directories, recognition checks, selected university examples and funding resources.</p>
     <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {INTERNATIONAL_GUIDES.map(g=><article className="edu-card flex flex-col" key={g.slug}>
         <p className="edu-kicker">{g.region}</p><h2 className="mt-3 text-2xl font-semibold">{g.name}</h2>
@@ -17,6 +17,6 @@ export default function InternationalPage() {
         <Link className="edu-primary mt-auto self-start" href={"/university/international/"+g.slug}>Explore {g.name}</Link>
       </article>)}
     </div>
-    <p className="edu-muted mt-8 text-sm">These are source-linked guides, not local admissions calculators or a verified mirror of international course databases. Always confirm individual programme information at its official source.</p>
+    <p className="edu-muted mt-8 text-sm">These guides connect you directly to official directories and selected university examples, not local admissions calculators or a complete mirror of international course databases. Always confirm individual programme information at its official source.</p>
   </div>;
 }

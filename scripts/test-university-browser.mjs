@@ -69,6 +69,15 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 await page.goto(base+"/university/international",{waitUntil:"networkidle"});
 await page.getByRole("link",{name:"Explore Germany"}).click();
 await page.getByRole("heading",{name:"Study in Germany"}).waitFor();
+await page.getByRole("heading",{name:"Find and check institutions"}).waitFor();
+const institutionSearch=page.locator("#international-school-search");
+await institutionSearch.fill("Heidelberg");
+await page.getByRole("heading",{name:"Heidelberg University"}).waitFor();
+assert.equal(await page.getByRole("heading",{name:"Technical University of Munich"}).count(),0);
+await institutionSearch.fill("no matching school");
+await page.getByText("No matching local example.",{exact:false}).waitFor();
+await page.getByRole("button",{name:"Clear search"}).click();
+await page.getByRole("heading",{name:"Technical University of Munich"}).waitFor();
 const countryAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
 assert.equal(countryAxe.violations.length,0);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -92,6 +101,18 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 const translatedAxe=await new AxeBuilder({page}).include("#minimum-check").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
 assert.equal(translatedAxe.violations.length,0);
 console.log("Multilingual picker, same result in Sinhala and Tamil, reset and 320px reflow passed.");
+for(const slug of ["united-kingdom","australia","canada","united-states","germany"]){
+ await page.goto(base+"/university/international/"+slug,{waitUntil:"networkidle"});
+ assert.equal(await page.locator("#international-school-search").count(),1);
+ assert.equal(await page.locator("#institution-directory").count(),1);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),slug+" 320px reflow");
+ const axe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(axe.violations.length,0,slug+" axe");
+}
+await page.screenshot({path:"/tmp/stackpick-international-mobile.png",fullPage:true});
+await page.setViewportSize({width:1440,height:1000});
+await page.screenshot({path:"/tmp/stackpick-international-desktop.png",fullPage:true});
+console.log("All five international directory layouts passed 320px reflow and targeted axe checks.");
 console.log("New score comparison, keyboard, privacy request, language, country and axe checks passed.");
 
 console.log(JSON.stringify({errors, desktopViolations:desktopAxe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})),mobileViolations:mobileAxe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))},null,2));

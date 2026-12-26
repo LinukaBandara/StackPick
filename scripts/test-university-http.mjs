@@ -15,6 +15,7 @@ for (const path of routes) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   assert.match(html, /<h1[\s>]/, path + " should have a visible-heading element");
+  if (path.startsWith("/university/international/")) assert.match(html,/Find and check institutions/);
   if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages")) assert.match(html, /name="robots" content="noindex, follow"/);
   if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
 }

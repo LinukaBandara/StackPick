@@ -50,3 +50,18 @@ for(const subjects of ["yes","no","unsure"])for(const attempts of ["1","2","3","
 assert.equal(ids.size,7);
 for(const lang of ["si","ta"])assert.deepEqual(Object.keys(LOCALIZED_RESULTS[lang]).sort(),[...ids].sort());
 console.log("All seven eligibility result states have complete multilingual copy.");
+
+import { DIRECTORY_AUTHORITIES, INTERNATIONAL_INSTITUTIONS, getInternationalInstitutions } from "../lib/university/international-institutions.ts";
+assert.equal(INTERNATIONAL_INSTITUTIONS.length,10);
+assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,10);
+assert.deepEqual(Object.keys(DIRECTORY_AUTHORITIES).sort(),INTERNATIONAL_GUIDES.map(g=>g.slug).sort());
+for(const guide of INTERNATIONAL_GUIDES){
+ const authority=DIRECTORY_AUTHORITIES[guide.slug];
+ assert.equal(new URL(authority.search.url).protocol,"https:");
+ assert.equal(new URL(authority.recognition.url).protocol,"https:");
+ assert.equal(getInternationalInstitutions(guide.slug).length,2);
+ assert.equal(getInternationalInstitutions(guide.slug,"not found").length,0);
+}
+assert.equal(getInternationalInstitutions("canada"," waterloo ")[0].id,"waterloo");
+assert.equal(getInternationalInstitutions("unknown").length,0);
+console.log("International institution directory and source registry tests passed.");
