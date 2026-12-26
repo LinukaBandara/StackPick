@@ -15,6 +15,14 @@ export type OLevelRequirement = {
   minimumGrade: "S" | "C" | "B" | "A";
 };
 
+export type ALSubjectAlternative = {
+  label: string;
+  /** Groups within one branch are AND; alternatives themselves are OR. */
+  groups: SubjectRule[];
+  /** Explicitly records whether one A/L subject may satisfy multiple groups. */
+  distinctSubjectsAcrossGroups: boolean;
+};
+
 export type CourseRuleReviewDraft = {
   id: string;
   courseIdentityId: string;
@@ -26,7 +34,7 @@ export type CourseRuleReviewDraft = {
   section22Reference: string;
   identityMatch: "pending" | "confirmed" | "mismatch";
   sources: CourseRuleReviewSource[];
-  alRequirements: { status: ReviewSectionStatus; subjectRules: SubjectRule[] };
+  alRequirements: { status: ReviewSectionStatus; alternatives: ALSubjectAlternative[] };
   olRequirements: { status: ReviewSectionStatus; requirements: OLevelRequirement[]; notApplicableReason?: string };
   aptitudeRequirement: {
     status: ReviewSectionStatus;
@@ -95,16 +103,26 @@ export function validateCourseRuleReviewDraft(
   if (draft.alRequirements.status !== "reviewed") {
     blockers.push("A/L subject requirements have not completed independent review.");
   }
-  if (draft.alRequirements.status === "reviewed" && !draft.alRequirements.subjectRules.length) {
-    blockers.push("Reviewed A/L requirements must contain at least one subject group.");
+  if (draft.alRequirements.status === "reviewed" && !draft.alRequirements.alternatives.length) {
+    blockers.push("Reviewed A/L requirements must contain at least one valid alternative branch.");
   }
   if (draft.alRequirements.status === "reviewed") {
-    for (const group of draft.alRequirements.subjectRules) {
-      const subjects = group.subjects.filter((subject) => subject.trim().length > 0);
-      if (subjects.length !== group.subjects.length || subjects.length === 0) blockers.push("A/L subject groups must contain non-empty subject names.");
-      if (new Set(subjects).size !== subjects.length) blockers.push("A/L subject groups cannot repeat a subject.");
-      if (!Number.isInteger(group.count) || group.count < 1 || group.count > subjects.length) blockers.push("A/L subject group has an invalid required subject count.");
-      if (!["S", "C", "B", "A"].includes(group.minimumGrade)) blockers.push("A/L subject group has an invalid minimum grade.");
+    for (const alternative of draft.alRequirements.alternatives) {
+      if (!alternative.label.trim()) blockers.push("Every A/L alternative branch needs a label.");
+      if (!Array.isArray(alternative.groups) || alternative.groups.length === 0) {
+        blockers.push("Every A/L alternative branch must contain at least one required subject group.");
+        continue;
+      }
+      if (typeof alternative.distinctSubjectsAcrossGroups !== "boolean") {
+        blockers.push("A/L alternatives must explicitly say whether subjects can be reused across requirement groups.");
+      }
+      for (const group of alternative.groups) {
+        const subjects = group.subjects.filter((subject) => subject.trim().length > 0);
+        if (subjects.length !== group.subjects.length || subjects.length === 0) blockers.push("A/L subject groups must contain non-empty subject names.");
+        if (new Set(subjects).size !== subjects.length) blockers.push("A/L subject groups cannot repeat a subject.");
+        if (!Number.isInteger(group.count) || group.count < 1 || group.count > subjects.length) blockers.push("A/L subject group has an invalid required subject count.");
+        if (!["S", "C", "B", "A"].includes(group.minimumGrade)) blockers.push("A/L subject group has an invalid minimum grade.");
+      }
     }
   }
   if (!["reviewed", "not_applicable"].includes(draft.olRequirements.status)) {
