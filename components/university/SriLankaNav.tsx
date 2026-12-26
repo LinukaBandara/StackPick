@@ -19,7 +19,7 @@ const ITEMS = [
   { href: "/university/sri-lanka/scholarships", label: "Scholarships", match: (p: string) => p.startsWith("/university/sri-lanka/scholarships") },
 ] as const;
 
-export default function SriLankaNav() {
+export default function SriLankaNav({showCutoffPreview=false}:{showCutoffPreview?:boolean}) {
   const pathname = usePathname() || "";
 
   return (
@@ -34,6 +34,7 @@ export default function SriLankaNav() {
         >
           ← University
         </Link>
+        {showCutoffPreview&&<Link href="/university/sri-lanka/cutoffs" aria-current={pathname.startsWith("/university/sri-lanka/cutoffs")?"page":undefined} className={`shrink-0 rounded-full px-3 py-3 text-xs font-semibold ${pathname.startsWith("/university/sri-lanka/cutoffs")?"bg-[#0d4c55] text-white":"text-[#1D1D1F]"}`}>Cutoff preview</Link>}
         {ITEMS.map((item) => {
           const active = item.match(pathname);
           return (

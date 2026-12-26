@@ -33,3 +33,6 @@ The scoped preview-quality engineering is ready for review; the complete automat
 
 ## Follow-up: complete scan-position inventory
 See [2017/2018 scanned source staging and review packets](2017-18-scan-and-review-packets.md). All nine scanned pages now have geometry-backed candidate positions (5,475), including 2,750 two-mode preliminary OCR matches. Together with the nine text sources, all ten located cycles have 60,825 private candidate positions and 92 per-page review packets. Zero independent human approvals are recorded; scan and text validation remain blocked. No public runtime changes or raw data publication occurred in this tooling batch.
+
+## Follow-up: practical 2025/26 cutoff preview
+The owner requested a simpler review approach after reviewing the Sarungal functionality reference. See [2025/26 cutoff preview](2025-26-cutoff-preview.md). The existing credited 2025/26 transcription is now usable in an explicit local preview, with direct official PDF page links and automated parity evidence, not silently relabeled as human verified. Production remains off by default/noindex; no bulk release of other years or forecasts is approved.

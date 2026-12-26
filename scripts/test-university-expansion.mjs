@@ -99,3 +99,21 @@ for(const lang of ["si","ta"]){
  assert.deepEqual(Object.keys(ARCHIVE_COPY[lang]).sort(),Object.keys(ARCHIVE_COPY.en).sort());
  assert.ok(Object.values(ARCHIVE_COPY[lang]).every(v=>typeof v==="string"&&v.length>0));
 }
+
+import {compareCutoff,cutoffState,filterCutoffs,cutoffPreviewEnabled} from "../lib/university/sri-lanka/cutoff-preview.ts";
+assert.equal(cutoffPreviewEnabled({NODE_ENV:"production"}),false);
+assert.equal(cutoffPreviewEnabled({NODE_ENV:"production",STACKPICK_CUTOFF_PREVIEW:"0"}),false);
+assert.equal(cutoffPreviewEnabled({NODE_ENV:"production",STACKPICK_CUTOFF_PREVIEW:"1"}),true);
+assert.equal(cutoffPreviewEnabled({NODE_ENV:"development"}),true);
+const fixture=[{id:"a",course:"Synthetic A",university:"Synthetic University",allIslandMerit:false,aptitudeTest:false,districtCutoffs:{Colombo:1.0001},nqcDistricts:[],sourcePage:1},{id:"b",course:"Synthetic B",university:"Synthetic University",allIslandMerit:false,aptitudeTest:false,districtCutoffs:{Colombo:null},nqcDistricts:["Colombo"],sourcePage:1}];
+assert.deepEqual(compareCutoff("1.0000",1.0001),{relation:"below",difference:-.0001});
+assert.equal(compareCutoff("1e0",1),null);
+assert.equal(cutoffState(fixture[1],"Colombo").kind,"nqc");
+assert.equal(cutoffState(fixture[1],"Galle").kind,"missing");
+const filters={query:"",district:"Colombo",institution:"all",state:"all",sort:"name",score:""};
+assert.equal(filterCutoffs(fixture,{...filters,state:"nqc"}).length,1);
+assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"1.0000"}).length,0);
+assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"1.0001"}).length,1);
+assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"invalid"}).length,0);
+assert.doesNotMatch(readFileSync("app/university/sri-lanka/cutoffs/CutoffExplorer.tsx","utf8"),/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs/);
+console.log("Cutoff opt-in preview, precise arithmetic, distinct NQC and privacy tests passed.");

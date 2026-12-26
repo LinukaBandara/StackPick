@@ -26,7 +26,12 @@ for(const lang of ["si","ta"]){
 const malformed=await (await fetch(base+"/university/sri-lanka?lang=unknown")).text();
 assert.match(malformed,/<section[^>]+lang="en"/);
 const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
-assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
+if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
+ assert.equal(blocked.status,200,"Explicitly enabled local review preview");
+ const html=await blocked.text();
+ assert.match(html,/Explore historical cut-offs/);
+ assert.match(html,/name="robots" content="noindex, nofollow"/);
+}else assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
 assert.ok(sitemap.includes("/university/methodology"));
 assert.ok(sitemap.includes("/best/invoicing-software"));
@@ -41,4 +46,4 @@ assert.ok(!sitemap.includes("/university/sri-lanka/cutoffs"));
 assert.ok(!sitemap.includes("/university/sri-lanka/scholarships"));
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(locs.length, new Set(locs).size);
-console.log(`HTTP smoke checks passed for ${routes.length} routes, blocked cutoff route, and ${locs.length} sitemap URLs.`);
+console.log(`HTTP smoke checks passed for ${routes.length} routes, cutoff release switch, and ${locs.length} sitemap URLs.`);
