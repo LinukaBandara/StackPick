@@ -23,7 +23,7 @@ export type CourseRuleReviewDraft = {
   admissionYear: string;
   examinationYear: number;
   uniCode: string;
-  section22CourseCode: string;
+  section22Reference: string;
   identityMatch: "pending" | "confirmed" | "mismatch";
   sources: CourseRuleReviewSource[];
   alRequirements: { status: ReviewSectionStatus; subjectRules: SubjectRule[] };
@@ -73,7 +73,7 @@ export function validateCourseRuleReviewDraft(
   if (!draft.courseTitle.trim()) blockers.push("Missing official course title.");
   if (!draft.institutionName.trim()) blockers.push("Missing institution name.");
   if (!/^\d{3}[A-Z]$/.test(draft.uniCode)) blockers.push("Uni-Code must match the official four-character format.");
-  if (!/^\d{3}$/.test(draft.section22CourseCode)) blockers.push("UGC Section 2.2 course code must be recorded separately as a three-digit code.");
+  if (!/^2\.2(?:\.\d+)+$/.test(draft.section22Reference)) blockers.push("UGC Section 2.2 heading reference must use its hierarchical section format (for example, 2.2.3.1).");
   if (draft.identityMatch !== "confirmed") blockers.push("Course, institution and Uni-Code mapping has not been independently confirmed.");
   if (!draft.admissionYear.trim()) blockers.push("Missing admission academic year.");
   if (!Number.isInteger(draft.examinationYear) || draft.examinationYear < 2000) blockers.push("Invalid A/L examination year.");
