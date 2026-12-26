@@ -11,34 +11,39 @@ const identitiesById = new Map(identities.map((identity) => [identity.id, identi
 const programmeIds = new Set();
 
 for (const programme of verifiedProgrammeFields) {
-  assert.ok(!programmeIds.has(programme.courseIdentityId), \`Duplicate programme field record: \${programme.courseIdentityId}\`);
-  programmeIds.add(programme.courseIdentityId);
+  const id = programme.courseIdentityId;
+  assert.ok(!programmeIds.has(id), "Duplicate programme field record: " + id);
+  programmeIds.add(id);
 
-  const identity = identitiesById.get(programme.courseIdentityId);
-  assert.ok(identity, \`Programme record has no course identity: \${programme.courseIdentityId}\`);
-  assert.equal(programme.courseTitle, identity.courseTitle, \`Course title mismatch: \${programme.courseIdentityId}\`);
-  assert.equal(programme.institutionName, identity.institutionName, \`Institution mismatch: \${programme.courseIdentityId}\`);
+  const identity = identitiesById.get(id);
+  assert.ok(identity, "Programme record has no course identity: " + id);
+  assert.equal(programme.courseTitle, identity.courseTitle, "Course title mismatch: " + id);
+  assert.equal(programme.institutionName, identity.institutionName, "Institution mismatch: " + id);
 
-  assert.ok(programme.sources.length > 0, \`Missing official source: \${programme.courseIdentityId}\`);
-  assert.match(programme.reviewedAt, /^\d{4}-\d{2}-\d{2}$/, \`Invalid reviewedAt: \${programme.courseIdentityId}\`);
-  assert.ok(["verified", "partial"].includes(programme.review), \`Invalid review status: \${programme.courseIdentityId}\`);
+  assert.ok(programme.sources.length > 0, "Missing official source: " + id);
+  assert.match(programme.reviewedAt, /^\\d{4}-\\d{2}-\\d{2}$/, "Invalid reviewedAt: " + id);
+  assert.ok(["verified", "partial"].includes(programme.review), "Invalid review status: " + id);
 
   for (const source of programme.sources) {
     const url = new URL(source.url);
-    assert.equal(url.protocol, "https:", \`Non-HTTPS source URL: \${programme.courseIdentityId}\`);
-    assert.ok(url.hostname.endsWith(".lk"), \`Non-Sri Lankan official domain requires manual review: \${source.url}\`);
-    assert.ok(source.label.trim().length > 0, \`Missing source label: \${programme.courseIdentityId}\`);
+    assert.equal(url.protocol, "https:", "Non-HTTPS source URL: " + id);
+    assert.ok(url.hostname.endsWith(".lk"), "Non-Sri Lankan official domain requires manual review: " + source.url);
+    assert.ok(source.label.trim().length > 0, "Missing source label: " + id);
   }
 
   if (programme.review === "verified") {
     assert.ok(
       programme.faculty || programme.qualificationAwarded || programme.duration || programme.campusOrLocation,
-      \`Verified record has no substantive programme field: \${programme.courseIdentityId}\`
+      "Verified record has no substantive programme field: " + id
     );
   }
 }
 
 assert.ok(verifiedProgrammeFields.length >= 40, "Expected expanded Sri Lanka programme coverage after this batch");
 console.log("Sri Lanka programme metadata integrity tests passed");
-console.log(\`Programme records: \${verifiedProgrammeFields.length}; verified: \${verifiedProgrammeFields.filter((p) => p.review === "verified").length}; partial: \${verifiedProgrammeFields.filter((p) => p.review === "partial").length}\`);
-console.log(\`Matched course identities: \${programmeIds.size}; total available identities: \${identities.length}\`);
+console.log(
+  "Programme records: " + verifiedProgrammeFields.length +
+  "; verified: " + verifiedProgrammeFields.filter((p) => p.review === "verified").length +
+  "; partial: " + verifiedProgrammeFields.filter((p) => p.review === "partial").length
+);
+console.log("Matched course identities: " + programmeIds.size + "; total available identities: " + identities.length);
