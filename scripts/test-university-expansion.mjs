@@ -115,7 +115,7 @@ assert.equal(filterCutoffs(fixture,{...filters,state:"nqc"}).length,1);
 assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"1.0000"}).length,0);
 assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"1.0001"}).length,1);
 assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"invalid"}).length,0);
-assert.doesNotMatch(readFileSync("app/university/sri-lanka/cutoffs/CutoffExplorer.tsx","utf8"),/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs/);
+assert.doesNotMatch(readFileSync("app/university/sri-lanka/cutoffs/CutoffExplorer.tsx","utf8"),/sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs|districtCutoffs/);
 console.log("Cutoff opt-in preview, precise arithmetic, distinct NQC and privacy tests passed.");
 
 import {describeHistory} from "../lib/university/sri-lanka/history-workspace.ts";
@@ -141,3 +141,14 @@ assert.match(primaryPage,/Explore 2025\/2026 cutoffs/);
 assert.doesNotMatch(primaryPage,/href: "\/university\/sri-lanka\/history"/);
 assert.doesNotMatch(readFileSync("components/university/SriLankaNav.tsx","utf8"),/label: "Multi-year comparison"/);
 console.log("Current-cycle scope: optional archive retained, multi-year workflow removed from primary navigation.");
+
+import {matchCutoffs,validateMatchInput} from "../lib/university/sri-lanka/cutoff-match.ts";
+const result=matchCutoffs(fixture,{district:"Colombo",score:"1.0001",interest:""});
+assert.deepEqual(result,{total:2,numeric:1,matched:1,nqc:1,missing:0,percentage:100,examples:[{id:"a",course:"Synthetic A",university:"Synthetic University",aptitudeTest:false,allIslandMerit:false}]});
+assert.equal(matchCutoffs(fixture,{district:"Colombo",score:"1.0000",interest:""}).percentage,0);
+assert.equal(matchCutoffs(fixture,{district:"Colombo",score:"1",interest:"Synthetic B"}).percentage,null);
+assert.equal(validateMatchInput({district:"Colombo",score:"1e0",interest:""},["Colombo"]),null);
+assert.equal(validateMatchInput({district:"Colombo",score:"1",interest:"",name:"student"},["Colombo"]),null);
+assert.equal(validateMatchInput({district:"Unknown",score:"1",interest:""},["Colombo"]),null);
+assert.equal(validateMatchInput({district:"Colombo",score:"1.0001",interest:""},["Colombo"]).score,"1.0001");
+console.log("Server match counts, NQC denominator, input validation and restricted response tests passed.");

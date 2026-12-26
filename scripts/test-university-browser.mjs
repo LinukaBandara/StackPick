@@ -82,19 +82,16 @@ const scoreAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a
 assert.equal(scoreAxe.violations.length,0);
 if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  await page.goto(base+"/university/sri-lanka/cutoffs",{waitUntil:"networkidle"});
- await page.getByRole("heading",{name:"Explore 2025/2026 cutoffs."}).waitFor();
- await page.locator("#cutoff-search").fill("medicine");
- await page.getByRole("link",{name:"MEDICINE",exact:true}).first().waitFor();
+ await page.getByRole("heading",{name:"Find your university matches."}).waitFor();
  await page.locator("#cutoff-district").selectOption("Ratnapura");
- await page.getByRole("heading",{name:"Historical values · Ratnapura"}).waitFor();
- await page.locator("#cutoff-score").fill("1.2345");
- await page.locator("#cutoff-state").selectOption("at-or-above");
+ await page.locator("#cutoff-score").fill("2.9999");
+ await page.locator("#cutoff-interest").fill("medicine");
+ await page.getByRole("button",{name:"Find my matches"}).click();
+ await page.getByRole("heading",{name:"Your 2025/2026 cutoff match rate"}).waitFor();
+ await page.getByText("Not your probability of admission.",{exact:false}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await page.getByRole("button",{name:"Reset filters"}).click();
- await page.locator("#cutoff-state").selectOption("nqc");
- await page.getByText("No Qualified Candidates; not zero.").first().waitFor();
- await page.getByRole("button",{name:"Reset filters"}).click();
- await page.getByText("260 matching records · page 1 of 13").waitFor();
+ await page.getByRole("button",{name:"Reset",exact:true}).click();
+ assert.equal(await page.locator("#cutoff-score").inputValue(),"");
  const cutoffAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(cutoffAxe.violations.length,0);
 }

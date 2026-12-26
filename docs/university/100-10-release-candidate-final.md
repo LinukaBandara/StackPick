@@ -42,3 +42,6 @@ See [ten-cycle workspace batch](ten-cycle-release-batch.md). The historical work
 
 ## Owner scope decision: current supported cycle only
 The owner no longer requires old cutoff datasets. Historical bulk publication and production prediction are removed from launch scope. Existing optional archive and private research tools remain for backward compatibility; the student landing page and navigation prioritize the 2025/2026 supported cycle. Only the current-cycle publication basis and explicitly approved release remain necessary for the cutoff feature. Other applicable evidence and accessibility checks still apply; no public release or deployment is implied.
+
+## Result-first cutoff match revision
+The current-cycle review preview now keeps the bulk table out of browser props and JSON responses. The server computes the numeric record match rate and returns bounded examples, not individual thresholds or admission probability. This is a functional, original UI inspired only by the reference workflow. Existing repository data is not made private by this decision. The server receives a score/district/search for calculation; production logging, rate limiting/abuse controls and publication basis remain release gates. Grades and course-specific conditions remain separate from the percentage. Explicit owner release approval required.
