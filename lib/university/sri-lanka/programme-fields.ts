@@ -290,7 +290,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Engineering",
     "qualificationAwarded": "Bachelor of the Science of Engineering Honours in Electronic and Intelligent Systems Engineering",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://eng.pdn.ac.lk/academic/undergraduate-programme/",
     "notes": "The faculty's undergraduate programme page lists this as a degree offered alongside the four-year Engineering programme.",
@@ -310,7 +309,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Agriculture",
     "qualificationAwarded": "BSc Degree in Agricultural Technology and Management",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://agri.pdn.ac.lk/undergraduate-programme",
     "notes": "The faculty describes an eight-semester degree programme completed over four academic years.",
@@ -330,7 +328,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Agriculture",
     "qualificationAwarded": "BSc Degree in Animal Science and Fisheries",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://agri.pdn.ac.lk/undergraduate-programme",
     "notes": "The faculty describes this as a four-year degree programme with academic, practical, industrial-training and research components.",
@@ -374,7 +371,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science or Bachelor of Science Honours",
     "duration": "3 years (BSc) or 4 years (BSc Honours)",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://sci.pdn.ac.lk/undergraduate-programmes.php",
     "notes": "The faculty describes a general BSc route and an honours route. Entry to the honours route is subject to the faculty's selection criteria; this record does not represent a guaranteed honours progression.",
@@ -394,7 +390,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science or Bachelor of Science Honours",
     "duration": "3 years (BSc) or 4 years (BSc Honours)",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://sci.pdn.ac.lk/undergraduate-programmes.php",
     "notes": "The faculty describes general BSc and honours study routes. Honours progression is subject to the published faculty selection criteria.",
@@ -414,7 +409,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science Honours in Statistics and Operations Research",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://sci.pdn.ac.lk/undergraduate-programmes.php",
     "notes": "The faculty lists a four-year BSc Honours in Statistics and Operations Research programme for students admitted through separate UGC windows.",
@@ -434,7 +428,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Arts",
     "qualificationAwarded": "Bachelor of Science in Geographical Information Science (Honours)",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://arts.pdn.ac.lk/main/downloads/general/Undergraduate-Prospectus-2026-Entry.pdf",
     "notes": "The Faculty of Arts 2026-entry prospectus lists this as a four-year honours degree and states that the UGC determines its direct intake.",
@@ -454,7 +447,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Arts",
     "qualificationAwarded": "Bachelor of Arts General or Bachelor of Arts Honours",
     "duration": "3 years (BA General) or 4 years (BA Honours)",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://arts.pdn.ac.lk/academic/under_pro.php",
     "notes": "The faculty lists a three-year BA General route and four-year honours degrees. Individual honours disciplines have separate programme structures.",
@@ -478,7 +470,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Department of Law, Faculty of Arts",
     "qualificationAwarded": "Bachelor of Laws (LLB)",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://arts.pdn.ac.lk/main/downloads/general/Undergraduate-Prospectus-2026-Entry.pdf",
     "notes": "The 2026-entry prospectus lists the Bachelor of Laws as a four-year programme and the Department of Law describes a fully-fledged four-year LLB.",
@@ -508,7 +499,11 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage"
+        "url": "https://ahs.pdn.ac.lk/deanmessage",
+        {
+          "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
+          "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
+        }
       }
     ],
     "reviewedAt": "2026-12-26",
@@ -531,7 +526,11 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage"
+        "url": "https://ahs.pdn.ac.lk/deanmessage",
+        {
+          "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
+          "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
+        }
       }
     ],
     "reviewedAt": "2026-12-26",
@@ -554,7 +553,11 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage"
+        "url": "https://ahs.pdn.ac.lk/deanmessage",
+        {
+          "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
+          "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
+        }
       }
     ],
     "reviewedAt": "2026-12-26",
@@ -577,7 +580,11 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage"
+        "url": "https://ahs.pdn.ac.lk/deanmessage",
+        {
+          "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
+          "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
+        }
       }
     ],
     "reviewedAt": "2026-12-26",
@@ -600,7 +607,11 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage"
+        "url": "https://ahs.pdn.ac.lk/deanmessage",
+        {
+          "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
+          "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
+        }
       }
     ],
     "reviewedAt": "2026-12-26",
@@ -613,7 +624,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science or Bachelor of Science Honours",
     "duration": "3 years (BSc) or 4 years (BSc Honours)",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Colombo",
     "officialCoursePage": "https://science.cmb.ac.lk/undergraduate-programmes/",
     "notes": "The Faculty of Science lists Biochemistry & Molecular Biology among its internal degree streams and states the BSc and BSc Honours durations as three and four years respectively.",
@@ -633,7 +643,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science or Bachelor of Science Honours",
     "duration": "3 years (BSc) or 4 years (BSc Honours)",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Colombo",
     "officialCoursePage": "https://science.cmb.ac.lk/undergraduate-programmes/",
     "notes": "The Faculty of Science lists Physical Sciences among its internal degree streams and states the BSc and BSc Honours durations as three and four years respectively.",
@@ -653,7 +662,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Science",
     "qualificationAwarded": "Bachelor of Science or Bachelor of Science Honours",
     "duration": "3 years (BSc) or 4 years (BSc Honours)",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Colombo",
     "officialCoursePage": "https://science.cmb.ac.lk/undergraduate-programmes/",
     "notes": "The Faculty of Science lists Industrial Statistics & Mathematical Finance among its internal degree streams and states the BSc and BSc Honours durations as three and four years respectively.",
@@ -673,7 +681,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "University of Colombo School of Computing (UCSC)",
     "qualificationAwarded": "Bachelor of Science in Information Systems or Bachelor of Science Honours in Information Systems",
     "duration": "3 years or 4 years",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Colombo",
     "officialCoursePage": "https://ucsc.cmb.ac.lk/ug-information-systems/",
     "notes": "UCSC's programme page identifies the BSc Information Systems degree and a three- or four-year pathway.",
@@ -693,7 +700,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Information Technology",
     "qualificationAwarded": "Bachelor of Science Honours in Artificial Intelligence",
     "duration": "4 years",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://www.uom.lk/itfac/bachelor-science-honours-artificial-intelligence",
     "notes": "The University's academic programme listing gives a four-year duration for the BSc Honours in Artificial Intelligence.",
@@ -717,7 +723,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Information Technology",
     "qualificationAwarded": "Bachelor of Science Honours in Information Technology",
     "duration": "4 years",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/honours-degree-bachelor-science-information-technology-programme",
     "notes": "The faculty describes the internal IT honours degree as a four-academic-year programme.",
@@ -737,7 +742,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Information Technology",
     "qualificationAwarded": "Bachelor of Science Honours in Information Technology & Management",
     "duration": "4 years",
-    "studyMode": "Full-time internal",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/honours-degree-bachelor-science-information-technology-programme",
     "notes": "The faculty describes the internal IT & Management honours degree as a four-academic-year programme.",
@@ -757,7 +761,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Engineering — Department of Earth Resources Engineering",
     "qualificationAwarded": "Bachelor of the Science of Engineering Honours in Earth Resources Engineering",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/eap/academicprograms",
     "notes": "The University's academic programme table maps Engineering (EM) to Earth Resources Engineering and lists a four-year duration.",
@@ -781,7 +784,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Engineering — Department of Textile and Apparel Engineering",
     "qualificationAwarded": "Bachelor of the Science of Engineering Honours in Textile & Apparel Engineering",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/eap/academicprograms",
     "notes": "The University's academic programme table maps Engineering (TM) to Textile & Apparel Engineering and lists a four-year duration.",
@@ -805,7 +807,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Engineering — Department of Textile and Apparel Engineering",
     "qualificationAwarded": "Bachelor of Design Honours in Fashion Design & Product Development",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/eap/academicprograms",
     "notes": "The University's academic programme table lists the BDes Honours in Fashion Design & Product Development with a four-year duration.",
@@ -829,7 +830,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "faculty": "Faculty of Engineering — Department of Transport Management and Logistics Engineering",
     "qualificationAwarded": "Bachelor of the Science of Engineering Honours in Transport Management & Logistics Engineering",
     "duration": "4 years",
-    "studyMode": "Full-time",
     "campusOrLocation": "Katubedda, Moratuwa",
     "officialCoursePage": "https://uom.lk/tmle/undergraduate-program",
     "notes": "The department's undergraduate programme page identifies the award and explicitly lists a four-year course duration.",
