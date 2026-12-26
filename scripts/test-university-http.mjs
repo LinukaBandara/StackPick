@@ -29,7 +29,7 @@ const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
 if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  assert.equal(blocked.status,200,"Explicitly enabled local review preview");
  const html=await blocked.text();
- assert.match(html,/Explore historical cut-offs/);
+ assert.match(html,/Explore 2025\/2026 cutoffs/);
  assert.match(html,/name="robots" content="noindex, nofollow"/);
 }else assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();

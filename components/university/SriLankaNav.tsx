@@ -8,7 +8,6 @@ const ITEMS = [
   { href: "/university/sri-lanka#minimum-check", label: "Checker", match: () => false },
   { href: "/university/sri-lanka/z-score", label: "Z-score comparison", match: (p: string) => p.startsWith("/university/sri-lanka/z-score") },
   { href: "/university/sri-lanka/sources", label: "Official sources", match: (p: string) => p.startsWith("/university/sri-lanka/sources") },
-  { href: "/university/sri-lanka/history", label: "Multi-year comparison", match: (p: string) => p.startsWith("/university/sri-lanka/history") },
   { href: "/university/sri-lanka/languages", label: "සිංහල / தமிழ்", match: (p: string) => p.startsWith("/university/sri-lanka/languages") },
   { href: "/university/sri-lanka/courses", label: "Courses", match: (p: string) => p.startsWith("/university/sri-lanka/courses") },
   { href: "/university/sri-lanka/universities", label: "Universities", match: (p: string) => p.startsWith("/university/sri-lanka/universities") },
@@ -34,7 +33,7 @@ export default function SriLankaNav({showCutoffPreview=false}:{showCutoffPreview
         >
           ← University
         </Link>
-        {showCutoffPreview&&<Link href="/university/sri-lanka/cutoffs" aria-current={pathname.startsWith("/university/sri-lanka/cutoffs")?"page":undefined} className={`shrink-0 rounded-full px-3 py-3 text-xs font-semibold ${pathname.startsWith("/university/sri-lanka/cutoffs")?"bg-[#0d4c55] text-white":"text-[#1D1D1F]"}`}>Cutoff preview</Link>}
+        {showCutoffPreview&&<Link href="/university/sri-lanka/cutoffs" aria-current={pathname.startsWith("/university/sri-lanka/cutoffs")?"page":undefined} className={`shrink-0 rounded-full px-3 py-3 text-xs font-semibold ${pathname.startsWith("/university/sri-lanka/cutoffs")?"bg-[#0d4c55] text-white":"text-[#1D1D1F]"}`}>2025/2026 cutoffs</Link>}
         {ITEMS.map((item) => {
           const active = item.match(pathname);
           return (

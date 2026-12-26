@@ -82,7 +82,7 @@ const scoreAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a
 assert.equal(scoreAxe.violations.length,0);
 if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  await page.goto(base+"/university/sri-lanka/cutoffs",{waitUntil:"networkidle"});
- await page.getByRole("heading",{name:"Explore historical cut-offs."}).waitFor();
+ await page.getByRole("heading",{name:"Explore 2025/2026 cutoffs."}).waitFor();
  await page.locator("#cutoff-search").fill("medicine");
  await page.getByRole("link",{name:"MEDICINE",exact:true}).first().waitFor();
  await page.locator("#cutoff-district").selectOption("Ratnapura");

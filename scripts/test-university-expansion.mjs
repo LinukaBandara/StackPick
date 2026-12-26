@@ -135,3 +135,9 @@ for(const bad of ["2025/2026,1","2025/2026,1\n2025/2026,2","2025/2026,1\n2024/20
  assert.equal(parseHistoryPaste(bad,years),null);
 }
 console.log("Private historic bulk paste validation passed.");
+
+const primaryPage=readFileSync("app/university/sri-lanka/page.tsx","utf8");
+assert.match(primaryPage,/Explore 2025\/2026 cutoffs/);
+assert.doesNotMatch(primaryPage,/href: "\/university\/sri-lanka\/history"/);
+assert.doesNotMatch(readFileSync("components/university/SriLankaNav.tsx","utf8"),/label: "Multi-year comparison"/);
+console.log("Current-cycle scope: optional archive retained, multi-year workflow removed from primary navigation.");

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EligibilityCheck from "./EligibilityCheck";
+import {cutoffPreviewEnabled} from "@/lib/university/sri-lanka/cutoff-preview";
 import { normalizeCheckerLanguage } from "@/lib/university/sri-lanka/checker-language";
 import { getCourseIdentityById, getCourseIdentityStats } from "@/lib/university/sri-lanka/load-course-identities";
 import { sriLankaUGCInstitutions } from "@/lib/university/sri-lanka/institutions";
@@ -15,9 +16,8 @@ const destinations = [
   { title: "Find a degree", text: "Search course titles, institutions and aptitude flags.", href: "/university/sri-lanka/courses", action: "Browse courses" },
   { title: "Explore institutions", text: "Find campuses and official university websites.", href: "/university/sri-lanka/universities", action: "Browse universities" },
   { title: "Compare & shortlist", text: "Compare up to three degrees and plan your next steps on this device.", href: "/university/sri-lanka/shortlist", action: "Open planner" },
-  { title: "Historical Z-score", text: "Compare one value from the official historical table on your device.", href: "/university/sri-lanka/z-score", action: "Compare a score" },
-  { title: "Official source archive", text: "Find historical UGC documents by admission cycle.", href: "/university/sri-lanka/sources", action: "Open sources" },
-  { title: "Multi-year comparison", text: "Compare two to ten source-checked historical values.", href: "/university/sri-lanka/history", action: "Compare years" },
+  { title: "2025/2026 Z-score", text: "Compare your score with the published cutoff on your device.", href: "/university/sri-lanka/z-score", action: "Compare a score" },
+  { title: "Official admission sources", text: "Find the 2025/2026 UGC publication and optional archive.", href: "/university/sri-lanka/sources", action: "Open sources" },
   { title: "Language guidance", text: "Starter guidance in English, Sinhala and Tamil.", href: "/university/sri-lanka/languages", action: "Choose language" },
   { title: "Application guide", text: "Understand the admissions process and check official notices.", href: "/university/sri-lanka/guide", action: "Read guide" },
 ] as const;
@@ -27,6 +27,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
   const identity = typeof params.course === "string" ? getCourseIdentityById(params.course) : undefined;
   const courseContext = identity ? { id: identity.id, courseTitle: identity.courseTitle, institutionName: identity.institutionName } : null;
   const stats = getCourseIdentityStats();
+  const preview = cutoffPreviewEnabled(process.env);
   return (
     <div className="min-h-screen">
       <section className="edu-wrap edu-hero">
@@ -36,7 +37,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
             <p className="edu-kicker">Sri Lanka · Admission cycle {stats.admissionAcademicYear}</p>
             <h1 className="edu-display mt-4">Your results.<br/>Your next direction.</h1>
             <p className="edu-muted mt-5 max-w-xl text-lg leading-8">Make sense of your university options. Check general entry conditions, explore degrees and build a shortlist at your own pace.</p>
-            <div className="mt-7 flex flex-wrap gap-3"><a href="#minimum-check" className="edu-primary">Check basic eligibility</a><Link className="edu-secondary" href="/university/sri-lanka/courses">Explore degrees</Link></div>
+            <div className="mt-7 flex flex-wrap gap-3"><a href="#minimum-check" className="edu-primary">Check basic eligibility</a><Link className="edu-secondary" href="/university/sri-lanka/courses">Explore degrees</Link>{preview&&<Link className="edu-secondary" href="/university/sri-lanka/cutoffs">Explore 2025/2026 cutoffs</Link>}</div>
             <p className="edu-muted mt-4 text-sm">No account required. Your check answers stay in this browser.</p>
           </div>
           <aside className="edu-panel">
@@ -47,7 +48,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
             </div>
             <div className="mt-6 border-t border-[#537871] pt-5">
               <h2 className="text-lg font-semibold">Information you can trust</h2>
-              <p className="mt-2 text-sm leading-6 text-[#d0e4de]">Directory identities are provisional. Verified course requirements and district cut-offs are not yet available. A historical cutoff is not an admission guarantee.</p>
+              <p className="mt-2 text-sm leading-6 text-[#d0e4de]">Directory identities are provisional. Course-specific requirements are not fully verified. {preview?"The 2025/2026 cutoff preview is source-linked and automatically cross-checked.":"The 2025/2026 cutoff explorer awaits publication approval."} A published cutoff is not an admission guarantee.</p>
               <Link href="/university/methodology" className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">View methodology</Link>
             </div>
           </aside>
@@ -66,7 +67,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
           <ol className="mt-5 space-y-5 text-sm">
             <li><strong>1. Basic minimums</strong><p className="edu-muted mt-1">General UGC conditions for the specified cycle.</p></li>
             <li><strong>2. Course requirements</strong><p className="edu-muted mt-1">Specific subjects, aptitude tests and additional conditions. Verified rules are pending.</p></li>
-            <li><strong>3. Historical competitiveness</strong><p className="edu-muted mt-1">Use an official historical value for the correct cycle and selection basis. The bulk explorer is pending data clearance.</p></li>
+            <li><strong>3. Published cutoff comparison</strong><p className="edu-muted mt-1">Use the published 2025/2026 value for the correct programme and selection basis. This is not a future admission prediction.</p></li>
           </ol>
           <a className="edu-secondary mt-6" href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" target="_blank" rel="noreferrer">Official UGC handbook</a>
         </div>

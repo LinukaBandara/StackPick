@@ -39,3 +39,6 @@ The owner requested a simpler review approach after reviewing the Sarungal funct
 
 ## Follow-up: ten-cycle comparison and international coverage
 See [ten-cycle workspace batch](ten-cycle-release-batch.md). The historical workspace accepts two to ten distinct source-checked manual entries or private pasted observations, with explicit confirmations, descriptive statistics and no predictive claim. The country directory now has 25 official-source examples across five countries. The production cutoff preview guard and remaining data/release gates are unchanged.
+
+## Owner scope decision: current supported cycle only
+The owner no longer requires old cutoff datasets. Historical bulk publication and production prediction are removed from launch scope. Existing optional archive and private research tools remain for backward compatibility; the student landing page and navigation prioritize the 2025/2026 supported cycle. Only the current-cycle publication basis and explicitly approved release remain necessary for the cutoff feature. Other applicable evidence and accessibility checks still apply; no public release or deployment is implied.
