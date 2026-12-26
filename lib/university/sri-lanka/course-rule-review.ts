@@ -23,6 +23,7 @@ export type CourseRuleReviewDraft = {
   admissionYear: string;
   examinationYear: number;
   uniCode: string;
+  section22CourseCode: string;
   identityMatch: "pending" | "confirmed" | "mismatch";
   sources: CourseRuleReviewSource[];
   alRequirements: { status: ReviewSectionStatus; subjectRules: SubjectRule[] };
@@ -72,6 +73,7 @@ export function validateCourseRuleReviewDraft(
   if (!draft.courseTitle.trim()) blockers.push("Missing official course title.");
   if (!draft.institutionName.trim()) blockers.push("Missing institution name.");
   if (!/^\d{3}[A-Z]$/.test(draft.uniCode)) blockers.push("Uni-Code must match the official four-character format.");
+  if (!/^\d{3}$/.test(draft.section22CourseCode)) blockers.push("UGC Section 2.2 course code must be recorded separately as a three-digit code.");
   if (draft.identityMatch !== "confirmed") blockers.push("Course, institution and Uni-Code mapping has not been independently confirmed.");
   if (!draft.admissionYear.trim()) blockers.push("Missing admission academic year.");
   if (!Number.isInteger(draft.examinationYear) || draft.examinationYear < 2000) blockers.push("Invalid A/L examination year.");
@@ -136,4 +138,56 @@ export function validateCourseRuleReviewDraft(
   }
 
   return { publishable: blockers.length === 0, blockers };
+}
+
+
+export type CourseRuleReviewBatchValidation = {
+  publishable: boolean;
+  records: Array<{ id: string; blockers: string[] }>;
+};
+
+/**
+ * Batch-level consistency checks. A Uni-Code may identify only one course
+ * identity per admission cycle, and one identity may not be assigned multiple
+ * Uni-Codes in the same cycle.
+ */
+export function validateCourseRuleReviewBatch(
+  drafts: CourseRuleReviewDraft[]
+): CourseRuleReviewBatchValidation {
+  const records = drafts.map((draft) => ({
+    id: draft.id,
+    blockers: [...validateCourseRuleReviewDraft(draft).blockers],
+  }));
+  const seenIds = new Map<string, number>();
+  const codeToIdentity = new Map<string, string>();
+  const identityToCode = new Map<string, string>();
+
+  drafts.forEach((draft, index) => {
+    if (seenIds.has(draft.id)) {
+      records[index].blockers.push("Duplicate review record ID in batch.");
+    } else {
+      seenIds.set(draft.id, index);
+    }
+
+    const codeKey = draft.admissionYear + ":" + draft.uniCode;
+    const identityKey = draft.admissionYear + ":" + draft.courseIdentityId;
+    const mappedIdentity = codeToIdentity.get(codeKey);
+    if (mappedIdentity && mappedIdentity !== draft.courseIdentityId) {
+      records[index].blockers.push("This Uni-Code is already assigned to another course identity in the same cycle.");
+    } else {
+      codeToIdentity.set(codeKey, draft.courseIdentityId);
+    }
+
+    const mappedCode = identityToCode.get(identityKey);
+    if (mappedCode && mappedCode !== draft.uniCode) {
+      records[index].blockers.push("This course identity is already assigned a different Uni-Code in the same cycle.");
+    } else {
+      identityToCode.set(identityKey, draft.uniCode);
+    }
+  });
+
+  return {
+    publishable: records.every((record) => record.blockers.length === 0),
+    records,
+  };
 }
