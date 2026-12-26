@@ -158,6 +158,9 @@ export function validateCourseRuleReviewBatch(
     id: draft.id,
     blockers: [...validateCourseRuleReviewDraft(draft).blockers],
   }));
+  if (drafts.length === 0) {
+    return { publishable: false, records: [{ id: "batch", blockers: ["The review batch is empty."] }] };
+  }
   const seenIds = new Map<string, number>();
   const codeToIdentity = new Map<string, string>();
   const identityToCode = new Map<string, string>();
