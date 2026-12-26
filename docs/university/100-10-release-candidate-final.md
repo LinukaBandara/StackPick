@@ -1,0 +1,32 @@
+# StackPick University — engineering release candidate
+Date: 2026-12-26. Feature branch only. No merge or deployment without explicit owner authorization. This supersedes the earlier numerical roadmap estimate; completion is measured by functioning modules and release gates, not an invented percentage.
+
+## Delivered
+- Original University experience within the existing StackPick site; course profiles and student workspace retain source evidence, print, local public-ID shortlist and cautious missing-data states.
+- 260 provisional course–institution identities; 43 official programme-field records (42 reviewed and one partial). These are not course eligibility certifications. Basic minimum eligibility checker supports English, Sinhala and Tamil.
+- Ten historical admission cycles have official source links; 2017/2018 is an image-only section of the 2018/2019 handbook. For nine text sources, 55,350 private staged tokens matched positioned words across 83 table-shaped pages. No unpublished numerical tables are exposed.
+- Private review tooling now generates 2,214 column candidates and 55,350 cell candidates. Source cycle, hash, PDF page, token ordinal and district are retained. Validation rejects duplicate/missing rows, modified candidates, invalid dates, and a cell reviewer identical to its column reviewer. Unresolved transcription discrepancies must be corrected and re-staged. The blank generated worklist has zero structural errors and zero approved rows. It is intentionally blocked in strict mode. The final scanned source is separate and remains untranscribed; no right-to-publish determination is manufactured.
+- The reviewed-rule adapter evaluates explicit alternative branches, minimum grades, distinct-subject matching, O/L and aptitude conditions and missing evidence. Free-text exceptions require individual official review. Synthetic branches pass; real rule registry remains empty as no independent approval has been recorded. The adapter is not connected to public automatic outcome claims.
+- Five country guides and 20 official university examples (four per country). New sources checked in official university pages: UCL, Bristol, UNSW, Sydney, Toronto, McGill, Purdue, Michigan, RWTH Aachen and Freie Universität Berlin. Examples are neither rankings nor proof of recognition or eligibility. Country recognition authorities remain separately linked.
+- Historical source archive and multi-year comparison form support English, Sinhala and Tamil with explicit translation-draft notices. Language switching retains in-memory comparison values; academic scores are not persisted or transmitted. Other pages remain English except the existing minimum checker and language guidance. The page's outer heading/navigation remain English on the history route.
+- SEO: indexable source archive, private tools excluded from sitemap/indexing, canonical URLs, no fabricated course schema, existing software pages retained. No ranking or performance guarantees.
+- CI now includes synthetic Python history parsing, geometry and review-worklist validation alongside existing TS, HTTP, security, metadata and workspace tests.
+
+## Source review reproduction (private materials only)
+```sh
+python scripts/history-review-worklist.py generate --staged-dir /private/staged --review-dir /private/new-review
+python scripts/history-review-worklist.py validate --staged-dir /private/staged --review-dir /private/new-review --require-complete
+```
+Keep raw PDFs, numeric candidates and reviewer identities outside the repository. Independent column reviewer must confirm programme title, institution, Uni-Code or explicit source reference, syllabus, selection basis and notes. A different cell reviewer must read every observed value against that source column. Do not mark anything verified without review. Strict completion is for the nine staged text editions only; the tool never declares publication ready. Scanned 2017/2018 requires a separate controlled transcription.
+
+## Outstanding release gates (cannot be truthfully marked complete)
+| Gate | Evidence needed |
+|---|---|
+| Numeric and rule publication | Documented rights basis for intended usage, independent course/column mapping and cell verification, explicit source editions and footnotes |
+| 2017/2018 scan | Independent transcription and visual reconciliation; no OCR-only acceptance |
+| Course-specific admission logic | Independently approved programme rule records, verified official sources and real golden tests; currently zero registered |
+| Translation | Native-language reviewer checks all draft Sinhala and Tamil wording, remaining English-only tools as necessary |
+| Accessibility | Manual screen-reader and real-device/cross-browser review; automated targeted scans are not certification |
+| Production | Owner approves exact commit and rollout; verify hosting terms/version, rollback plan and post-release indexing/performance |
+ 
+The scoped preview-quality engineering is ready for review; the complete automated admissions product is gated. Do not present any historical result as a likelihood of admission.

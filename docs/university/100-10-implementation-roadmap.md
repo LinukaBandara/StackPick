@@ -1,5 +1,5 @@
 # StackPick University — Implementation roadmap and release rubric
-**Status:** Specification only, awaiting owner review. No software or university runtime changes in this branch. No merge or deployment without explicit owner approval. This plan supplements rather than replaces [existing progress](phase-progress.md) and [product spec](100-10-product-spec.md).
+**Status:** Feature-branch implementation in progress; see [current engineering release candidate and remaining release gates](100-10-release-candidate-final.md). No merge or deployment without explicit owner approval. This plan supplements rather than replaces [existing progress](phase-progress.md) and [product spec](100-10-product-spec.md).
 
 ## 1. Delivery sequence (dependency gated, not a deadline promise)
 | Stage | Work packages | Exit gate |

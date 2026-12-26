@@ -52,14 +52,14 @@ for(const lang of ["si","ta"])assert.deepEqual(Object.keys(LOCALIZED_RESULTS[lan
 console.log("All seven eligibility result states have complete multilingual copy.");
 
 import { DIRECTORY_AUTHORITIES, INTERNATIONAL_INSTITUTIONS, getInternationalInstitutions } from "../lib/university/international-institutions.ts";
-assert.equal(INTERNATIONAL_INSTITUTIONS.length,10);
-assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,10);
+assert.equal(INTERNATIONAL_INSTITUTIONS.length,20);
+assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,20);
 assert.deepEqual(Object.keys(DIRECTORY_AUTHORITIES).sort(),INTERNATIONAL_GUIDES.map(g=>g.slug).sort());
 for(const guide of INTERNATIONAL_GUIDES){
  const authority=DIRECTORY_AUTHORITIES[guide.slug];
  assert.equal(new URL(authority.search.url).protocol,"https:");
  assert.equal(new URL(authority.recognition.url).protocol,"https:");
- assert.equal(getInternationalInstitutions(guide.slug).length,2);
+ assert.equal(getInternationalInstitutions(guide.slug).length,4);
  assert.equal(getInternationalInstitutions(guide.slug,"not found").length,0);
 }
 assert.equal(getInternationalInstitutions("canada"," waterloo ")[0].id,"waterloo");
@@ -85,3 +85,17 @@ const historicalSources=JSON.parse(readFileSync("data/university/sri-lanka/histo
 assert.equal(new Set(historicalSources.map(s=>s.year)).size,historicalSources.length);
 for(const s of historicalSources.filter(s=>s.url)){assert.equal(new URL(s.url).hostname,"www.ugc.ac.lk");assert.ok(s.scope);}
 console.log("Multi-year history: arithmetic, duplicate/unavailable cycles, NQC, privacy and source registry passed.");
+
+import {HISTORY_COPY,scopeText} from "../lib/university/sri-lanka/history-language.ts";
+for(const lang of ["si","ta"]){
+ assert.deepEqual(Object.keys(HISTORY_COPY[lang]).sort(),Object.keys(HISTORY_COPY.en).sort());
+ assert.ok(Object.values(HISTORY_COPY[lang]).every(v=>typeof v==="string"&&v.length>0));
+ assert.notEqual(scopeText("2017/2018","scanned",lang),"scanned");
+ assert.notEqual(scopeText("2019/2020","new syllabus only",lang),"new syllabus only");
+}
+console.log("History workspace language schema and edition notes passed.");
+import {ARCHIVE_COPY} from "../lib/university/sri-lanka/archive-language.ts";
+for(const lang of ["si","ta"]){
+ assert.deepEqual(Object.keys(ARCHIVE_COPY[lang]).sort(),Object.keys(ARCHIVE_COPY.en).sort());
+ assert.ok(Object.values(ARCHIVE_COPY[lang]).every(v=>typeof v==="string"&&v.length>0));
+}

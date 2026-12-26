@@ -82,6 +82,13 @@ const scoreAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a
 assert.equal(scoreAxe.violations.length,0);
 await page.goto(base+"/university/sri-lanka/sources",{waitUntil:"networkidle"});
 await page.getByRole("heading",{name:"Go straight to the source."}).waitFor();
+await page.locator("#source-language").selectOption("si");
+await page.getByRole("heading",{name:"නිල මූලාශ්‍ර වෙත යන්න."}).waitFor();
+await page.locator("#source-language").selectOption("ta");
+await page.getByRole("heading",{name:"அதிகாரப்பூர்வ ஆதாரங்களை அணுகுங்கள்."}).waitFor();
+await page.locator("#source-language").selectOption("en");
+await page.getByRole("heading",{name:"Go straight to the source."}).waitFor();
+
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const sourcesAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
 assert.equal(sourcesAxe.violations.length,0);
@@ -95,6 +102,15 @@ await page.getByRole("checkbox",{name:/I confirmed the same course/}).check();
 await page.getByRole("button",{name:"Compare observations"}).click();
 await page.getByText("Difference: 0.0001").waitFor();
 await page.getByText("NQC — no numerical comparison").waitFor();
+await page.locator("#history-language").selectOption("si");
+await page.getByRole("heading",{name:"ඔබේ ඉතිහාසගත සැසඳීම්"}).waitFor();
+assert.equal(await page.locator("#history-score").inputValue(),"1.2345");
+await page.locator("#history-language").selectOption("ta");
+await page.getByRole("heading",{name:"உங்கள் வரலாற்று ஒப்பீடுகள்"}).waitFor();
+assert.equal(await page.locator("#history-score").inputValue(),"1.2345");
+await page.locator("#history-language").selectOption("en");
+await page.getByRole("heading",{name:"Your historical comparisons"}).waitFor();
+
 await page.getByRole("button",{name:"Add another year"}).click();
 await page.getByText("Observation 3",{exact:true}).waitFor();
 assert.ok(await page.getByRole("button",{name:"Compare observations"}).isDisabled());

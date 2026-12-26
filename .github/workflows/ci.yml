@@ -39,6 +39,11 @@ jobs:
         run: npm run test:university-workspace
       - name: Test international guides and historical comparison
         run: npm run test:university-expansion
+      - name: Test private historical review tooling (synthetic fixtures only)
+        run: |
+          python3 scripts/test-ugc-history.py
+          python3 scripts/test-ugc-geometry.py
+          python3 scripts/test-history-review-worklist.py
       - name: Lint
         run: npm run lint
       - name: Production build
