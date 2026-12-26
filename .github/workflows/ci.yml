@@ -32,6 +32,10 @@ jobs:
         run: npm run test:university-eligibility
       - name: Test Sri Lanka programme metadata
         run: npm run test:university-programme-fields
+      - name: Test Sri Lanka course-rule review gate
+        run: npm run test:university-course-rule-review
+      - name: Validate UGC course-rule review worklist
+        run: npm run validate:university-course-rule-review-worklist
       - name: Lint
         run: npm run lint
       - name: Production build

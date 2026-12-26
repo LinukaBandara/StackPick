@@ -76,3 +76,13 @@
 **Safe to index when merged:** `/university`, `/university/sri-lanka`, universities, courses (identity), requirements, minimum checker context.  
 **Keep out of index:** cutoff explorer until data + rights gates pass.  
 Software comparison SEO continues in parallel.
+
+
+## Admissions evidence work — 26 December 2026
+
+- Reviewed the official UGC 2025/2026 handbook structure: 255 Uni-Codes; the Uni-Code directory is printed pages 142–148, course prerequisites are in Section 2.2 (printed pages 31–110), O/L conditions are on printed pages 149–150, and aptitude/practical requirements are on pages 151–162.
+- Added a separate course-rule review draft model and validator. It requires separate four-character Uni-Code and hierarchical Section 2.2 heading reference fields, confirmed identity mapping, exact cycle and source pages, completed A/L/O/L/aptitude/exception checks, documented reuse-rights evidence, and different extractor/reviewer identities.
+- Added batch-level uniqueness checks so one Uni-Code cannot point to two different course identities in the same admission cycle, and one identity cannot silently receive multiple codes.
+- Added synthetic test fixtures only; no real UGC rule is loaded into the eligibility engine.
+- Created a blank 260-pair review worklist at `data/university/sri-lanka/review/ugc-course-rule-review-worklist-2025-2026.csv`. 43 rows already have programme metadata status; Uni-Code and admissions evidence fields remain blank/pending.
+- UGC permission has not been requested or received in the repository record. The public `verifiedCourseRules` registry remains empty, as required by the project release gate.

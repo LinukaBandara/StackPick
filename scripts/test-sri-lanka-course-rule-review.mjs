@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { validateCourseRuleReviewDraft, validateCourseRuleReviewBatch } from "../lib/university/sri-lanka/course-rule-review.ts";
+
+const validSyntheticDraft = {
+  id: "synthetic-2025-2026-001A",
+  courseIdentityId: "synthetic-course--synthetic-university",
+  courseTitle: "Synthetic Course",
+  institutionName: "Synthetic University",
+  admissionYear: "2025/2026",
+  examinationYear: 2025,
+  uniCode: "001A",
+  section22Reference: "2.2.3.1",
+  identityMatch: "confirmed",
+  sources: [{
+    label: "Synthetic official source fixture",
+    url: "https://example.org/synthetic-handbook.pdf",
+    pdfPage: 57,
+    printedPage: 50,
+    section: "Synthetic section 2.2",
+  }],
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ label: "Synthetic required subjects", subjects: ["Physics"], count: 1, minimumGrade: "S" }],
+  },
+  olRequirements: { status: "not_applicable", requirements: [], notApplicableReason: "Synthetic source explicitly has no O/L requirement." },
+  aptitudeRequirement: { status: "not_applicable", requirement: "unknown", notApplicableReason: "Synthetic source explicitly has no aptitude requirement." },
+  exceptions: { status: "not_applicable", items: [], notApplicableReason: "Synthetic source explicitly lists no exceptions." },
+  rightsReview: { status: "cleared", evidenceReference: "synthetic written clearance fixture", checkedBy: "rights-reviewer", checkedAt: "2026-12-26" },
+  reviewStatus: "verified",
+  extractedBy: "extractor-a",
+  extractedAt: "2026-12-26",
+  reviewedBy: "reviewer-b",
+  reviewedAt: "2026-12-26",
+};
+
+const valid = validateCourseRuleReviewDraft(validSyntheticDraft);
+assert.equal(valid.publishable, true);
+assert.deepEqual(valid.blockers, []);
+
+const blockedRights = validateCourseRuleReviewDraft({ ...validSyntheticDraft, rightsReview: { status: "pending" } });
+assert.equal(blockedRights.publishable, false);
+assert.ok(blockedRights.blockers.some((blocker) => blocker.includes("rights")));
+
+const blockedSameReviewer = validateCourseRuleReviewDraft({ ...validSyntheticDraft, reviewedBy: "extractor-a" });
+assert.ok(blockedSameReviewer.blockers.some((blocker) => blocker.includes("different people")));
+
+const blockedUnknownAptitude = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  aptitudeRequirement: { status: "reviewed", requirement: "unknown" },
+});
+assert.ok(blockedUnknownAptitude.blockers.some((blocker) => blocker.includes("unresolved")));
+
+const blockedMissingOL = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: { status: "not_started", requirements: [] },
+});
+assert.ok(blockedMissingOL.blockers.some((blocker) => blocker.includes("O/L")));
+
+const blockedMapping = validateCourseRuleReviewDraft({ ...validSyntheticDraft, identityMatch: "pending" });
+assert.ok(blockedMapping.blockers.some((blocker) => blocker.includes("mapping")));
+
+const blockedSourcePage = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  sources: [{ ...validSyntheticDraft.sources[0], pdfPage: 0 }],
+});
+assert.ok(blockedSourcePage.blockers.some((blocker) => blocker.includes("PDF page")));
+
+console.log("Sri Lanka course-rule review gate tests passed (synthetic fixtures only).");
+console.log("Cases: complete draft, rights gate, two-person review, aptitude, O/L, identity mapping and source-page validation.");
+
+
+const duplicateMapping = validateCourseRuleReviewBatch([
+  validSyntheticDraft,
+  {
+    ...validSyntheticDraft,
+    id: "synthetic-duplicate-mapping",
+    courseIdentityId: "another-course--synthetic-university",
+    courseTitle: "Another Synthetic Course",
+  },
+]);
+assert.equal(duplicateMapping.publishable, false);
+assert.ok(duplicateMapping.records[1].blockers.some((blocker) => blocker.includes("already assigned")));
+
+const confusedCourseCode = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  section22Reference: "001A",
+});
+assert.ok(confusedCourseCode.blockers.some((blocker) => blocker.includes("hierarchical")));
+console.log("Batch-level Uni-Code uniqueness and separate Section 2.2 course-code tests passed.");
+
+
+const missingRightsEvidence = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  rightsReview: { status: "cleared", checkedBy: "rights-reviewer", checkedAt: "2026-12-26" },
+});
+assert.ok(missingRightsEvidence.blockers.some((blocker) => blocker.includes("evidence reference")));
+
+const unsupportedNotApplicable = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: { status: "not_applicable", requirements: [] },
+});
+assert.ok(unsupportedNotApplicable.blockers.some((blocker) => blocker.includes("source-backed explanation")));
+
+const emptyBatch = validateCourseRuleReviewBatch([]);
+assert.equal(emptyBatch.publishable, false);
+console.log("Additional release-gate tests passed: written rights evidence, not-applicable rationale and empty-batch rejection.");
+
+
+const duplicateSubject = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ subjects: ["Physics", "Physics"], count: 1, minimumGrade: "S" }],
+  },
+});
+assert.ok(duplicateSubject.blockers.some((blocker) => blocker.includes("repeat a subject")));
+
+const invalidSubjectCount = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ subjects: ["Physics"], count: 2, minimumGrade: "S" }],
+  },
+});
+assert.ok(invalidSubjectCount.blockers.some((blocker) => blocker.includes("invalid required subject count")));
+
+const invalidOLGrade = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: {
+    status: "reviewed",
+    requirements: [{ subject: "English", minimumGrade: "F" }],
+  },
+});
+assert.ok(invalidOLGrade.blockers.some((blocker) => blocker.includes("invalid minimum grade")));
+
+const emptyException = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  exceptions: { status: "reviewed", items: ["  "] },
+});
+assert.ok(emptyException.blockers.some((blocker) => blocker.includes("cannot be blank")));
+
+console.log("Detailed subject-group, O/L grade and exception structure tests passed.");
