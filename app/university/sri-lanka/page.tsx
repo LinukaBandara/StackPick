@@ -17,7 +17,7 @@ const destinations = [
   { title: "Compare & shortlist", text: "Compare up to three degrees and plan your next steps on this device.", href: "/university/sri-lanka/shortlist", action: "Open planner" },
   { title: "Historical Z-score", text: "Compare one value from the official historical table on your device.", href: "/university/sri-lanka/z-score", action: "Compare a score" },
   { title: "Official source archive", text: "Find historical UGC documents by admission cycle.", href: "/university/sri-lanka/sources", action: "Open sources" },
-  { title: "Multi-year comparison", text: "Compare two to five manually entered historical values.", href: "/university/sri-lanka/history", action: "Compare years" },
+  { title: "Multi-year comparison", text: "Compare two to ten source-checked historical values.", href: "/university/sri-lanka/history", action: "Compare years" },
   { title: "Language guidance", text: "Starter guidance in English, Sinhala and Tamil.", href: "/university/sri-lanka/languages", action: "Choose language" },
   { title: "Application guide", text: "Understand the admissions process and check official notices.", href: "/university/sri-lanka/guide", action: "Read guide" },
 ] as const;

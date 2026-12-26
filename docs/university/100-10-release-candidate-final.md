@@ -36,3 +36,6 @@ See [2017/2018 scanned source staging and review packets](2017-18-scan-and-revie
 
 ## Follow-up: practical 2025/26 cutoff preview
 The owner requested a simpler review approach after reviewing the Sarungal functionality reference. See [2025/26 cutoff preview](2025-26-cutoff-preview.md). The existing credited 2025/26 transcription is now usable in an explicit local preview, with direct official PDF page links and automated parity evidence, not silently relabeled as human verified. Production remains off by default/noindex; no bulk release of other years or forecasts is approved.
+
+## Follow-up: ten-cycle comparison and international coverage
+See [ten-cycle workspace batch](ten-cycle-release-batch.md). The historical workspace accepts two to ten distinct source-checked manual entries or private pasted observations, with explicit confirmations, descriptive statistics and no predictive claim. The country directory now has 25 official-source examples across five countries. The production cutoff preview guard and remaining data/release gates are unchanged.

@@ -52,14 +52,14 @@ for(const lang of ["si","ta"])assert.deepEqual(Object.keys(LOCALIZED_RESULTS[lan
 console.log("All seven eligibility result states have complete multilingual copy.");
 
 import { DIRECTORY_AUTHORITIES, INTERNATIONAL_INSTITUTIONS, getInternationalInstitutions } from "../lib/university/international-institutions.ts";
-assert.equal(INTERNATIONAL_INSTITUTIONS.length,20);
-assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,20);
+assert.equal(INTERNATIONAL_INSTITUTIONS.length,25);
+assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,25);
 assert.deepEqual(Object.keys(DIRECTORY_AUTHORITIES).sort(),INTERNATIONAL_GUIDES.map(g=>g.slug).sort());
 for(const guide of INTERNATIONAL_GUIDES){
  const authority=DIRECTORY_AUTHORITIES[guide.slug];
  assert.equal(new URL(authority.search.url).protocol,"https:");
  assert.equal(new URL(authority.recognition.url).protocol,"https:");
- assert.equal(getInternationalInstitutions(guide.slug).length,4);
+ assert.equal(getInternationalInstitutions(guide.slug).length,5);
  assert.equal(getInternationalInstitutions(guide.slug,"not found").length,0);
 }
 assert.equal(getInternationalInstitutions("canada"," waterloo ")[0].id,"waterloo");
@@ -117,3 +117,21 @@ assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"1.0001
 assert.equal(filterCutoffs(fixture,{...filters,state:"at-or-above",score:"invalid"}).length,0);
 assert.doesNotMatch(readFileSync("app/university/sri-lanka/cutoffs/CutoffExplorer.tsx","utf8"),/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs/);
 console.log("Cutoff opt-in preview, precise arithmetic, distinct NQC and privacy tests passed.");
+
+import {describeHistory} from "../lib/university/sri-lanka/history-workspace.ts";
+const ten=historicalSources.map((s,i)=>({year:s.year,value:i===9?"NQC":(i/10).toFixed(4),confirmed:true}));
+const years=ten.map(e=>e.year);
+assert.equal(summarizeHistory("1",ten,years).length,10);
+assert.deepEqual(describeHistory("1",ten,years),{numeric:9,nqc:1,min:0,max:.8,median:.4});
+assert.deepEqual(describeHistory("1",ten.slice(0,2).map(e=>({...e,value:"NQC"})),years),{numeric:0,nqc:2,min:null,max:null,median:null});
+assert.equal(describeHistory("1",ten.map(e=>({...e,confirmed:false})),years),null);
+assert.deepEqual(describeHistory("1",[{year:years[0],value:"-0.0001",confirmed:true},{year:years[1],value:"0.0000",confirmed:true}],years),{numeric:2,nqc:0,min:-.0001,max:0,median:-.00005});
+console.log("Ten-cycle comparison and exact descriptive summaries passed.");
+
+import {parseHistoryPaste} from "../lib/university/sri-lanka/history-workspace.ts";
+assert.deepEqual(parseHistoryPaste("2024/2025,nqc\n2025/2026,1.0001",years),[
+ {year:"2025/2026",value:"1.0001",confirmed:false},{year:"2024/2025",value:"NQC",confirmed:false}]);
+for(const bad of ["2025/2026,1","2025/2026,1\n2025/2026,2","2025/2026,1\n2024/2025,NaN","2025/2026,1\n2024/2025,1,2","2025/2026,1\n2030/2031,1"]){
+ assert.equal(parseHistoryPaste(bad,years),null);
+}
+console.log("Private historic bulk paste validation passed.");
