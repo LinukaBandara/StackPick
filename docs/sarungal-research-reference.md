@@ -66,3 +66,26 @@ Do not conflate the current handbook/admission year with the examination year re
 ## Source notes
 
 Public web research performed 2026-12-24. Sarungal index and course-page details are observations of the pages at that time and may change. All published StackPick data must be checked against the original source, not this memo.
+
+
+## Historical source discovery — 2026-12-26
+
+The [Sarungal UCSC Computer Science example](https://sarungal.website/cutoffs/computer-science-colombo-school-of-computing/) links its nine historical column headings to the original UGC PDFs. Each of the following links opened as a UGC PDF during research. This registers source locations, not a completed transcription or publication clearance.
+
+| Admission year | Official UGC source | Scope note |
+| --- | --- | --- |
+| 2025/2026 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf) | Current local dataset; independently review before release |
+| 2024/2025 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2025/COP_2024_2025-ENGLISH_Final.pdf) | Historical source located |
+| 2023/2024 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2024/COP_2023_2024-ENGLISH_AR_A4.pdf) | Historical source located |
+| 2022/2023 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2023/COP_2022_2023-ENGLISH_AR_A4.pdf) | Historical source located |
+| 2021/2022 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2022/COP_2021_2022-ENGLISH.pdf) | Historical source located |
+| 2020/2021 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2021/COP_2020_2021-ENGLISH_NEW_SYLLABUS.pdf) | New-syllabus sheet; not necessarily complete across syllabus variants |
+| 2019/2020 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2020/2019_2020-NEW_SYLLABUS_ENGLISH.pdf) | New-syllabus sheet; not necessarily complete across syllabus variants |
+| 2018/2019 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2019/COP_2018_2019-ENGLISH.pdf) | Historical source located; syllabus comparability requires care |
+| 2016/2017 | [PDF](https://www.ugc.ac.lk/downloads/admissions/cutoff_2017/COP_2016_2017-ENGLISH.pdf) | Historical source located; syllabus comparability requires care |
+
+2017/2018 is absent from the sample Sarungal table. [UGC's 2018 annual report](https://www.ugc.ac.lk/attachments/2249_Annual_Report_2018_English.pdf#page=25) confirms cutoffs were released, but the actual detailed table was not located during this pass. Do not invent values or infer that the year did not exist.
+
+The existing [Hirantha Sandaruwan open dataset](https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks) supplies the 2025/2026 numeric transcription in CSV and JSON, under CC BY 4.0 as stated by that repository. Keep attribution, original source provenance, and the project's separate rights and review gates. That license statement is not proof that Sarungal's other years or forecasts are licensed.
+
+Workflow: prioritize each UGC original; record edition, syllabus, year, exact course/institution identity and district, numerical or NQC state, page and actual reviewer. Do not treat historical thresholds as predicted selection. No Sarungal database, UI, forecast, prose, or chance model imported. No older numeric data imported in this research-only commit. No merge/deploy.
