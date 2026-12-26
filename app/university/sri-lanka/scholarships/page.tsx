@@ -96,6 +96,7 @@ export default function SriLankaScholarshipsPage() {
 
         <section className="mt-12">
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">Where to check officially</h2>
+          <p className="mt-3 text-sm leading-6 text-[#6E6E73]">Students can contact their institution’s welfare office to ask about available financial support. For example, <a className="underline" href="https://welfare.sjp.ac.lk/contact/">University of Sri Jayewardenepura Student Welfare Division</a>. Confirm any award details directly.</p>
           <ul className="mt-6 space-y-4">
             <li className="rounded-[18px] border border-[#D2D2D7] p-5">
               <a

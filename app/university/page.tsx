@@ -16,7 +16,7 @@ export default function UniversityHubPage() {
         <div>
           <p className="edu-kicker">StackPick / University</p>
           <h1 className="edu-display mt-5">Find your next direction.</h1>
-          <p className="edu-muted mt-6 max-w-xl text-lg leading-8">Explore degree options, understand entry conditions and build a shortlist you can take to your next conversation. Start with the country where you plan to study.</p>
+          <p className="edu-muted mt-6 max-w-xl text-lg leading-8">Explore degree options, understand entry conditions and build a shortlist you can take to your next conversation. Start with Sri Lanka or explore official international admission resources.</p>
           <Link href="/university/sri-lanka" className="edu-primary mt-7">Explore Sri Lanka <span aria-hidden="true">→</span></Link>
         </div>
         <aside className="edu-panel">
@@ -42,9 +42,9 @@ export default function UniversityHubPage() {
             </article>
           ))}
         </div>
-        <p className="edu-muted mt-6 max-w-2xl text-sm leading-6">Further countries will appear here only when their local admissions sources and coverage are verified. StackPick is independent; it does not make university admission decisions.</p>
+        <p className="edu-muted mt-6 max-w-2xl text-sm leading-6">Full course directories and calculators require local data review. StackPick is independent and does not make admission decisions.</p>
       </section>
-      <section className="edu-wrap edu-section"><Link href="/university/methodology" className="edu-secondary">How we verify educational information</Link></section>
+      <section className="edu-wrap edu-section"><div className="edu-card mb-6"><h2 className="edu-heading">Explore international study</h2><p className="edu-muted mt-3">Official admissions and funding resources for the UK, Australia, Canada, United States and Germany.</p><Link className="edu-primary mt-5" href="/university/international">Explore five countries</Link></div><Link href="/university/methodology" className="edu-secondary">How we verify educational information</Link></section>
     </div>
   );
 }

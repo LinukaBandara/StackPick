@@ -1,3 +1,4 @@
+import { INTERNATIONAL_GUIDES } from "@/lib/university/international-guides";
 import type { MetadataRoute } from "next";
 import { SOFTWARE_PROFILES } from "@/lib/software";
 import { getPublishedScholarships } from "@/lib/university/sri-lanka/scholarships";
@@ -154,7 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const courseIdentityRoutes = getCourseIdentities().filter(c => Boolean(getProgrammeFieldsByCourseId(c.id))).map(
     (c) => `/university/sri-lanka/courses/${c.id}`
   );
-  const routes = [...new Set([...ROUTES, ...softwareRoutes, ...courseIdentityRoutes])];
+  const routes = [...new Set([...ROUTES, ...softwareRoutes, ...courseIdentityRoutes, "/university/international", ...INTERNATIONAL_GUIDES.map(g => "/university/international/" + g.slug)])];
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,
     ...(LAST_MODIFIED[path] ? { lastModified: new Date(`${LAST_MODIFIED[path]}T00:00:00.000Z`) } : {}),

@@ -14,6 +14,8 @@ const destinations = [
   { title: "Find a degree", text: "Search course titles, institutions and aptitude flags.", href: "/university/sri-lanka/courses", action: "Browse courses" },
   { title: "Explore institutions", text: "Find campuses and official university websites.", href: "/university/sri-lanka/universities", action: "Browse universities" },
   { title: "Compare & shortlist", text: "Compare up to three degrees and plan your next steps on this device.", href: "/university/sri-lanka/shortlist", action: "Open planner" },
+  { title: "Historical Z-score", text: "Compare one value from the official historical table on your device.", href: "/university/sri-lanka/z-score", action: "Compare a score" },
+  { title: "Language guidance", text: "Starter guidance in English, Sinhala and Tamil.", href: "/university/sri-lanka/languages", action: "Choose language" },
   { title: "Application guide", text: "Understand the admissions process and check official notices.", href: "/university/sri-lanka/guide", action: "Read guide" },
 ] as const;
 
@@ -61,7 +63,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
           <ol className="mt-5 space-y-5 text-sm">
             <li><strong>1. Basic minimums</strong><p className="edu-muted mt-1">General UGC conditions for the specified cycle.</p></li>
             <li><strong>2. Course requirements</strong><p className="edu-muted mt-1">Specific subjects, aptitude tests and additional conditions. Verified rules are pending.</p></li>
-            <li><strong>3. Historical competitiveness</strong><p className="edu-muted mt-1">Compare scores only against reviewed records for the correct cycle and selection basis. This tool is pending data clearance.</p></li>
+            <li><strong>3. Historical competitiveness</strong><p className="edu-muted mt-1">Use an official historical value for the correct cycle and selection basis. The bulk explorer is pending data clearance.</p></li>
           </ol>
           <a className="edu-secondary mt-6" href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" target="_blank" rel="noreferrer">Official UGC handbook</a>
         </div>

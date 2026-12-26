@@ -6,6 +6,7 @@ const routes = [
   "/university/sri-lanka", "/university/sri-lanka/courses",
   "/university/sri-lanka/universities", "/university/sri-lanka/compare",
   "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
+  "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
   "/university/sri-lanka/guide", "/university/sri-lanka/scholarships",
   "/university/sri-lanka/courses/quantity-surveying--university-of-moratuwa"
 ];
@@ -14,7 +15,7 @@ for (const path of routes) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   assert.match(html, /<h1[\s>]/, path + " should have a visible-heading element");
-  if (path.endsWith("/shortlist")) assert.match(html, /name="robots" content="noindex, follow"/);
+  if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages")) assert.match(html, /name="robots" content="noindex, follow"/);
   if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
 }
 const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
@@ -23,6 +24,10 @@ const sitemap = await (await fetch(base + "/sitemap.xml")).text();
 assert.ok(sitemap.includes("/university/methodology"));
 assert.ok(sitemap.includes("/best/invoicing-software"));
 assert.ok(!sitemap.includes("/university/sri-lanka/shortlist"));
+assert.ok(!sitemap.includes("/university/sri-lanka/z-score"));
+assert.ok(!sitemap.includes("/university/sri-lanka/languages"));
+assert.ok(sitemap.includes("/university/international/germany"));
+assert.equal((await fetch(base + "/university/international/unknown")).status, 404);
 assert.ok(!sitemap.includes("/university/sri-lanka/cutoffs"));
 assert.ok(!sitemap.includes("/university/sri-lanka/scholarships"));
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
