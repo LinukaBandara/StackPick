@@ -125,10 +125,8 @@ for (const row of rows.slice(1)) {
   }
   if (codeStatus === "confirmed") assert.ok(code, "Confirmed Uni-Code mapping must have a code: " + id);
 
-  const sectionCode = get("ugc_section_2_2_reference");
-  if (sectionCode) assert.match(sectionCode, /^\d{3}$/, "Section 2.2 course code must be a separate three-digit code: " + id);
-
-  if (code && sectionCode) assert.notEqual(code, sectionCode, "Uni-Code and Section 2.2 course code must be stored separately: " + id);
+  const sectionReference = get("ugc_section_2_2_reference");
+  if (sectionReference) assert.match(sectionReference, /^2\.2(?:\.\d+)+$/, "Section 2.2 reference must be a hierarchical heading reference such as 2.2.3.1: " + id);
 
   const alStatus = get("al_requirements_status");
   const olStatus = get("ol_requirements_status");
