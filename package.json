@@ -14,7 +14,8 @@
     "test:university-eligibility": "node --experimental-strip-types scripts/test-university-eligibility.mjs",
     "test:university-programme-fields": "node --experimental-strip-types scripts/test-sri-lanka-programme-fields.mjs",
     "test:university-course-rule-review": "node --experimental-strip-types scripts/test-sri-lanka-course-rule-review.mjs",
-    "generate:university-course-rule-review-worklist": "node --experimental-strip-types scripts/generate-ugc-course-review-worklist.mjs"
+    "generate:university-course-rule-review-worklist": "node --experimental-strip-types scripts/generate-ugc-course-review-worklist.mjs",
+    "validate:university-course-rule-review-worklist": "node --experimental-strip-types scripts/validate-ugc-course-review-worklist.mjs"
   },
   "dependencies": {
     "next": "16.4.2",
