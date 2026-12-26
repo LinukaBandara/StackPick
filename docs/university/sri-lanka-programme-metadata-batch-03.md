@@ -6,7 +6,7 @@ Reviewed: 2026-12-26
 
 This batch adds 28 programme metadata records across the University of Peradeniya, University of Colombo, University of Colombo School of Computing, and University of Moratuwa.
 
-The records cover programme/faculty names, qualification titles, durations and campus locations only where the linked institutional source supports those fields. Where a faculty publishes multiple pathways (for example, a general BSc and an honours BSc), both are shown with the applicable durations rather than implying automatic progression.
+The records cover programme/faculty names, qualification titles, durations and campus locations only where the linked institutional source supports those fields. Where a faculty publishes multiple pathways (for example, a general BSc and an honours BSc), both are shown with the applicable durations rather than implying automatic progression. For Peradeniya Agricultural Technology and Management, the faculty page confirms the award title but does not state the duration on the reviewed programme page, so the duration field is intentionally left blank.
 
 ## Coverage added
 
