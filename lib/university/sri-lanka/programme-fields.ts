@@ -499,8 +499,9 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage",
-        {
+        "url": "https://ahs.pdn.ac.lk/deanmessage"
+      },
+      {
           "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
           "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
         }
@@ -526,8 +527,9 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage",
-        {
+        "url": "https://ahs.pdn.ac.lk/deanmessage"
+      },
+      {
           "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
           "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
         }
@@ -553,8 +555,9 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage",
-        {
+        "url": "https://ahs.pdn.ac.lk/deanmessage"
+      },
+      {
           "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
           "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
         }
@@ -580,8 +583,9 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage",
-        {
+        "url": "https://ahs.pdn.ac.lk/deanmessage"
+      },
+      {
           "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
           "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
         }
@@ -607,8 +611,9 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
       },
       {
         "label": "Faculty of Allied Health Sciences — Dean's message",
-        "url": "https://ahs.pdn.ac.lk/deanmessage",
-        {
+        "url": "https://ahs.pdn.ac.lk/deanmessage"
+      },
+      {
           "label": "Faculty of Allied Health Sciences — Handbook 2024/2025",
           "url": "https://ahs.pdn.ac.lk/downloads/HB_2024-25%20batch-%20to%20web.pdf"
         }
