@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EligibilityCheck from "./EligibilityCheck";
+import { normalizeCheckerLanguage } from "@/lib/university/sri-lanka/checker-language";
 import { getCourseIdentityById, getCourseIdentityStats } from "@/lib/university/sri-lanka/load-course-identities";
 import { sriLankaUGCInstitutions } from "@/lib/university/sri-lanka/institutions";
 
@@ -19,7 +20,7 @@ const destinations = [
   { title: "Application guide", text: "Understand the admissions process and check official notices.", href: "/university/sri-lanka/guide", action: "Read guide" },
 ] as const;
 
-export default async function SriLankaUniversityPage({ searchParams }: { searchParams?: Promise<{ course?: string }> }) {
+export default async function SriLankaUniversityPage({ searchParams }: { searchParams?: Promise<{ course?: string; lang?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const identity = typeof params.course === "string" ? getCourseIdentityById(params.course) : undefined;
   const courseContext = identity ? { id: identity.id, courseTitle: identity.courseTitle, institutionName: identity.institutionName } : null;
@@ -57,7 +58,7 @@ export default async function SriLankaUniversityPage({ searchParams }: { searchP
         </div>
       </section>
       <section className="edu-wrap edu-section grid items-start gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <EligibilityCheck courseContext={courseContext}/>
+        <EligibilityCheck courseContext={courseContext} initialLanguage={normalizeCheckerLanguage(params.lang)}/>
         <div className="edu-card">
           <h2 className="edu-heading">Three separate questions</h2>
           <ol className="mt-5 space-y-5 text-sm">

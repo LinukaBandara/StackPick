@@ -46,3 +46,16 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech
           NEXT_PUBLIC_GA_ID: G-6X9SEJMZDV
+
+      - name: Test production HTTP routes
+        run: |
+          npm run start -- -H 127.0.0.1 -p 3010 > /tmp/stackpick-ci-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3010/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-university-http.mjs
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech

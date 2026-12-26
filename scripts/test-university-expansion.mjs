@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { CHECKER_COPY, LOCALIZED_RESULTS, normalizeCheckerLanguage } from "../lib/university/sri-lanka/checker-language.ts";
+import { checkBasicMinimums } from "../lib/university/sri-lanka/basic-minimums.ts";
 import {readFileSync} from "node:fs";
 import {INTERNATIONAL_GUIDES,getInternationalGuide} from "../lib/university/international-guides.ts";
 import {compareHistoricalScore,parseScore} from "../lib/university/sri-lanka/historical-comparison.ts";
@@ -25,3 +27,26 @@ const client=readFileSync("app/university/sri-lanka/z-score/ManualComparison.tsx
 assert.doesNotMatch(client,/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs/);
 assert.match(readFileSync("app/university/sri-lanka/cutoffs/page.tsx","utf8"),/notFound\(\)/);
 console.log("International source registry and exact historical comparison tests passed.");
+
+assert.equal(normalizeCheckerLanguage("si"),"si");
+assert.equal(normalizeCheckerLanguage("ta"),"ta");
+assert.equal(normalizeCheckerLanguage(["ta"]),"en");
+assert.equal(normalizeCheckerLanguage("invalid"),"en");
+const keys=Object.keys(CHECKER_COPY.en).sort();
+for(const lang of ["si","ta"]){
+ assert.deepEqual(Object.keys(CHECKER_COPY[lang]).sort(),keys);
+ assert.ok(Object.values(CHECKER_COPY[lang]).every(v=>typeof v==="string"&&v.length>0));
+}
+const ids=new Set();
+for(const subjects of ["yes","no","unsure"])for(const attempts of ["1","2","3","4"])for(const paper of ["yes","no","unsure"])for(const previous of ["yes","no","unsure",""]){
+ const result=checkBasicMinimums(subjects,attempts,paper,previous);
+ if(!result)continue;
+ ids.add(result.id);
+ for(const lang of ["si","ta"]){
+  const translation=LOCALIZED_RESULTS[lang][result.id];
+  assert.ok(translation?.title&&translation?.body);
+ }
+}
+assert.equal(ids.size,7);
+for(const lang of ["si","ta"])assert.deepEqual(Object.keys(LOCALIZED_RESULTS[lang]).sort(),[...ids].sort());
+console.log("All seven eligibility result states have complete multilingual copy.");

@@ -18,6 +18,12 @@ for (const path of routes) {
   if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages")) assert.match(html, /name="robots" content="noindex, follow"/);
   if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
 }
+for(const lang of ["si","ta"]){
+ const html=await (await fetch(base+"/university/sri-lanka?lang="+lang)).text();
+ assert.match(html,new RegExp('<section[^>]+lang="'+lang+'"'));
+}
+const malformed=await (await fetch(base+"/university/sri-lanka?lang=unknown")).text();
+assert.match(malformed,/<section[^>]+lang="en"/);
 const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
 assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
