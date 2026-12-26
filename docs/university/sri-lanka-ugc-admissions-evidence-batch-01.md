@@ -18,7 +18,7 @@ The handbook states that there are 255 Uni-Codes in this cycle and describes eac
 
 - The Uni-Code directory maps course/institution pairs, not course titles alone.
 - The same broad course may have several codes across institutions.
-- Section 2.2 course codes are distinct from four-character Uni-Codes. Never infer a Uni-Code by appending an institution letter to a Section 2.2 course code.
+- Section 2.2 uses hierarchical heading references (for example, 2.2.3.1 for Medicine); these identify where prerequisite text appears, not a separate course code. Store the four-character Uni-Code separately and never derive it from a Section 2.2 heading.
 - A/L requirements can contain alternative combinations, grade thresholds, O/L conditions, aptitude/practical tests and exceptions. Flattening these into one unordered subject list can change the rule.
 - The handbook states that applicants must satisfy the relevant course prerequisites in addition to the general admission minimum.
 
@@ -56,7 +56,7 @@ The blank internal worklist is:
 
 It contains one row for each of the 260 existing course–institution identities. It now has dedicated columns for:
 - programme metadata status;
-- four-character UGC Uni-Code and separate three-digit Section 2.2 code;
+- four-character UGC Uni-Code and a separate hierarchical Section 2.2 heading reference;
 - independent identity mapping status;
 - A/L and O/L requirement structures;
 - aptitude/practical conditions and exception records;
