@@ -71,7 +71,7 @@ assert.equal(new Set(header).size, header.length, "Duplicate CSV header.");
 const requiredHeaders = [
   "course_identity_id", "course_title", "institution_name",
   "admission_academic_year", "al_examination_year", "programme_metadata_status",
-  "ugc_uni_code", "uni_code_mapping_status", "ugc_section_2_2_course_code",
+  "ugc_uni_code", "uni_code_mapping_status", "ugc_section_2_2_reference",
   "al_requirements_status", "ol_requirements_status",
   "aptitude_requirement_status", "exceptions_status", "rights_review",
   "review_status", "source_pdf_pages", "extracted_by", "extracted_at",
@@ -125,7 +125,7 @@ for (const row of rows.slice(1)) {
   }
   if (codeStatus === "confirmed") assert.ok(code, "Confirmed Uni-Code mapping must have a code: " + id);
 
-  const sectionCode = get("ugc_section_2_2_course_code");
+  const sectionCode = get("ugc_section_2_2_reference");
   if (sectionCode) assert.match(sectionCode, /^\d{3}$/, "Section 2.2 course code must be a separate three-digit code: " + id);
 
   if (code && sectionCode) assert.notEqual(code, sectionCode, "Uni-Code and Section 2.2 course code must be stored separately: " + id);
@@ -197,7 +197,7 @@ for (const row of rows.slice(1)) {
   if (reviewStatus === "verified" || reviewStatus === "published") {
     completeDrafts += 1;
     assert.equal(codeStatus, "confirmed", "Verified record must have confirmed Uni-Code mapping: " + id);
-    assert.ok(code && sectionCode, "Verified record requires both separate course codes: " + id);
+    assert.ok(code && sectionReference, "Verified record requires a Uni-Code and the Section 2.2 heading reference: " + id);
     assert.equal(alStatus, "reviewed", "Verified record requires reviewed A/L rules: " + id);
     assert.ok(["reviewed", "not_applicable"].includes(olStatus), "Verified record requires O/L review: " + id);
     assert.ok(["reviewed", "not_applicable"].includes(aptitudeStatus), "Verified record requires aptitude review: " + id);
