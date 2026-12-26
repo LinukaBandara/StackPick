@@ -104,16 +104,16 @@ export default function CourseDirectory({ courses, institutions }: Props) {
               ))}
             </select>
           </div>
-          <label className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
+          <label title="Filters rows flagged in the imported source table. Confirm current requirements in the official UGC handbook." className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
             <input
               type="checkbox"
               checked={aptitudeOnly}
               onChange={(e) => onAptitudeChange(e.target.checked)}
               className="h-4 w-4 rounded border-[#D2D2D7]"
             />
-            Aptitude / practical test only
+            Aptitude / practical flag only
           </label>
-          <label className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
+          <label title="Filters rows flagged for all-island merit in the imported source table. Confirm current selection rules in the official UGC handbook." className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
             <input
               type="checkbox"
               checked={allIslandMeritOnly}
