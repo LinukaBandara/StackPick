@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { validateCourseRuleReviewDraft, validateCourseRuleReviewBatch, type CourseRuleReviewDraft } from "../lib/university/sri-lanka/course-rule-review.ts";
+import { validateCourseRuleReviewDraft, validateCourseRuleReviewBatch } from "../lib/university/sri-lanka/course-rule-review.ts";
 
-const validSyntheticDraft: CourseRuleReviewDraft = {
+const validSyntheticDraft = {
   id: "synthetic-2025-2026-001A",
   courseIdentityId: "synthetic-course--synthetic-university",
   courseTitle: "Synthetic Course",
