@@ -7,6 +7,8 @@ const ITEMS = [
   { href: "/university/sri-lanka", label: "Overview", match: (p: string) => p === "/university/sri-lanka" },
   { href: "/university/sri-lanka#minimum-check", label: "Checker", match: () => false },
   { href: "/university/sri-lanka/z-score", label: "Z-score comparison", match: (p: string) => p.startsWith("/university/sri-lanka/z-score") },
+  { href: "/university/sri-lanka/sources", label: "Official sources", match: (p: string) => p.startsWith("/university/sri-lanka/sources") },
+  { href: "/university/sri-lanka/history", label: "Multi-year comparison", match: (p: string) => p.startsWith("/university/sri-lanka/history") },
   { href: "/university/sri-lanka/languages", label: "සිංහල / தமிழ்", match: (p: string) => p.startsWith("/university/sri-lanka/languages") },
   { href: "/university/sri-lanka/courses", label: "Courses", match: (p: string) => p.startsWith("/university/sri-lanka/courses") },
   { href: "/university/sri-lanka/universities", label: "Universities", match: (p: string) => p.startsWith("/university/sri-lanka/universities") },

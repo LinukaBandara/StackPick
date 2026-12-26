@@ -7,7 +7,7 @@ const routes = [
   "/university/sri-lanka/universities", "/university/sri-lanka/compare",
   "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
   "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
-  "/university/sri-lanka/guide", "/university/sri-lanka/scholarships",
+  "/university/sri-lanka/sources", "/university/sri-lanka/history", "/university/sri-lanka/guide", "/university/sri-lanka/scholarships",
   "/university/sri-lanka/courses/quantity-surveying--university-of-moratuwa"
 ];
 for (const path of routes) {
@@ -16,7 +16,7 @@ for (const path of routes) {
   const html = await response.text();
   assert.match(html, /<h1[\s>]/, path + " should have a visible-heading element");
   if (path.startsWith("/university/international/")) assert.match(html,/Find and check institutions/);
-  if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages")) assert.match(html, /name="robots" content="noindex, follow"/);
+  if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages") || path.endsWith("/history")) assert.match(html, /name="robots" content="noindex, follow"/);
   if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
 }
 for(const lang of ["si","ta"]){
@@ -34,6 +34,8 @@ assert.ok(!sitemap.includes("/university/sri-lanka/shortlist"));
 assert.ok(!sitemap.includes("/university/sri-lanka/z-score"));
 assert.ok(!sitemap.includes("/university/sri-lanka/languages"));
 assert.ok(sitemap.includes("/university/international/germany"));
+assert.ok(sitemap.includes("/university/sri-lanka/sources"));
+assert.ok(!sitemap.includes("/university/sri-lanka/history"));
 assert.equal((await fetch(base + "/university/international/unknown")).status, 404);
 assert.ok(!sitemap.includes("/university/sri-lanka/cutoffs"));
 assert.ok(!sitemap.includes("/university/sri-lanka/scholarships"));

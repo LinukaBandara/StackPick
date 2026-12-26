@@ -8,20 +8,23 @@ import type { CourseIdentity } from "@/lib/university/sri-lanka/course-identity"
 type Props = {
   courses: CourseIdentity[];
   institutions: string[];
+  evidence: Record<string,{review:"verified"|"partial";duration?:string;qualification?:string;faculty?:string;url?:string}>;
 };
 
 const PAGE_SIZE = 20;
 
-export default function CourseDirectory({ courses, institutions }: Props) {
+export default function CourseDirectory({ courses, institutions, evidence }: Props) {
   const [query, setQuery] = useState("");
   const [institution, setInstitution] = useState("all");
   const [aptitudeOnly, setAptitudeOnly] = useState(false);
   const [allIslandMeritOnly, setAllIslandMeritOnly] = useState(false);
+  const [evidenceFilter,setEvidenceFilter] = useState("all");
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return courses.filter((c) => {
+      if (evidenceFilter !== "all" && (evidenceFilter === "sourced" ? !evidence[c.id] : evidenceFilter === "verified" ? evidence[c.id]?.review !== "verified" : Boolean(evidence[c.id]))) return false;
       if (institution !== "all" && c.institutionName !== institution) return false;
       if (aptitudeOnly && !c.aptitudeTest) return false;
       if (allIslandMeritOnly && !c.allIslandMerit) return false;
@@ -29,22 +32,24 @@ export default function CourseDirectory({ courses, institutions }: Props) {
       return (
         c.courseTitle.toLowerCase().includes(q) ||
         c.institutionName.toLowerCase().includes(q) ||
-        c.id.toLowerCase().includes(q)
+        c.id.toLowerCase().includes(q) ||
+        [evidence[c.id]?.qualification,evidence[c.id]?.faculty].some(v=>v?.toLowerCase().includes(q))
       );
     });
-  }, [courses, query, institution, aptitudeOnly, allIslandMeritOnly]);
+  }, [courses, query, institution, aptitudeOnly, allIslandMeritOnly, evidenceFilter, evidence]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const hasActiveFilters = query.trim() !== "" || institution !== "all" || aptitudeOnly || allIslandMeritOnly;
+  const hasActiveFilters = query.trim() !== "" || institution !== "all" || aptitudeOnly || allIslandMeritOnly || evidenceFilter !== "all";
 
   const clearFilters = () => {
     setQuery("");
     setInstitution("all");
     setAptitudeOnly(false);
     setAllIslandMeritOnly(false);
+    setEvidenceFilter("all");
     setPage(1);
   };
 
@@ -105,6 +110,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
               ))}
             </select>
           </div>
+          <div className="min-w-0 basis-full flex-1 sm:min-w-[200px]"><label htmlFor="evidence-filter" className="sr-only">Programme evidence</label><select id="evidence-filter" className="edu-input" value={evidenceFilter} onChange={e=>{setEvidenceFilter(e.target.value);setPage(1);}}><option value="all">All evidence states</option><option value="sourced">Sourced programme fields</option><option value="verified">Verified field records</option><option value="missing">Name listings without sourced fields</option></select></div>
           <label title="Filters rows flagged in the imported source table. Confirm current requirements in the official UGC handbook." className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
             <input
               type="checkbox"
@@ -136,7 +142,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
         <p className="mt-3 text-xs leading-5 text-[#6E6E73]" aria-live="polite">
           Showing {pageRows.length} of {filtered.length} matching pairs
           {filtered.length !== courses.length ? ` (from ${courses.length} total)` : ""}. Page{" "}
-          {currentPage} of {totalPages}. Names only — no cut-offs or course rules.
+          {currentPage} of {totalPages}. No cut-offs or course rules.
         </p>
       </div>
 
@@ -171,7 +177,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
                   className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]"
                   title="Directory entry from UGC table names only. Uni-Code mapping and course rules are not verified here."
                 >
-                  Name listing only
+                  {evidence[course.id] ? (evidence[course.id].review==="verified"?"Sourced fields reviewed":"Partial sourced fields") : "Name listing only"}
                 </span>
               </div>
             </div>
@@ -179,6 +185,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
               Cycle {course.admissionAcademicYear} (A/L {course.examinationYear}). No district cut-off
               or course-specific eligibility decision is shown here.
             </p>
+            {evidence[course.id] && <div className="mt-3 rounded-xl border border-[#d6e0dc] p-3 text-sm"><dl className="grid gap-2 sm:grid-cols-2">{evidence[course.id].qualification&&<div><dt className="edu-muted">Qualification</dt><dd className="font-medium">{evidence[course.id].qualification}</dd></div>}{evidence[course.id].duration&&<div><dt className="edu-muted">Duration</dt><dd className="font-medium">{evidence[course.id].duration}</dd></div>}</dl>{evidence[course.id].url&&<a className="mt-2 inline-block underline" href={evidence[course.id].url}>Official programme page</a>}<p className="edu-muted mt-2 text-xs">Field evidence only; Uni-Code and eligibility are not verified.</p></div>}
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <SaveCourse id={course.id}/>
               <Link

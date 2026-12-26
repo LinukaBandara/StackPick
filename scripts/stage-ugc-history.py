@@ -92,6 +92,9 @@ def main():
         if not source["url"]:
             reports.append({"year": source["year"], "status": "source_missing", "reviewed": 0})
             continue
+        if source.get("format") == "scanned":
+            reports.append({"year": source["year"], "status": "scanned_source_pending_review", "reviewed": 0})
+            continue
         pdf = args.pdf_dir / (source["year"].replace("/", "-") + ".pdf")
         reports.append(stage(pdf, source, out))
     (out / "report.json").write_text(json.dumps(reports, indent=2) + "\n")

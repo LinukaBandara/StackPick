@@ -20,6 +20,7 @@ const ROUTES = [
   "/university/sri-lanka/universities",
   "/university/sri-lanka/courses",
   "/university/sri-lanka/requirements",
+  "/university/sri-lanka/sources",
   "/university/sri-lanka/guide",
   ...(getPublishedScholarships().length > 0 ? ["/university/sri-lanka/scholarships"] : []),
   "/best/invoicing-software",

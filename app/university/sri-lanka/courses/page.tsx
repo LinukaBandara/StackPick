@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CourseDirectory from "./CourseDirectory";
+import {verifiedProgrammeFields} from "@/lib/university/sri-lanka/programme-fields";
 import {
   getCourseIdentities,
   getCourseIdentityInstitutions,
@@ -23,6 +24,7 @@ export default function SriLankaCoursesPage() {
   const courses = getCourseIdentities();
   const institutions = getCourseIdentityInstitutions();
   const stats = getCourseIdentityStats();
+  const evidence = Object.fromEntries(verifiedProgrammeFields.map(p=>[p.courseIdentityId,{review:p.review,duration:p.duration,qualification:p.qualificationAwarded,faculty:p.faculty,url:p.officialCoursePage}]));
 
   return (
     <div className="min-h-screen bg-white text-[#1D1D1F]">
@@ -47,7 +49,7 @@ export default function SriLankaCoursesPage() {
         </h1>
         <p className="mt-5 max-w-[760px] text-lg leading-8 text-[#6E6E73]">
           Search the {stats.total} course–institution pairs listed in the UGC 2025/2026 cut-off tables.
-          This page shows names and support flags only. District cut-offs and course-specific eligibility
+          Selected listings include sourced programme fields. District cut-offs and course-specific eligibility
           remain under review and are not published here.
         </p>
 
@@ -75,7 +77,7 @@ export default function SriLankaCoursesPage() {
         </div>
 
         <div className="mt-10">
-          <CourseDirectory courses={courses} institutions={institutions} />
+          <CourseDirectory courses={courses} institutions={institutions} evidence={evidence} />
         </div>
 
         <section className="mt-12 flex flex-wrap gap-x-7 gap-y-3">

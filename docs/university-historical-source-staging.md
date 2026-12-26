@@ -34,3 +34,7 @@ The script refuses repository-local output and existing output directories, pres
 - Resolve the missing 2017/2018 table or mark unavailable; do not interpolate.
 - Record independent reviewer sign-off and applicable publication rights before publishing any new bulk tables.
 - Use the source selector for direct PDF navigation and manual arithmetic only; no predictions or automatic recommendations.
+
+## Follow-up — source located
+
+The 2017/2018 gap in the original staging report is now resolved at source level: the official [2018/2019 UGC handbook, section 9](https://www.ugc.ac.lk/downloads/admissions/Handbook_2018_19/ENGLISH%20HANDBOOK.pdf#page=227), PDF pages 227–235, contains scanned 2017/2018 cutoff tables. First and last page headings were visually confirmed; no numerical OCR results were accepted. Full handbook SHA-256: `cdd6b9b2e580cae29c632b274575ee75c860b7283f3dd1479130866af8564e40`. Registry marks the source scanned; the text staging script skips it. Numeric counts above remain for the nine text PDFs. Ten cycles now have source links, not necessarily every syllabus edition.

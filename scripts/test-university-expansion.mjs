@@ -65,3 +65,23 @@ for(const guide of INTERNATIONAL_GUIDES){
 assert.equal(getInternationalInstitutions("canada"," waterloo ")[0].id,"waterloo");
 assert.equal(getInternationalInstitutions("unknown").length,0);
 console.log("International institution directory and source registry tests passed.");
+
+import {summarizeHistory} from "../lib/university/sri-lanka/history-workspace.ts";
+const availableYears=["2025/2026","2024/2025","2023/2024"];
+const observations=[{year:"2024/2025",value:"NQC",confirmed:true},{year:"2025/2026",value:"1.0001",confirmed:true}];
+assert.deepEqual(summarizeHistory("1.0000",observations,availableYears),[
+ {year:"2025/2026",value:"1.0001",status:"below",difference:-.0001},
+ {year:"2024/2025",value:"NQC",status:"nqc"}
+]);
+assert.equal(summarizeHistory("1",[{...observations[0],confirmed:false},observations[1]],availableYears),null);
+assert.equal(summarizeHistory("1",[observations[0],observations[0]],availableYears),null);
+assert.equal(summarizeHistory("1",observations,["2025/2026"]),null);
+assert.equal(summarizeHistory("1",[{...observations[0],value:"invalid"},observations[1]],availableYears),null);
+assert.equal(summarizeHistory("NaN",observations,availableYears),null);
+assert.equal(summarizeHistory("1",observations.slice(0,1),availableYears),null);
+const historyClient=readFileSync("app/university/sri-lanka/history/HistoryWorkspace.tsx","utf8");
+assert.doesNotMatch(historyClient,/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(|ugc-cutoffs/);
+const historicalSources=JSON.parse(readFileSync("data/university/sri-lanka/historical-sources.json","utf8"));
+assert.equal(new Set(historicalSources.map(s=>s.year)).size,historicalSources.length);
+for(const s of historicalSources.filter(s=>s.url)){assert.equal(new URL(s.url).hostname,"www.ugc.ac.lk");assert.ok(s.scope);}
+console.log("Multi-year history: arithmetic, duplicate/unavailable cycles, NQC, privacy and source registry passed.");
