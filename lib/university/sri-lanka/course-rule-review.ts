@@ -91,7 +91,7 @@ export function validateCourseRuleReviewDraft(
     }
   }
 
-  if (!["reviewed", "not_applicable"].includes(draft.alRequirements.status)) {
+  if (draft.alRequirements.status !== "reviewed") {
     blockers.push("A/L subject requirements have not completed independent review.");
   }
   if (draft.alRequirements.status === "reviewed" && !draft.alRequirements.subjectRules.length) {
@@ -162,6 +162,7 @@ export function validateCourseRuleReviewBatch(
     return { publishable: false, records: [{ id: "batch", blockers: ["The review batch is empty."] }] };
   }
   const seenIds = new Map<string, number>();
+  const seenIdentities = new Map<string, number>();
   const codeToIdentity = new Map<string, string>();
   const identityToCode = new Map<string, string>();
 
@@ -172,20 +173,27 @@ export function validateCourseRuleReviewBatch(
       seenIds.set(draft.id, index);
     }
 
-    const codeKey = draft.admissionYear + ":" + draft.uniCode;
     const identityKey = draft.admissionYear + ":" + draft.courseIdentityId;
-    const mappedIdentity = codeToIdentity.get(codeKey);
-    if (mappedIdentity && mappedIdentity !== draft.courseIdentityId) {
-      records[index].blockers.push("This Uni-Code is already assigned to another course identity in the same cycle.");
+    if (seenIdentities.has(identityKey)) {
+      records[index].blockers.push("Duplicate course identity review record in the same admission cycle.");
     } else {
-      codeToIdentity.set(codeKey, draft.courseIdentityId);
+      seenIdentities.set(identityKey, index);
     }
 
-    const mappedCode = identityToCode.get(identityKey);
-    if (mappedCode && mappedCode !== draft.uniCode) {
-      records[index].blockers.push("This course identity is already assigned a different Uni-Code in the same cycle.");
-    } else {
-      identityToCode.set(identityKey, draft.uniCode);
+    if (/^\\d{3}[A-Z]$/.test(draft.uniCode)) {
+      const codeKey = draft.admissionYear + ":" + draft.uniCode;
+      const mappedIdentity = codeToIdentity.get(codeKey);
+      if (mappedIdentity && mappedIdentity !== draft.courseIdentityId) {
+        records[index].blockers.push("This Uni-Code is already assigned to another course identity in the same cycle.");
+      } else {
+        codeToIdentity.set(codeKey, draft.courseIdentityId);
+      }
+      const mappedCode = identityToCode.get(identityKey);
+      if (mappedCode && mappedCode !== draft.uniCode) {
+        records[index].blockers.push("This course identity is already assigned a different Uni-Code in the same cycle.");
+      } else {
+        identityToCode.set(identityKey, draft.uniCode);
+      }
     }
   });
 
