@@ -9,7 +9,7 @@ const validSyntheticDraft: CourseRuleReviewDraft = {
   admissionYear: "2025/2026",
   examinationYear: 2025,
   uniCode: "001A",
-  section22CourseCode: "001",
+  section22Reference: "2.2.3.1",
   identityMatch: "confirmed",
   sources: [{
     label: "Synthetic official source fixture",
@@ -83,9 +83,9 @@ assert.ok(duplicateMapping.records[1].blockers.some((blocker) => blocker.include
 
 const confusedCourseCode = validateCourseRuleReviewDraft({
   ...validSyntheticDraft,
-  section22CourseCode: "001A",
+  section22Reference: "001A",
 });
-assert.ok(confusedCourseCode.blockers.some((blocker) => blocker.includes("three-digit")));
+assert.ok(confusedCourseCode.blockers.some((blocker) => blocker.includes("hierarchical")));
 console.log("Batch-level Uni-Code uniqueness and separate Section 2.2 course-code tests passed.");
 
 
