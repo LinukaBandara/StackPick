@@ -105,7 +105,7 @@ def validate(staged,out):
     columns,cells=candidates(staged)
     c,cp,ci=validate_rows(out/"columns.csv",COLUMN_FIELDS,columns,"column",COLUMN_FIELDS[4:-1])
     v,vp,vi=validate_rows(out/"cells.csv",CELL_FIELDS,cells,"cell",["observed","reviewer","review_date"])
-    matched=sum(1 for k,reviewer in v.items() if k[:4] in c and c[k[:4]]!=reviewer)
+    matched=sum(1 for k,reviewer in v.items() if k[:4] in c and c[k[:4]].casefold()!=reviewer.casefold())
     return {"candidate_columns":len(columns),"candidate_cells":len(cells),"verified_columns":len(c),"verified_cells":len(v),"independent_matched_cells":matched,"pending_columns":cp,"pending_cells":vp,"column_errors":ci,"cell_errors":vi,"text_review_complete":len(columns)>0 and len(c)==len(columns) and matched==len(cells) and ci==vi==0,"scanned_review_complete":False,"publication_ready":False}
 
 

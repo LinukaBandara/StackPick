@@ -44,6 +44,8 @@ jobs:
           python3 scripts/test-ugc-history.py
           python3 scripts/test-ugc-geometry.py
           python3 scripts/test-history-review-worklist.py
+          python3 scripts/test-ugc-scan-review.py
+          python3 scripts/test-batch-ugc-review.py
       - name: Lint
         run: npm run lint
       - name: Production build

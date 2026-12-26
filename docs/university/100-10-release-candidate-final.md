@@ -30,3 +30,6 @@ Keep raw PDFs, numeric candidates and reviewer identities outside the repository
 | Production | Owner approves exact commit and rollout; verify hosting terms/version, rollback plan and post-release indexing/performance |
  
 The scoped preview-quality engineering is ready for review; the complete automated admissions product is gated. Do not present any historical result as a likelihood of admission.
+
+## Follow-up: complete scan-position inventory
+See [2017/2018 scanned source staging and review packets](2017-18-scan-and-review-packets.md). All nine scanned pages now have geometry-backed candidate positions (5,475), including 2,750 two-mode preliminary OCR matches. Together with the nine text sources, all ten located cycles have 60,825 private candidate positions and 92 per-page review packets. Zero independent human approvals are recorded; scan and text validation remain blocked. No public runtime changes or raw data publication occurred in this tooling batch.
