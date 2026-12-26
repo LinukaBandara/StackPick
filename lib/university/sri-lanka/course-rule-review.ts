@@ -83,6 +83,7 @@ export function validateCourseRuleReviewDraft(
     if (!source.label.trim()) blockers.push("A source reference is missing its label.");
     if (!source.section.trim()) blockers.push("A source reference is missing its section.");
     if (!Number.isInteger(source.pdfPage) || source.pdfPage < 1) blockers.push("A source reference has an invalid PDF page.");
+    if (source.printedPage !== undefined && (!Number.isInteger(source.printedPage) || source.printedPage < 1)) blockers.push("A source reference has an invalid printed page.");
     try {
       const url = new URL(source.url);
       if (url.protocol !== "https:") blockers.push("All source references must use HTTPS.");
@@ -97,6 +98,15 @@ export function validateCourseRuleReviewDraft(
   if (draft.alRequirements.status === "reviewed" && !draft.alRequirements.subjectRules.length) {
     blockers.push("Reviewed A/L requirements must contain at least one subject group.");
   }
+  if (draft.alRequirements.status === "reviewed") {
+    for (const group of draft.alRequirements.subjectRules) {
+      const subjects = group.subjects.filter((subject) => subject.trim().length > 0);
+      if (subjects.length !== group.subjects.length || subjects.length === 0) blockers.push("A/L subject groups must contain non-empty subject names.");
+      if (new Set(subjects).size !== subjects.length) blockers.push("A/L subject groups cannot repeat a subject.");
+      if (!Number.isInteger(group.count) || group.count < 1 || group.count > subjects.length) blockers.push("A/L subject group has an invalid required subject count.");
+      if (!["S", "C", "B", "A"].includes(group.minimumGrade)) blockers.push("A/L subject group has an invalid minimum grade.");
+    }
+  }
   if (!["reviewed", "not_applicable"].includes(draft.olRequirements.status)) {
     blockers.push("O/L requirements have not been verified or explicitly marked not applicable.");
   }
@@ -105,6 +115,12 @@ export function validateCourseRuleReviewDraft(
   }
   if (draft.olRequirements.status === "reviewed" && !draft.olRequirements.requirements.length) {
     blockers.push("Reviewed O/L requirements must list at least one condition; use not_applicable only when the source confirms none.");
+  }
+  if (draft.olRequirements.status === "reviewed") {
+    for (const requirement of draft.olRequirements.requirements) {
+      if (!requirement.subject.trim()) blockers.push("O/L requirements need a subject name.");
+      if (!["S", "C", "B", "A"].includes(requirement.minimumGrade)) blockers.push("O/L requirement has an invalid minimum grade.");
+    }
   }
   if (!["reviewed", "not_applicable"].includes(draft.aptitudeRequirement.status)) {
     blockers.push("Aptitude/practical requirements have not been verified.");
@@ -123,6 +139,9 @@ export function validateCourseRuleReviewDraft(
   }
   if (draft.exceptions.status === "reviewed" && draft.exceptions.items.length === 0) {
     blockers.push("Reviewed exceptions must list the applicable exception(s).");
+  }
+  if (draft.exceptions.status === "reviewed" && draft.exceptions.items.some((item) => !item.trim())) {
+    blockers.push("Exception entries cannot be blank.");
   }
   if (draft.rightsReview.status !== "cleared") blockers.push("UGC/source reuse rights are not cleared for the intended publication.");
   if (draft.rightsReview.status === "cleared" && !draft.rightsReview.evidenceReference?.trim()) blockers.push("Rights clearance is missing its written evidence reference.");
