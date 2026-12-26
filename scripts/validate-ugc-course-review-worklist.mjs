@@ -151,12 +151,19 @@ for (const row of rows.slice(1)) {
   const sources = get("source_references_json");
 
   if (alStatus === "reviewed") {
-    const groups = parseJsonArray(al, id + " A/L requirements");
-    assert.ok(groups.length > 0, "Reviewed A/L requirements cannot be empty: " + id);
-    for (const group of groups) {
-      assert.ok(Array.isArray(group.subjects) && group.subjects.length > 0, "A/L subject group needs subjects: " + id);
-      assert.ok(Number.isInteger(group.count) && group.count > 0 && group.count <= new Set(group.subjects).size, "Invalid A/L subject count: " + id);
-      assert.ok(["S", "C", "B", "A"].includes(group.minimumGrade), "Invalid A/L minimum grade: " + id);
+    const alternatives = parseJsonArray(al, id + " A/L requirements");
+    assert.ok(alternatives.length > 0, "Reviewed A/L requirements cannot be empty: " + id);
+    for (const alternative of alternatives) {
+      assert.ok(typeof alternative.label === "string" && alternative.label.trim(), "A/L alternative needs a label: " + id);
+      assert.ok(Array.isArray(alternative.groups) && alternative.groups.length > 0, "A/L alternative needs at least one AND-group: " + id);
+      assert.equal(typeof alternative.distinctSubjectsAcrossGroups, "boolean", "A/L alternative must state whether different groups require different subjects: " + id);
+      for (const group of alternative.groups) {
+        assert.ok(Array.isArray(group.subjects) && group.subjects.length > 0, "A/L subject group needs subjects: " + id);
+        assert.ok(group.subjects.every((subject) => typeof subject === "string" && subject.trim()), "A/L subjects cannot be blank: " + id);
+        assert.equal(new Set(group.subjects).size, group.subjects.length, "A/L subject group cannot repeat subjects: " + id);
+        assert.ok(Number.isInteger(group.count) && group.count > 0 && group.count <= group.subjects.length, "Invalid A/L subject count: " + id);
+        assert.ok(["S", "C", "B", "A"].includes(group.minimumGrade), "Invalid A/L minimum grade: " + id);
+      }
     }
   }
   if (olStatus === "reviewed") {
