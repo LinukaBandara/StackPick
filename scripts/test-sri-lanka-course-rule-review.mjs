@@ -87,3 +87,20 @@ const confusedCourseCode = validateCourseRuleReviewDraft({
 });
 assert.ok(confusedCourseCode.blockers.some((blocker) => blocker.includes("three-digit")));
 console.log("Batch-level Uni-Code uniqueness and separate Section 2.2 course-code tests passed.");
+
+
+const missingRightsEvidence = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  rightsReview: { status: "cleared", checkedBy: "rights-reviewer", checkedAt: "2026-12-26" },
+});
+assert.ok(missingRightsEvidence.blockers.some((blocker) => blocker.includes("evidence reference")));
+
+const unsupportedNotApplicable = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: { status: "not_applicable", requirements: [] },
+});
+assert.ok(unsupportedNotApplicable.blockers.some((blocker) => blocker.includes("source-backed explanation")));
+
+const emptyBatch = validateCourseRuleReviewBatch([]);
+assert.equal(emptyBatch.publishable, false);
+console.log("Additional release-gate tests passed: written rights evidence, not-applicable rationale and empty-batch rejection.");
