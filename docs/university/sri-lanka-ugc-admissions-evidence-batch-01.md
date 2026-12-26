@@ -58,7 +58,7 @@ It contains one row for each of the 260 existing course–institution identities
 - programme metadata status;
 - four-character UGC Uni-Code and a separate hierarchical Section 2.2 heading reference;
 - independent identity mapping status;
-- A/L and O/L requirement structures;
+- A/L OR/AND alternative structures and O/L requirement structures;
 - aptitude/practical conditions and exception records;
 - exact source references and PDF pages;
 - rights evidence and the person/date that checked it;
