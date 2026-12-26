@@ -15,6 +15,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
   const [query, setQuery] = useState("");
   const [institution, setInstitution] = useState("all");
   const [aptitudeOnly, setAptitudeOnly] = useState(false);
+  const [allIslandMeritOnly, setAllIslandMeritOnly] = useState(false);
   const [page, setPage] = useState(1);
 
   const filtered = useMemo(() => {
@@ -22,6 +23,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
     return courses.filter((c) => {
       if (institution !== "all" && c.institutionName !== institution) return false;
       if (aptitudeOnly && !c.aptitudeTest) return false;
+      if (allIslandMeritOnly && !c.allIslandMerit) return false;
       if (!q) return true;
       return (
         c.courseTitle.toLowerCase().includes(q) ||
@@ -29,18 +31,19 @@ export default function CourseDirectory({ courses, institutions }: Props) {
         c.id.toLowerCase().includes(q)
       );
     });
-  }, [courses, query, institution, aptitudeOnly]);
+  }, [courses, query, institution, aptitudeOnly, allIslandMeritOnly]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const hasActiveFilters = query.trim() !== "" || institution !== "all" || aptitudeOnly;
+  const hasActiveFilters = query.trim() !== "" || institution !== "all" || aptitudeOnly || allIslandMeritOnly;
 
   const clearFilters = () => {
     setQuery("");
     setInstitution("all");
     setAptitudeOnly(false);
+    setAllIslandMeritOnly(false);
     setPage(1);
   };
 
@@ -56,6 +59,11 @@ export default function CourseDirectory({ courses, institutions }: Props) {
 
   const onAptitudeChange = (checked: boolean) => {
     setAptitudeOnly(checked);
+    setPage(1);
+  };
+
+  const onAllIslandMeritChange = (checked: boolean) => {
+    setAllIslandMeritOnly(checked);
     setPage(1);
   };
 
@@ -105,6 +113,15 @@ export default function CourseDirectory({ courses, institutions }: Props) {
             />
             Aptitude / practical test only
           </label>
+          <label className="inline-flex items-center gap-2 rounded-2xl border border-[#D2D2D7] px-4 py-3 text-sm text-[#1D1D1F]">
+            <input
+              type="checkbox"
+              checked={allIslandMeritOnly}
+              onChange={(e) => onAllIslandMeritChange(e.target.checked)}
+              className="h-4 w-4 rounded border-[#D2D2D7]"
+            />
+            All-island merit flag only
+          </label>
           {hasActiveFilters ? (
             <button
               type="button"
@@ -146,7 +163,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
                     className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]"
                     title="Listed with an all-island merit pathway in the source table. Confirm selection rules in the official handbook."
                   >
-                    All-island merit listed
+                    All-island merit flag
                   </span>
                 ) : null}
                 <span
