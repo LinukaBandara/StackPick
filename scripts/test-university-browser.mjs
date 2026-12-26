@@ -59,6 +59,7 @@ await page.getByText("Above the entered historical value").waitFor();
 await page.getByText("Difference: 0.0001").waitFor();
 assert.ok(requests.every(r=>!r.includes("1.2345")&&!r.includes("1.2344")), "score leaked into request");
 await page.locator("#academic-year").selectOption("2017/2018");
+await page.locator("#historical-cutoff:disabled").waitFor();
 assert.ok(await page.locator("#historical-cutoff").isDisabled());
 assert.ok(await page.getByRole("button",{name:"Compare values"}).isDisabled());
 assert.equal(await page.locator("#student-score").inputValue(),"1.2345");
