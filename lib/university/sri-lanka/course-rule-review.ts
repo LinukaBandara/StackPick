@@ -180,7 +180,7 @@ export function validateCourseRuleReviewBatch(
       seenIdentities.set(identityKey, index);
     }
 
-    if (/^\\d{3}[A-Z]$/.test(draft.uniCode)) {
+    if (/^\d{3}[A-Z]$/.test(draft.uniCode)) {
       const codeKey = draft.admissionYear + ":" + draft.uniCode;
       const mappedIdentity = codeToIdentity.get(codeKey);
       if (mappedIdentity && mappedIdentity !== draft.courseIdentityId) {
