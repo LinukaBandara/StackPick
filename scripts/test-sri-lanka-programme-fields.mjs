@@ -21,7 +21,7 @@ for (const programme of verifiedProgrammeFields) {
   assert.equal(programme.institutionName, identity.institutionName, "Institution mismatch: " + id);
 
   assert.ok(programme.sources.length > 0, "Missing official source: " + id);
-  assert.match(programme.reviewedAt, /^\\d{4}-\\d{2}-\\d{2}$/, "Invalid reviewedAt: " + id);
+  assert.equal(new Date(programme.reviewedAt).toISOString().slice(0, 10), programme.reviewedAt, "Invalid reviewedAt: " + id);
   assert.ok(["verified", "partial"].includes(programme.review), "Invalid review status: " + id);
 
   for (const source of programme.sources) {
