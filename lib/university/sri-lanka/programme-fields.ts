@@ -308,7 +308,6 @@ export const verifiedProgrammeFields: VerifiedProgrammeFields[] = [
     "institutionName": "University of Peradeniya",
     "faculty": "Faculty of Agriculture",
     "qualificationAwarded": "BSc Degree in Agricultural Technology and Management",
-    "duration": "4 years",
     "campusOrLocation": "Peradeniya",
     "officialCoursePage": "https://agri.pdn.ac.lk/undergraduate-programme",
     "notes": "The faculty describes an eight-semester degree programme completed over four academic years.",
