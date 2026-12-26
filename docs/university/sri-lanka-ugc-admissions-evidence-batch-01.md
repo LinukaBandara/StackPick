@@ -46,3 +46,28 @@ No handbook-derived Uni-Code or prerequisite record is added to the public eligi
 - Added a release-gate validator that blocks unresolved rights, missing O/L/aptitude review, ambiguous course mapping, missing source pages, same-person review and incomplete cycle metadata.
 - Added synthetic fixture tests only. These fixtures are not actual UGC programme rules.
 - Added a blank 260-pair review-worklist generator. The worklist contains no Uni-Codes or extracted prerequisites and is not imported into the public app.
+
+
+## Worklist structure and validation
+
+The blank internal worklist is:
+
+\`data/university/sri-lanka/review/ugc-course-rule-review-worklist-2025-2026.csv\`
+
+It contains one row for each of the 260 existing course–institution identities. It now has dedicated columns for:
+- programme metadata status;
+- four-character UGC Uni-Code and separate three-digit Section 2.2 code;
+- independent identity mapping status;
+- A/L and O/L requirement structures;
+- aptitude/practical conditions and exception records;
+- exact source references and PDF pages;
+- rights evidence and the person/date that checked it;
+- extractor and independent reviewer identities/dates.
+
+The 43 identity pairs with existing programme metadata have their metadata status carried into the worklist (42 verified fields, 1 partial); the other 217 are marked \`not_started\`. This does not imply any of the 43 Uni-Code mappings or admissions rules is verified.
+
+CI runs:
+- \`npm run test:university-course-rule-review\` — synthetic tests for the review gate and batch mapping uniqueness.
+- \`npm run validate:university-course-rule-review-worklist\` — checks full 260-row identity coverage, cycle consistency, separate code formats, duplicate Uni-Codes, evidence structures, rights and two-person review gates.
+
+The CSV is excluded from application imports. It is a review worksheet, not a public catalogue or evidence of completed human review. The generator uses exclusive-create mode and will not overwrite the worksheet if it already exists.
