@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { validateCourseRuleReviewDraft, type CourseRuleReviewDraft } from "../lib/university/sri-lanka/course-rule-review.ts";
+import { validateCourseRuleReviewDraft, validateCourseRuleReviewBatch, type CourseRuleReviewDraft } from "../lib/university/sri-lanka/course-rule-review.ts";
 
 const validSyntheticDraft: CourseRuleReviewDraft = {
   id: "synthetic-2025-2026-001A",
@@ -9,6 +9,7 @@ const validSyntheticDraft: CourseRuleReviewDraft = {
   admissionYear: "2025/2026",
   examinationYear: 2025,
   uniCode: "001A",
+  section22CourseCode: "001",
   identityMatch: "confirmed",
   sources: [{
     label: "Synthetic official source fixture",
@@ -66,3 +67,23 @@ assert.ok(blockedSourcePage.blockers.some((blocker) => blocker.includes("PDF pag
 
 console.log("Sri Lanka course-rule review gate tests passed (synthetic fixtures only).");
 console.log("Cases: complete draft, rights gate, two-person review, aptitude, O/L, identity mapping and source-page validation.");
+
+
+const duplicateMapping = validateCourseRuleReviewBatch([
+  validSyntheticDraft,
+  {
+    ...validSyntheticDraft,
+    id: "synthetic-duplicate-mapping",
+    courseIdentityId: "another-course--synthetic-university",
+    courseTitle: "Another Synthetic Course",
+  },
+]);
+assert.equal(duplicateMapping.publishable, false);
+assert.ok(duplicateMapping.records[1].blockers.some((blocker) => blocker.includes("already assigned")));
+
+const confusedCourseCode = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  section22CourseCode: "001A",
+});
+assert.ok(confusedCourseCode.blockers.some((blocker) => blocker.includes("three-digit")));
+console.log("Batch-level Uni-Code uniqueness and separate Section 2.2 course-code tests passed.");
