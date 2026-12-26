@@ -62,7 +62,7 @@ const STEPS = [
 
 export default function SriLankaAdmissionsGuidePage() {
   return (
-    <main className="min-h-screen bg-white text-[#1D1D1F]">
+    <div className="min-h-screen bg-white text-[#1D1D1F]">
       <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
         <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[#6E6E73]">
           <Link href="/university" className="hover:text-[#001D39]">University</Link>
@@ -129,6 +129,6 @@ export default function SriLankaAdmissionsGuidePage() {
           </Link>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

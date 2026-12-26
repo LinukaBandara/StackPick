@@ -36,6 +36,8 @@ jobs:
         run: npm run test:university-course-rule-review
       - name: Validate UGC course-rule review worklist
         run: npm run validate:university-course-rule-review-worklist
+      - name: Test university workspace and release guards
+        run: npm run test:university-workspace
       - name: Lint
         run: npm run lint
       - name: Production build

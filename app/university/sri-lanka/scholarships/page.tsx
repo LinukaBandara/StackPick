@@ -9,7 +9,7 @@ export const metadata = {
   description:
     "Scholarship listings for Sri Lankan university students appear only after an official source is verified. No awards are published yet.",
   alternates: { canonical: "/university/sri-lanka/scholarships" },
-  robots: { index: true, follow: true },
+  robots: { index: getPublishedScholarships().length > 0, follow: true },
 };
 
 export default function SriLankaScholarshipsPage() {
@@ -17,7 +17,7 @@ export default function SriLankaScholarshipsPage() {
   const published = getPublishedScholarships();
 
   return (
-    <main className="min-h-screen bg-white text-[#1D1D1F]">
+    <div className="min-h-screen bg-white text-[#1D1D1F]">
       <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
         <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[#6E6E73]">
           <Link href="/university" className="hover:text-[#001D39]">
@@ -137,6 +137,6 @@ export default function SriLankaScholarshipsPage() {
           </Link>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

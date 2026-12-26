@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SOFTWARE_PROFILES } from "@/lib/software";
+import { getPublishedScholarships } from "@/lib/university/sri-lanka/scholarships";
+import { getProgrammeFieldsByCourseId } from "@/lib/university/sri-lanka/programme-fields";
 import { getCourseIdentities } from "@/lib/university/sri-lanka/load-course-identities";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stackpick.tech";
@@ -12,12 +14,13 @@ const ROUTES = [
   "/guides",
   "/software",
   "/university",
+  "/university/methodology",
   "/university/sri-lanka",
   "/university/sri-lanka/universities",
   "/university/sri-lanka/courses",
   "/university/sri-lanka/requirements",
   "/university/sri-lanka/guide",
-  "/university/sri-lanka/scholarships",
+  ...(getPublishedScholarships().length > 0 ? ["/university/sri-lanka/scholarships"] : []),
   "/best/invoicing-software",
   "/best/multi-currency-invoicing",
   "/best/accounting-software",
@@ -147,8 +150,8 @@ const LAST_MODIFIED: Record<string, string> = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const softwareRoutes = SOFTWARE_PROFILES.map((profile) => "/software/" + profile.slug);
-  // Identity-only course pages (safe to index). Never include cutoffs.
-  const courseIdentityRoutes = getCourseIdentities().map(
+  // Only course pages with sourced programme fields are indexed. Never include cutoffs or personal workspace.
+  const courseIdentityRoutes = getCourseIdentities().filter(c => Boolean(getProgrammeFieldsByCourseId(c.id))).map(
     (c) => `/university/sri-lanka/courses/${c.id}`
   );
   const routes = [...new Set([...ROUTES, ...softwareRoutes, ...courseIdentityRoutes])];

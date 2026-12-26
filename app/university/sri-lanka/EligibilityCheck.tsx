@@ -2,8 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-type Answer = "yes" | "no" | "unsure" | "";
-type CheckResult = { title: string; body: string; tone: "neutral" | "caution" };
+import { checkBasicMinimums, type Answer } from "@/lib/university/sri-lanka/basic-minimums";
 
 export type CourseContext = {
   id: string;
@@ -21,69 +20,14 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
   const [attempts, setAttempts] = useState("");
   const [paper, setPaper] = useState<Answer>("");
   const [previous, setPrevious] = useState<Answer>("");
+  const [step, setStep] = useState(0);
+  const needsPrevious = paper === "no" && (attempts === "2" || attempts === "3");
+  const length = needsPrevious ? 4 : 3;
+  const answers = [subjects, attempts, paper, previous];
+  const finished = step >= length;
+  const reset = () => { setSubjects(""); setAttempts(""); setPaper(""); setPrevious(""); setStep(0); };
 
-  const result = useMemo<CheckResult | null>(() => {
-    if (!subjects || !attempts || !paper) return null;
-    if (paper === "no" && (attempts === "2" || attempts === "3") && !previous) return null;
-
-    if (Number(attempts) > 3) {
-      return {
-        title: "The attempt limit needs official clarification",
-        body: "The 2025/2026 UGC rules specify a maximum of three attempts for the minimum admission condition. This checker cannot determine exceptional or corrected examination records. Contact the UGC before relying on this result.",
-        tone: "caution",
-      };
-    }
-
-    if (subjects === "no") {
-      return {
-        title: "The three-subject minimum is not met based on your answers",
-        body: "The current UGC handbook requires at least S grades in all three approved subjects in one sitting. Check the official examination eligibility status and the rules for your examination year.",
-        tone: "caution",
-      };
-    }
-
-    if (subjects === "unsure" || paper === "unsure" || previous === "unsure") {
-      return {
-        title: "More information is needed",
-        body: "Check your official Department of Examinations results and the current UGC admission notice. StackPick cannot verify your examination record.",
-        tone: "neutral",
-      };
-    }
-
-    if (paper === "yes") {
-      return {
-        title: "Your answers meet these basic minimum conditions",
-        body: "You report three approved subject passes in one sitting, within three attempts, and at least 30% for the Common General Paper. This is not an official eligibility confirmation, course eligibility check or university selection result.",
-        tone: "neutral",
-      };
-    }
-
-    if (Number(attempts) === 1) {
-      return {
-        title: "The Common General Paper condition is not met for this admission cycle",
-        body: "The UGC says a candidate without 30% cannot register for a course selected in the current academic year. The previous-attempt provision cannot apply if this was your first attempt. A qualifying result in a next available year within the permitted attempts may allow registration in a future academic year after selection.",
-        tone: "caution",
-      };
-    }
-
-    if (previous === "yes") {
-      return {
-        title: "A previous qualifying Common General Paper result may be considered",
-        body: "The UGC permits a 30% result from a previous attempt within the three-attempt limit to be considered. Confirm that the result and attempt history meet the UGC's requirements. This does not confirm course eligibility or selection.",
-        tone: "neutral",
-      };
-    }
-
-    if (previous === "no") {
-      return {
-        title: "The Common General Paper condition is not currently met",
-        body: "The UGC says a candidate without a qualifying 30% result cannot register for a course selected in the current academic year. The candidate must obtain at least 30% in a next available year within the permitted three attempts to be eligible for registration in a future academic year after selection.",
-        tone: "caution",
-      };
-    }
-
-    return null;
-  }, [subjects, attempts, paper, previous]);
+  const result = useMemo(() => checkBasicMinimums(subjects, attempts, paper, previous), [subjects, attempts, paper, previous]);
 
   const setPaperAnswer = (value: Answer) => {
     setPaper(value);
@@ -91,7 +35,7 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
   };
   const setAttemptCount = (value: string) => {
     setAttempts(value);
-    if (value !== "2" && value !== "3") setPrevious("");
+    setPrevious("");
   };
 
   const choice = <T extends string,>(
@@ -102,11 +46,12 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
   ) => (
     <button
       type="button"
+      key={value}
       onClick={() => set(value)}
       aria-pressed={selected === value}
-      className={`rounded-full border px-5 py-2.5 text-sm transition ${
+      className={`min-h-11 rounded-xl border px-5 py-2.5 text-sm transition ${
         selected === value
-          ? "border-[#001D39] bg-[#001D39] text-white"
+          ? "border-[#0d4c55] bg-[#0d4c55] text-white"
           : "border-[#D2D2D7] bg-white text-[#1D1D1F] hover:border-[#8E8E93]"
       }`}
     >
@@ -117,7 +62,7 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
   return (
     <section
       id="minimum-check"
-      className="scroll-mt-24 rounded-[24px] border border-[#D2D2D7] bg-white p-5 sm:p-7"
+      className="edu-card scroll-mt-24"
     >
       <div className="mb-7">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
@@ -156,7 +101,8 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
       ) : null}
 
       <div className="grid gap-6">
-        <fieldset>
+        <div><p className="edu-muted text-sm font-semibold" aria-live="polite">{finished ? "Review complete" : `Question ${step + 1} of ${length}`}</p><progress aria-label="Basic minimum check progress" value={Math.min(step, length)} max={length} className="mt-2 h-2 w-full accent-[#0d4c55]"/></div>
+        {step === 0 && <fieldset>
           <legend className="mb-3 text-sm font-semibold">
             Did you obtain at least an S grade in all three approved A/L subjects in one sitting?
           </legend>
@@ -165,8 +111,8 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
             {choice("no", "No", subjects, setSubjects)}
             {choice("unsure", "Not sure", subjects, setSubjects)}
           </div>
-        </fieldset>
-        <fieldset>
+        </fieldset>}
+        {step === 1 && <fieldset>
           <legend className="mb-3 text-sm font-semibold">
             How many times have you sat the A/L examination?
           </legend>
@@ -175,8 +121,8 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
               choice(v, v === "4" ? "4 or more" : v, attempts, setAttemptCount)
             )}
           </div>
-        </fieldset>
-        <fieldset>
+        </fieldset>}
+        {step === 2 && <fieldset>
           <legend className="mb-3 text-sm font-semibold">
             Did you obtain at least 30% for the Common General Paper?
           </legend>
@@ -185,8 +131,8 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
             {choice("no", "No", paper, setPaperAnswer)}
             {choice("unsure", "Not sure", paper, setPaperAnswer)}
           </div>
-        </fieldset>
-        {paper === "no" && (attempts === "2" || attempts === "3") && (
+        </fieldset>}
+        {step === 3 && needsPrevious && (
           <fieldset className="rounded-2xl bg-[#F5F5F7] p-4">
             <legend className="mb-3 text-sm font-semibold">
               Did you obtain 30% or more in a previous A/L attempt within the three permitted attempts?
@@ -198,7 +144,7 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
             </div>
           </fieldset>
         )}
-        {result && (
+        {finished && result && (
           <div aria-live="polite" className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#6E6E73]">
               YOUR CHECK · NOT AN OFFICIAL DECISION
@@ -213,6 +159,12 @@ export default function EligibilityCheck({ courseContext = null }: Props) {
             ) : null}
           </div>
         )}
+        <div className="flex flex-wrap gap-2">
+          {step > 0 && <button type="button" className="edu-secondary" onClick={() => setStep(n => Math.max(0, n - 1))}>Back</button>}
+          {!finished && <button type="button" className="edu-primary" disabled={!answers[step]} onClick={() => setStep(n => n + 1)}>{step + 1 === length ? "See basic result" : "Continue"}</button>}
+          {finished && <Link href="/university/sri-lanka/courses" className="edu-primary">Browse degree options</Link>}
+          <button type="button" className="edu-secondary" onClick={reset}>Start over</button>
+        </div>
         <p className="text-xs leading-5 text-[#6E6E73]">
           Your answers are processed in this browser and are not submitted to StackPick. Sources:{" "}
           <a

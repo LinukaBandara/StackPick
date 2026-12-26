@@ -8,7 +8,8 @@ const ITEMS = [
   { href: "/university/sri-lanka#minimum-check", label: "Checker", match: () => false },
   { href: "/university/sri-lanka/courses", label: "Courses", match: (p: string) => p.startsWith("/university/sri-lanka/courses") },
   { href: "/university/sri-lanka/universities", label: "Universities", match: (p: string) => p.startsWith("/university/sri-lanka/universities") },
-  { href: "/university/sri-lanka/compare", label: "Compare", match: (p: string) => p.startsWith("/university/sri-lanka/compare") },
+  { href: "/university/sri-lanka/shortlist", label: "My shortlist", match: (p: string) => p.startsWith("/university/sri-lanka/shortlist") },
+  { href: "/university/sri-lanka/compare", label: "Compare institutions", match: (p: string) => p.startsWith("/university/sri-lanka/compare") },
   { href: "/university/sri-lanka/requirements", label: "A/L subjects", match: (p: string) => p.startsWith("/university/sri-lanka/requirements") },
   { href: "/university/sri-lanka/guide", label: "Guide", match: (p: string) => p.startsWith("/university/sri-lanka/guide") },
   { href: "/university/sri-lanka/scholarships", label: "Scholarships", match: (p: string) => p.startsWith("/university/sri-lanka/scholarships") },
@@ -34,10 +35,11 @@ export default function SriLankaNav() {
           return (
             <Link
               key={item.href}
+              aria-current={active ? "page" : undefined}
               href={item.href}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39] ${
+              className={`shrink-0 rounded-full px-3 py-3 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39] ${
                 active
-                  ? "bg-[#001D39] text-white"
+                  ? "bg-[#0d4c55] text-white"
                   : "text-[#1D1D1F] hover:bg-[#F5F5F7]"
               }`}
             >

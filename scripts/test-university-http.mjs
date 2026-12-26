@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
+const routes = [
+  "/", "/best", "/software", "/categories", "/comparisons", "/guides",
+  "/best/invoicing-software", "/university", "/university/methodology",
+  "/university/sri-lanka", "/university/sri-lanka/courses",
+  "/university/sri-lanka/universities", "/university/sri-lanka/compare",
+  "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
+  "/university/sri-lanka/guide", "/university/sri-lanka/scholarships",
+  "/university/sri-lanka/courses/quantity-surveying--university-of-moratuwa"
+];
+for (const path of routes) {
+  const response = await fetch(base + path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.match(html, /<h1[\s>]/, path + " should have a visible-heading element");
+  if (path.endsWith("/shortlist")) assert.match(html, /name="robots" content="noindex, follow"/);
+  if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
+}
+const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
+assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
+const sitemap = await (await fetch(base + "/sitemap.xml")).text();
+assert.ok(sitemap.includes("/university/methodology"));
+assert.ok(sitemap.includes("/best/invoicing-software"));
+assert.ok(!sitemap.includes("/university/sri-lanka/shortlist"));
+assert.ok(!sitemap.includes("/university/sri-lanka/cutoffs"));
+assert.ok(!sitemap.includes("/university/sri-lanka/scholarships"));
+const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+assert.equal(locs.length, new Set(locs).size);
+console.log(`HTTP smoke checks passed for ${routes.length} routes, blocked cutoff route, and ${locs.length} sitemap URLs.`);

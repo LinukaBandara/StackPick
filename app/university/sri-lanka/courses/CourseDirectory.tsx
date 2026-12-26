@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import SaveCourse from "@/components/university/SaveCourse";
 import type { CourseIdentity } from "@/lib/university/sri-lanka/course-identity";
 
 type Props = {
@@ -86,7 +87,7 @@ export default function CourseDirectory({ courses, institutions }: Props) {
           autoComplete="off"
         />
         <div className="mt-4 flex flex-wrap gap-3 sm:items-center">
-          <div className="min-w-[200px] flex-1">
+          <div className="min-w-0 basis-full flex-1 sm:min-w-[200px]">
             <label htmlFor="institution-filter" className="sr-only">
               Filter by institution
             </label>
@@ -178,7 +179,8 @@ export default function CourseDirectory({ courses, institutions }: Props) {
               Cycle {course.admissionAcademicYear} (A/L {course.examinationYear}). No district cut-off
               or course-specific eligibility decision is shown here.
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <SaveCourse id={course.id}/>
               <Link
                 href={`/university/sri-lanka/courses/${course.id}`}
                 className="inline-flex rounded-full bg-[#001D39] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00305a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
