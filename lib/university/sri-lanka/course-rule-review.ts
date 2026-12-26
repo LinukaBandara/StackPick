@@ -26,14 +26,20 @@ export type CourseRuleReviewDraft = {
   identityMatch: "pending" | "confirmed" | "mismatch";
   sources: CourseRuleReviewSource[];
   alRequirements: { status: ReviewSectionStatus; subjectRules: SubjectRule[] };
-  olRequirements: { status: ReviewSectionStatus; requirements: OLevelRequirement[] };
+  olRequirements: { status: ReviewSectionStatus; requirements: OLevelRequirement[]; notApplicableReason?: string };
   aptitudeRequirement: {
     status: ReviewSectionStatus;
     requirement: "required" | "not_required" | "unknown";
     notes?: string;
+    notApplicableReason?: string;
   };
-  exceptions: { status: ReviewSectionStatus; items: string[] };
-  rightsReview: "pending" | "cleared" | "restricted";
+  exceptions: { status: ReviewSectionStatus; items: string[]; notApplicableReason?: string };
+  rightsReview: {
+    status: "pending" | "cleared" | "restricted";
+    evidenceReference?: string;
+    checkedBy?: string;
+    checkedAt?: string;
+  };
   reviewStatus: "discovered" | "extracted" | "needs_review" | "verified" | "published" | "superseded";
   extractedBy?: string;
   extractedAt?: string;
@@ -92,11 +98,17 @@ export function validateCourseRuleReviewDraft(
   if (!["reviewed", "not_applicable"].includes(draft.olRequirements.status)) {
     blockers.push("O/L requirements have not been verified or explicitly marked not applicable.");
   }
+  if (draft.olRequirements.status === "not_applicable" && !draft.olRequirements.notApplicableReason?.trim()) {
+    blockers.push("O/L not-applicable status requires a source-backed explanation.");
+  }
   if (draft.olRequirements.status === "reviewed" && !draft.olRequirements.requirements.length) {
     blockers.push("Reviewed O/L requirements must list at least one condition; use not_applicable only when the source confirms none.");
   }
   if (!["reviewed", "not_applicable"].includes(draft.aptitudeRequirement.status)) {
     blockers.push("Aptitude/practical requirements have not been verified.");
+  }
+  if (draft.aptitudeRequirement.status === "not_applicable" && !draft.aptitudeRequirement.notApplicableReason?.trim()) {
+    blockers.push("Aptitude not-applicable status requires a source-backed explanation.");
   }
   if (draft.aptitudeRequirement.status === "reviewed" && !["required", "not_required"].includes(draft.aptitudeRequirement.requirement)) {
     blockers.push("Aptitude/practical requirement is unresolved.");
@@ -104,10 +116,16 @@ export function validateCourseRuleReviewDraft(
   if (!["reviewed", "not_applicable"].includes(draft.exceptions.status)) {
     blockers.push("Exceptions and special provisions have not been reviewed.");
   }
+  if (draft.exceptions.status === "not_applicable" && !draft.exceptions.notApplicableReason?.trim()) {
+    blockers.push("Exceptions not-applicable status requires a source-backed explanation.");
+  }
   if (draft.exceptions.status === "reviewed" && draft.exceptions.items.length === 0) {
     blockers.push("Reviewed exceptions must list the applicable exception(s).");
   }
-  if (draft.rightsReview !== "cleared") blockers.push("UGC/source reuse rights are not cleared for the intended publication.");
+  if (draft.rightsReview.status !== "cleared") blockers.push("UGC/source reuse rights are not cleared for the intended publication.");
+  if (draft.rightsReview.status === "cleared" && !draft.rightsReview.evidenceReference?.trim()) blockers.push("Rights clearance is missing its written evidence reference.");
+  if (draft.rightsReview.status === "cleared" && !draft.rightsReview.checkedBy?.trim()) blockers.push("Rights clearance is missing the person who checked it.");
+  if (draft.rightsReview.status === "cleared" && !isDate(draft.rightsReview.checkedAt)) blockers.push("Rights clearance is missing a valid check date.");
   if (draft.reviewStatus !== "verified" && draft.reviewStatus !== "published") {
     blockers.push("The review status is not verified or published.");
   }
