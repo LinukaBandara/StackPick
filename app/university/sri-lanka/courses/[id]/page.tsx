@@ -91,11 +91,11 @@ export default async function CourseIdentityDetailPage({ params }: PageProps) {
           </div>
           <div className="rounded-[20px] border border-[#D2D2D7] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">Aptitude / practical</p>
-            <p className="mt-2 text-base font-semibold">{course.aptitudeTest ? "Flagged in table" : "Not flagged"}</p>
+            <p className="mt-2 text-base font-semibold">{course.aptitudeTest ? "Flagged in table" : "Not flagged in source table"}</p>
           </div>
           <div className="rounded-[20px] border border-[#D2D2D7] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">All-island merit</p>
-            <p className="mt-2 text-base font-semibold">{course.allIslandMerit ? "Listed" : "Not listed"}</p>
+            <p className="mt-2 text-base font-semibold">{course.allIslandMerit ? "Flagged in table" : "Not flagged in source table"}</p>
           </div>
           <div className="rounded-[20px] border border-[#D2D2D7] p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">Programme data</p>
