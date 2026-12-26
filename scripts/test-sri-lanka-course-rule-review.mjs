@@ -20,7 +20,7 @@ const validSyntheticDraft = {
   }],
   alRequirements: {
     status: "reviewed",
-    subjectRules: [{ label: "Synthetic required subjects", subjects: ["Physics"], count: 1, minimumGrade: "S" }],
+    alternatives: [{ label: "Synthetic required subject alternative", groups: [{ label: "Synthetic subject group", subjects: ["Physics"], count: 1, minimumGrade: "S" }], distinctSubjectsAcrossGroups: true }],
   },
   olRequirements: { status: "not_applicable", requirements: [], notApplicableReason: "Synthetic source explicitly has no O/L requirement." },
   aptitudeRequirement: { status: "not_applicable", requirement: "unknown", notApplicableReason: "Synthetic source explicitly has no aptitude requirement." },
@@ -110,7 +110,7 @@ const duplicateSubject = validateCourseRuleReviewDraft({
   ...validSyntheticDraft,
   alRequirements: {
     status: "reviewed",
-    subjectRules: [{ subjects: ["Physics", "Physics"], count: 1, minimumGrade: "S" }],
+    alternatives: [{ label: "Synthetic duplicate subject branch", groups: [{ subjects: ["Physics", "Physics"], count: 1, minimumGrade: "S" }], distinctSubjectsAcrossGroups: true }],
   },
 });
 assert.ok(duplicateSubject.blockers.some((blocker) => blocker.includes("repeat a subject")));
@@ -119,7 +119,7 @@ const invalidSubjectCount = validateCourseRuleReviewDraft({
   ...validSyntheticDraft,
   alRequirements: {
     status: "reviewed",
-    subjectRules: [{ subjects: ["Physics"], count: 2, minimumGrade: "S" }],
+    alternatives: [{ label: "Synthetic invalid count branch", groups: [{ subjects: ["Physics"], count: 2, minimumGrade: "S" }], distinctSubjectsAcrossGroups: true }],
   },
 });
 assert.ok(invalidSubjectCount.blockers.some((blocker) => blocker.includes("invalid required subject count")));
@@ -140,3 +140,28 @@ const emptyException = validateCourseRuleReviewDraft({
 assert.ok(emptyException.blockers.some((blocker) => blocker.includes("cannot be blank")));
 
 console.log("Detailed subject-group, O/L grade and exception structure tests passed.");
+
+
+const alternativeBranches = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    alternatives: [
+      { label: "Physics route", groups: [{ subjects: ["Physics"], count: 1, minimumGrade: "S" }], distinctSubjectsAcrossGroups: true },
+      { label: "Chemistry route", groups: [{ subjects: ["Chemistry"], count: 1, minimumGrade: "S" }], distinctSubjectsAcrossGroups: true },
+    ],
+  },
+});
+assert.equal(alternativeBranches.publishable, true);
+
+const missingSubjectAllocation = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    alternatives: [
+      { label: "Unresolved group allocation", groups: [{ subjects: ["Physics"], count: 1, minimumGrade: "S" }] },
+    ],
+  },
+});
+assert.ok(missingSubjectAllocation.blockers.some((blocker) => blocker.includes("reused across requirement groups")));
+console.log("A/L alternative-branch and subject-allocation semantics tests passed.");
