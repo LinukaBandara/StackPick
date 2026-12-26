@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { validateCourseRuleReviewDraft, type CourseRuleReviewDraft } from "../lib/university/sri-lanka/course-rule-review.ts";
+
+const validSyntheticDraft: CourseRuleReviewDraft = {
+  id: "synthetic-2025-2026-001A",
+  courseIdentityId: "synthetic-course--synthetic-university",
+  courseTitle: "Synthetic Course",
+  institutionName: "Synthetic University",
+  admissionYear: "2025/2026",
+  examinationYear: 2025,
+  uniCode: "001A",
+  identityMatch: "confirmed",
+  sources: [{
+    label: "Synthetic official source fixture",
+    url: "https://example.org/synthetic-handbook.pdf",
+    pdfPage: 57,
+    printedPage: 50,
+    section: "Synthetic section 2.2",
+  }],
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ label: "Synthetic required subjects", subjects: ["Physics"], count: 1, minimumGrade: "S" }],
+  },
+  olRequirements: { status: "not_applicable", requirements: [] },
+  aptitudeRequirement: { status: "not_applicable", requirement: "unknown" },
+  exceptions: { status: "not_applicable", items: [] },
+  rightsReview: "cleared",
+  reviewStatus: "verified",
+  extractedBy: "extractor-a",
+  extractedAt: "2026-12-26",
+  reviewedBy: "reviewer-b",
+  reviewedAt: "2026-12-26",
+};
+
+const valid = validateCourseRuleReviewDraft(validSyntheticDraft);
+assert.equal(valid.publishable, true);
+assert.deepEqual(valid.blockers, []);
+
+const blockedRights = validateCourseRuleReviewDraft({ ...validSyntheticDraft, rightsReview: "pending" });
+assert.equal(blockedRights.publishable, false);
+assert.ok(blockedRights.blockers.some((blocker) => blocker.includes("rights")));
+
+const blockedSameReviewer = validateCourseRuleReviewDraft({ ...validSyntheticDraft, reviewedBy: "extractor-a" });
+assert.ok(blockedSameReviewer.blockers.some((blocker) => blocker.includes("different people")));
+
+const blockedUnknownAptitude = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  aptitudeRequirement: { status: "reviewed", requirement: "unknown" },
+});
+assert.ok(blockedUnknownAptitude.blockers.some((blocker) => blocker.includes("unresolved")));
+
+const blockedMissingOL = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: { status: "not_started", requirements: [] },
+});
+assert.ok(blockedMissingOL.blockers.some((blocker) => blocker.includes("O/L")));
+
+const blockedMapping = validateCourseRuleReviewDraft({ ...validSyntheticDraft, identityMatch: "pending" });
+assert.ok(blockedMapping.blockers.some((blocker) => blocker.includes("mapping")));
+
+const blockedSourcePage = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  sources: [{ ...validSyntheticDraft.sources[0], pdfPage: 0 }],
+});
+assert.ok(blockedSourcePage.blockers.some((blocker) => blocker.includes("PDF page")));
+
+console.log("Sri Lanka course-rule review gate tests passed (synthetic fixtures only).");
+console.log("Cases: complete draft, rights gate, two-person review, aptitude, O/L, identity mapping and source-page validation.");
