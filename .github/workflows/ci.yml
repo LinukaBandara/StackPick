@@ -67,3 +67,16 @@ jobs:
           node scripts/test-university-http.mjs
         env:
           NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech
+
+      - name: Test enabled cutoff match preview
+        run: |
+          STACKPICK_CUTOFF_PREVIEW=1 npm run start -- -H 127.0.0.1 -p 3011 > /tmp/stackpick-preview-ci-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3011/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          STACKPICK_TEST_URL=http://127.0.0.1:3011 STACKPICK_TEST_CUTOFF_PREVIEW=1 node scripts/test-university-http.mjs
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech

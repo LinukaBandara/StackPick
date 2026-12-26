@@ -8,8 +8,11 @@ import pageMap from "@/data/university/sri-lanka/cutoff-preview-page-map.json";
 const headers={"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"};
 export async function POST(request:Request){
  if(!cutoffPreviewEnabled(process.env))return NextResponse.json({error:"Not found"},{status:404,headers});
- if(request.headers.get("sec-fetch-site")==="cross-site")return NextResponse.json({error:"Invalid request"},{status:403,headers});
- if(!request.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"Expected JSON"},{status:415,headers});
+ const origin=request.headers.get("origin");
+ if((origin&&origin!==new URL(request.url).origin)||request.headers.get("sec-fetch-site")==="cross-site")return NextResponse.json({error:"Invalid request"},{status:403,headers});
+ if((request.headers.get("content-type")||"").split(";")[0].trim().toLowerCase()!=="application/json")return NextResponse.json({error:"Expected JSON"},{status:415,headers});
+ const declaredLength=Number(request.headers.get("content-length"));
+ if(declaredLength>1024)return NextResponse.json({error:"Request too large"},{status:413,headers});
  let body:unknown;
  try{
   const reader=request.body?.getReader();

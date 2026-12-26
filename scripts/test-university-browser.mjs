@@ -83,6 +83,17 @@ assert.equal(scoreAxe.violations.length,0);
 if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  await page.goto(base+"/university/sri-lanka/cutoffs",{waitUntil:"networkidle"});
  await page.getByRole("heading",{name:"Find your university matches."}).waitFor();
+ await page.locator("#grade-0").selectOption("A");
+ await page.locator("#grade-1").selectOption("B");
+ await page.locator("#grade-2").selectOption("S");
+ await page.locator("#grade-approved").selectOption("yes");
+ await page.locator("#grade-attempts").selectOption("1");
+ await page.locator("#grade-paper").selectOption("yes");
+ await page.getByText("Your answers meet these basic minimum conditions",{exact:true}).waitFor();
+ await page.locator("#grade-2").selectOption("F");
+ await page.getByText("The three-subject minimum is not met based on your answers",{exact:true}).waitFor();
+ await page.getByRole("button",{name:"Clear grades"}).click();
+ assert.equal(await page.locator("#grade-0").inputValue(),"");
  await page.locator("#cutoff-district").selectOption("Ratnapura");
  await page.locator("#cutoff-score").fill("2.9999");
  await page.locator("#cutoff-interest").fill("medicine");

@@ -152,3 +152,31 @@ assert.equal(validateMatchInput({district:"Colombo",score:"1",interest:"",name:"
 assert.equal(validateMatchInput({district:"Unknown",score:"1",interest:""},["Colombo"]),null);
 assert.equal(validateMatchInput({district:"Colombo",score:"1.0001",interest:""},["Colombo"]).score,"1.0001");
 console.log("Server match counts, NQC denominator, input validation and restricted response tests passed.");
+
+import {gradeCheck,gradePassStatus} from "../lib/university/sri-lanka/grade-check.ts";
+assert.equal(gradePassStatus(["A","B",""],"yes"),"");
+assert.equal(gradePassStatus(["A","F","S"],"yes"),"no");
+assert.equal(gradePassStatus(["A","B","S"],"unsure"),"unsure");
+assert.equal(gradeCheck(["A","B","S"],"yes","1","yes","").id,"met");
+assert.equal(gradeCheck(["A","F","S"],"yes","1","yes","").id,"subjects-not-met");
+assert.equal(gradeCheck(["A","B","S"],"yes","2","no","yes").id,"paper-previous");
+assert.equal(gradeCheck(["A","B","S"],"yes","4","yes","").id,"attempt-limit");
+assert.equal(gradeCheck(["A","B","S"],"yes","2","no",""),null);
+assert.doesNotMatch(readFileSync("app/university/sri-lanka/cutoffs/LocalGradeCheck.tsx","utf8"),/fetch\(|sendBeacon\(|localStorage|sessionStorage|gtag\(/);
+console.log("Local grade minimums, incomplete and prior-attempt tests passed.");
+const actualData=JSON.parse(readFileSync("data/university/sri-lanka/ugc-cutoffs-2025-2026.json","utf8"));
+const actualRows=actualData.courses.map((c,i)=>({...c,id:String(i),sourcePage:1}));
+for(const district of actualData.districts){
+ const numeric=actualRows.filter(c=>typeof c.districtCutoffs[district]==="number").length;
+ for(const score of ["-9.9999","0.0000","1.5000","9.9999"]){
+  const expected=actualRows.filter(c=>typeof c.districtCutoffs[district]==="number"&&Number(score)>=c.districtCutoffs[district]).length;
+  const actual=matchCutoffs(actualRows,{district,score,interest:""});
+  assert.equal(actual.numeric,numeric);
+  assert.equal(actual.matched,expected);
+  assert.equal(actual.total,actual.numeric+actual.nqc+actual.missing);
+  assert.equal(actual.percentage,numeric?Math.round(expected/numeric*1000)/10:null);
+  assert.ok(actual.examples.length<=12);
+  for(const card of actual.examples)assert.deepEqual(Object.keys(card).sort(),["allIslandMerit","aptitudeTest","course","id","university"]);
+ }
+}
+console.log("All 25 districts, 100 actual-data comparison scenarios, and result projection checks passed.");

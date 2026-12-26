@@ -46,6 +46,9 @@ if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  assert.ok(!JSON.stringify(result).includes("sourcePage"));
  assert.match(matched.headers.get("cache-control"),/no-store/);
  assert.equal((await post({district:"Ratnapura",score:"invalid",interest:""})).status,400);
+ assert.equal((await post({district:"Ratnapura",score:"1",interest:"",grades:["A","B","S"]})).status,400);
+ assert.equal((await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/jsonp"},body:"{}"})).status,415);
+ assert.equal((await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Origin":"https://unrelated.example"},body:"{}"})).status,403);
  assert.equal((await post({district:"Ratnapura",score:"1",interest:"x".repeat(2000)})).status,413);
 }else assert.equal(matched.status,404);
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
