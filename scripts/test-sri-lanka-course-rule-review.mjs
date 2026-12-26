@@ -104,3 +104,39 @@ assert.ok(unsupportedNotApplicable.blockers.some((blocker) => blocker.includes("
 const emptyBatch = validateCourseRuleReviewBatch([]);
 assert.equal(emptyBatch.publishable, false);
 console.log("Additional release-gate tests passed: written rights evidence, not-applicable rationale and empty-batch rejection.");
+
+
+const duplicateSubject = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ subjects: ["Physics", "Physics"], count: 1, minimumGrade: "S" }],
+  },
+});
+assert.ok(duplicateSubject.blockers.some((blocker) => blocker.includes("repeat a subject")));
+
+const invalidSubjectCount = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  alRequirements: {
+    status: "reviewed",
+    subjectRules: [{ subjects: ["Physics"], count: 2, minimumGrade: "S" }],
+  },
+});
+assert.ok(invalidSubjectCount.blockers.some((blocker) => blocker.includes("invalid required subject count")));
+
+const invalidOLGrade = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  olRequirements: {
+    status: "reviewed",
+    requirements: [{ subject: "English", minimumGrade: "F" }],
+  },
+});
+assert.ok(invalidOLGrade.blockers.some((blocker) => blocker.includes("invalid minimum grade")));
+
+const emptyException = validateCourseRuleReviewDraft({
+  ...validSyntheticDraft,
+  exceptions: { status: "reviewed", items: ["  "] },
+});
+assert.ok(emptyException.blockers.some((blocker) => blocker.includes("cannot be blank")));
+
+console.log("Detailed subject-group, O/L grade and exception structure tests passed.");
