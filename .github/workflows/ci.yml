@@ -30,6 +30,8 @@ jobs:
         run: npm run check:university-data
       - name: Test course eligibility
         run: npm run test:university-eligibility
+      - name: Test Sri Lanka programme metadata
+        run: npm run test:university-programme-fields
       - name: Lint
         run: npm run lint
       - name: Production build
