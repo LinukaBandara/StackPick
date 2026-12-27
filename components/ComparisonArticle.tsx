@@ -5,6 +5,10 @@ import SoftwareLogo from "@/components/SoftwareLogo";
 import type { ReactNode } from "react";
 
 const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
+  "devops-tools-small-teams": [{"href":"/software/vercel","title":"Vercel deployment platform profile"}],
+  "web-hosting": [{"href":"/software/vercel","title":"Vercel hosting and deployment profile"}],
+  "clickup-vs-monday": [{"href":"/software/monday","title":"monday.com profile and plan details"}],
+  "slack-alternatives-small-teams": [{"href":"/software/slack","title":"Slack profile and free-plan limits"}],
   "free-invoicing-without-credit-card": [
     { href: "/best/free-invoicing-software", title: "Free invoicing software" },
     { href: "/best/invoicing-software", title: "Compare invoicing software" },

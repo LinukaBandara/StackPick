@@ -4,12 +4,13 @@ export type SoftwareProfile = {
   category: string;
   tagline: string;
   summary: string;
-  productImage: {
+  productImage?: {
     src: string;
     alt: string;
     caption: string;
     sourceUrl: string;
   };
+  sources?: { title: string; url: string }[];
   bestFor: string[];
   keyFeatures: string[];
   strengths: string[];
@@ -482,6 +483,177 @@ export const SOFTWARE_PROFILES: SoftwareProfile[] = [
     ],
     reviewedOn: "October 14, 2026",
   },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "category": "Team Communication",
+    "tagline": "Channel-based team messaging for keeping conversations, decisions and files in context.",
+    "summary": "Slack is a team communication workspace built around channels and direct messages. It can help small teams replace scattered status messages with topic-specific conversations. It is not a substitute for a project tracker or a long-term document archive; plan around retention and the way your team records decisions.",
+    "bestFor": [
+      "Distributed teams that need asynchronous project conversations",
+      "Small teams replacing scattered group chats",
+      "Teams that need a searchable place for day-to-day questions"
+    ],
+    "keyFeatures": [
+      "Topic and project channels",
+      "Direct messages and file sharing",
+      "Search across accessible conversation history",
+      "Huddles and app integrations, with plan-specific limits"
+    ],
+    "strengths": [
+      "Channels keep related discussions separate from personal messages",
+      "Search helps teammates find recent decisions without asking again",
+      "Integrations can bring notifications from other work tools into channels"
+    ],
+    "tradeoffs": [
+      "On the free plan, only recent history is accessible and older content is eventually deleted",
+      "A high volume of notifications can make focused work harder",
+      "Teams needing group calls, advanced administration or more integrations should compare paid plans"
+    ],
+    "pricingSummary": "Slack offers a free plan and paid per-user subscriptions; check current regional and billing terms. Estimate cost from the number of people who actually need a seat, then consider retention, external collaboration and integrations rather than message volume alone.",
+    "freePlan": "Yes. Free includes 90 days of accessible message and file history, up to 10 app integrations and one-to-one huddles. Slack states that content older than one year is deleted in free workspaces, subject to documented exceptions.",
+    "officialUrl": "https://slack.com/",
+    "pricingUrl": "https://slack.com/pricing",
+    "sources": [
+      {
+        "title": "Plan features and retention limits",
+        "url": "https://slack.com/help/articles/115003205446-Slack-plans-and-features-by-plan"
+      }
+    ],
+    "comparisons": [
+      {
+        "title": "Slack alternatives for small teams",
+        "href": "/best/slack-alternatives-small-teams"
+      },
+      {
+        "title": "Compare video conferencing options",
+        "href": "/best/video-conferencing"
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Other team communication tools",
+        "href": "/best/slack-alternatives-small-teams",
+        "reason": "Compare channel workflows, history limits, meetings and the tools your team already uses."
+      }
+    ],
+    "reviewedOn": "December 27, 2026"
+  },
+  {
+    "slug": "monday",
+    "name": "monday.com",
+    "category": "Project Management",
+    "tagline": "A board-based work management platform for organizing projects and team workflows.",
+    "summary": "monday work management organizes work as boards with items, owners, status fields and other configurable columns. It is a practical option for teams that need shared visibility into handoffs and deadlines. A small team should test one workflow before building numerous boards or upgrading for automation.",
+    "bestFor": [
+      "Small project teams coordinating owners, due dates and handoffs",
+      "Operations teams that want a configurable shared task board",
+      "Teams evaluating automation and reporting on higher plans"
+    ],
+    "keyFeatures": [
+      "Customizable boards and status columns",
+      "Collaborative documents and templates",
+      "Timeline, calendar and workflow features on eligible plans",
+      "Integrations and automation with plan-dependent quotas"
+    ],
+    "strengths": [
+      "A shared board can clarify who owns the next action",
+      "Templates provide a starting point for recurring work",
+      "Custom columns let a team adapt boards to its actual workflow"
+    ],
+    "tradeoffs": [
+      "The free plan is limited to two seats and three boards",
+      "Automation and integration allowances vary by paid plan",
+      "A large collection of custom boards can be difficult to maintain without agreed conventions"
+    ],
+    "pricingSummary": "The work management product offers a free tier and paid seat-based plans. Published totals vary by selected seat count and billing period. Compare the required number of editors, guests, automation actions and optional credits before budgeting.",
+    "freePlan": "Yes. The published free work management plan supports up to two seats, three boards and three documents. More boards, seats and advanced features may require a paid plan.",
+    "officialUrl": "https://monday.com/",
+    "pricingUrl": "https://monday.com/pricing",
+    "comparisons": [
+      {
+        "title": "ClickUp vs monday.com",
+        "href": "/best/clickup-vs-monday"
+      },
+      {
+        "title": "Best project management software",
+        "href": "/best/project-management-software"
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "ClickUp",
+        "href": "/software/clickup",
+        "reason": "Compare a configurable task and document workspace."
+      },
+      {
+        "name": "Trello",
+        "href": "/software/trello",
+        "reason": "Consider a simpler visual board for lightweight task tracking."
+      }
+    ],
+    "reviewedOn": "December 27, 2026"
+  },
+  {
+    "slug": "vercel",
+    "name": "Vercel",
+    "category": "Developer Tools",
+    "tagline": "A deployment platform for web applications, with Git-based builds and preview environments.",
+    "summary": "Vercel is a hosting and deployment platform oriented toward modern web applications. Git-connected previews can help teams review changes before they reach production. Evaluate the server runtime, usage allowances, deployment protection and cost model against your actual application rather than assuming all web traffic is free.",
+    "bestFor": [
+      "Developers deploying compatible frontend and full-stack web projects",
+      "Teams reviewing changes through preview deployments",
+      "Personal or non-commercial projects evaluating the Hobby plan"
+    ],
+    "keyFeatures": [
+      "Git-connected builds and deployment previews",
+      "HTTPS and custom domains",
+      "Web application functions and image optimization, subject to usage limits",
+      "Deployment and usage monitoring"
+    ],
+    "strengths": [
+      "Previews enable review before changing a production site",
+      "Integrates deployment into the Git workflow",
+      "Managed infrastructure can reduce the setup needed for compatible web applications"
+    ],
+    "tradeoffs": [
+      "Hobby is restricted to personal or non-commercial use under Vercel's terms",
+      "Resource allowances and paid usage depend on plan and workload",
+      "Check framework compatibility, runtime requirements and portability before adopting the platform"
+    ],
+    "pricingSummary": "Vercel publishes Hobby, Pro and Enterprise plans. Hobby is free for eligible personal or non-commercial projects, with usage allowances. Commercial applications need an appropriate plan; examine the official pricing and terms, including metered resources and team requirements.",
+    "freePlan": "Yes, for eligible personal or non-commercial use only. The Hobby plan has resource limits; refer to the official plan documentation and terms for current details.",
+    "officialUrl": "https://vercel.com/",
+    "pricingUrl": "https://vercel.com/pricing",
+    "sources": [
+      {
+        "title": "Hobby plan and resource allowances",
+        "url": "https://vercel.com/docs/plans/hobby"
+      },
+      {
+        "title": "Terms of service",
+        "url": "https://vercel.com/legal/terms"
+      }
+    ],
+    "comparisons": [
+      {
+        "title": "Compare web hosting options",
+        "href": "/best/web-hosting"
+      },
+      {
+        "title": "DevOps tools for small teams",
+        "href": "/best/devops-tools-small-teams"
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Alternative hosting platforms",
+        "href": "/best/web-hosting",
+        "reason": "Compare deployment needs, cost, runtime support and portability."
+      }
+    ],
+    "reviewedOn": "December 27, 2026"
+  }
 ];
 
 export function getSoftwareProfile(slug: string) {

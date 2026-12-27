@@ -143,6 +143,9 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/software/slack": "2026-12-27",
+  "/software/monday": "2026-12-27",
+  "/software/vercel": "2026-12-27",
   "/university/sri-lanka/cutoff-guide": "2026-12-27",
   "/university/sri-lanka/find": "2026-12-27",
   "/best/crm-for-freelancers": "2026-10-10",
