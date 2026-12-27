@@ -5,7 +5,26 @@ import SoftwareLogo from "@/components/SoftwareLogo";
 import type { ReactNode } from "react";
 
 const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
-  "devops-tools-small-teams": [{"href":"/software/vercel","title":"Vercel deployment platform profile"}],
+  "business-email-hosting": [
+    {"href":"/software/microsoft-365","title":"Microsoft 365 profile and plan details"},
+  ],
+  "live-chat-software": [
+    {"href":"/software/intercom","title":"Intercom profile and plan details"},
+  ],
+  "help-desk-software": [
+    {"href":"/software/helpscout","title":"Help Scout profile and plan details"},
+  ],
+  "canva-vs-adobe-express": [
+    {"href":"/software/canva","title":"Canva profile and plan details"},
+  ],
+  "project-management-software": [
+    {"href":"/software/airtable","title":"Airtable profile and plan details"},
+    {"href":"/software/miro","title":"Miro profile and plan details"},
+  ],
+  "devops-tools-small-teams": [
+    {"href":"/software/docker","title":"Docker profile and plan details"},
+    {"href":"/software/sentry","title":"Sentry profile and plan details"},
+    {"href":"/software/supabase","title":"Supabase profile and plan details"},{"href":"/software/vercel","title":"Vercel deployment platform profile"}],
   "web-hosting": [{"href":"/software/vercel","title":"Vercel hosting and deployment profile"}],
   "clickup-vs-monday": [{"href":"/software/monday","title":"monday.com profile and plan details"}],
   "slack-alternatives-small-teams": [{"href":"/software/slack","title":"Slack profile and free-plan limits"}],
@@ -103,11 +122,15 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: "/best/trello-alternatives", title: "Trello alternatives" },
   ],
   "email-marketing-software": [
+    {"href":"/software/activecampaign","title":"ActiveCampaign profile and plan details"},
+    {"href":"/software/resend","title":"Resend profile and plan details"},
     { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
     { href: "/best/mailchimp-vs-brevo", title: "Mailchimp vs Brevo" },
     { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
   ],
   "mailchimp-vs-brevo": [
+    {"href":"/software/brevo","title":"Brevo profile and plan details"},
+    {"href":"/software/mailchimp","title":"Mailchimp profile and plan details"},
     { href: "/best/email-marketing-software", title: "Email marketing software" },
     { href: "/best/mailchimp-alternatives", title: "Mailchimp alternatives" },
     { href: "/best/mailchimp-vs-mailerlite", title: "Mailchimp vs MailerLite" },
@@ -128,6 +151,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: "/best/web-hosting", title: "Web hosting for small businesses" },
   ],
   "website-builders": [
+    {"href":"/software/webflow","title":"Webflow profile and plan details"},
     { href: "/best/free-website-builders", title: "Free website builders" },
     { href: "/best/website-builder-for-freelancers", title: "Website builders for freelancers" },
     { href: "/best/web-hosting", title: "Web hosting for small businesses" },
@@ -255,11 +279,14 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: "/best/project-management-for-freelancers", title: "Project management for freelancers" },
   ],
   "appointment-scheduling-software": [
+    {"href":"/software/calendly","title":"Calendly profile and plan details"},
     { href: "/best/free-scheduling-software", title: "Free scheduling software" },
     { href: "/best/scheduling-for-small-businesses", title: "Scheduling for small businesses" },
     { href: "/best/form-builders", title: "Form builders for small business" },
   ],
   "n8n-vs-make-vs-zapier": [
+    {"href":"/software/make","title":"Make profile and plan details"},
+    {"href":"/software/zapier","title":"Zapier profile and plan details"},
     { href: "/best/automate-repetitive-small-business-tasks", title: "Automate repetitive small-business tasks" },
     { href: "/best/ai-automation-tools-small-businesses", title: "AI automation tools for small business" },
     { href: "/best/simple-small-business-software-stack", title: "Build a simple software stack" },

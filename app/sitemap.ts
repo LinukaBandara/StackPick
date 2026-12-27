@@ -143,6 +143,23 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/software/activecampaign": "2026-12-27",
+  "/software/airtable": "2026-12-27",
+  "/software/brevo": "2026-12-27",
+  "/software/calendly": "2026-12-27",
+  "/software/canva": "2026-12-27",
+  "/software/docker": "2026-12-27",
+  "/software/helpscout": "2026-12-27",
+  "/software/intercom": "2026-12-27",
+  "/software/mailchimp": "2026-12-27",
+  "/software/make": "2026-12-27",
+  "/software/microsoft-365": "2026-12-27",
+  "/software/miro": "2026-12-27",
+  "/software/resend": "2026-12-27",
+  "/software/sentry": "2026-12-27",
+  "/software/supabase": "2026-12-27",
+  "/software/webflow": "2026-12-27",
+  "/software/zapier": "2026-12-27",
   "/software/slack": "2026-12-27",
   "/software/monday": "2026-12-27",
   "/software/vercel": "2026-12-27",

@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const canonicalOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.stackpick.tech").replace(/\/$/, "");
-const recovered = ["/software/slack", "/software/monday", "/software/vercel"];
+const recovered = ["/software/slack","/software/monday","/software/vercel","/software/activecampaign","/software/airtable","/software/brevo","/software/calendly","/software/canva","/software/docker","/software/helpscout","/software/intercom","/software/mailchimp","/software/make","/software/microsoft-365","/software/miro","/software/resend","/software/sentry","/software/supabase","/software/webflow","/software/zapier"];
 const canonicalRepairs = ["/comparisons", "/best/cloud-storage", "/best/track-business-expenses-without-spreadsheets", "/best/free-project-management-software"];
 const pages = [...recovered, ...canonicalRepairs, "/university/sri-lanka/cutoff-guide"];
 const sitemap = await fetch(base + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
 const xml = await sitemap.text();
+assert.equal(new Set(recovered).size, 20, "all 20 recovered URLs must be unique");
 for (const path of pages) {
   const response = await fetch(base + path, { redirect: "manual" });
   assert.equal(response.status, 200, path + " must return 200");
@@ -22,7 +23,7 @@ const catalogue = await fetch(base + "/software");
 assert.equal(catalogue.status, 200);
 const catalogueHtml = await catalogue.text();
 for (const route of recovered) assert.ok(catalogueHtml.includes('href="' + route + '"'), route + " missing from catalogue");
-for (const [guide, profile] of [["/best/slack-alternatives-small-teams", recovered[0]], ["/best/clickup-vs-monday", recovered[1]], ["/best/web-hosting", recovered[2]]]) {
+for (const [guide, profile] of [["/best/slack-alternatives-small-teams","/software/slack"],["/best/clickup-vs-monday","/software/monday"],["/best/web-hosting","/software/vercel"],["/best/email-marketing-software","/software/activecampaign"],["/best/project-management-software","/software/airtable"],["/best/mailchimp-vs-brevo","/software/brevo"],["/best/appointment-scheduling-software","/software/calendly"],["/best/canva-vs-adobe-express","/software/canva"],["/best/devops-tools-small-teams","/software/docker"],["/best/help-desk-software","/software/helpscout"],["/best/live-chat-software","/software/intercom"],["/best/mailchimp-vs-brevo","/software/mailchimp"],["/best/n8n-vs-make-vs-zapier","/software/make"],["/best/business-email-hosting","/software/microsoft-365"],["/best/project-management-software","/software/miro"],["/best/email-marketing-software","/software/resend"],["/best/devops-tools-small-teams","/software/sentry"],["/best/devops-tools-small-teams","/software/supabase"],["/best/website-builders","/software/webflow"],["/best/n8n-vs-make-vs-zapier","/software/zapier"]]) {
   const response = await fetch(base + guide);
   assert.equal(response.status, 200, guide);
   assert.ok((await response.text()).includes('href="' + profile + '"'), guide + " missing profile link");

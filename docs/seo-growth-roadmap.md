@@ -46,9 +46,9 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 | Phase | Scope and completion gate | Status |
 |---|---|---|
 | 1 | Audit ten supplied exports; test 74 affected URLs and remaining account/sitemap URLs | Done |
-| 2A | Rebuild Slack, monday.com and Vercel at original URLs with official source references, stable canonical, catalogue and sitemap links | Initial implementation |
-| 2B | Recover 17 more missing profiles, each with individually verified vendor claims and useful original content | Pending |
-| 3 | HTTP regression CI, full crawl of canonical sitemap, remove obsolete links, validate noindex exclusions | Initial HTTP tests added; full crawl pending |
+| 2A | Rebuild Slack, monday.com and Vercel at original URLs with official source references, stable canonical, catalogue and sitemap links | Implemented on feature branch |
+| 2B | Recover 17 more missing profiles, each with individually verified vendor claims and useful original content | Implemented on feature branch |
+| 3 | HTTP regression CI, full crawl of canonical sitemap, remove obsolete links, validate noindex exclusions | 20 recovered routes covered by HTTP tests; full crawl pending |
 | 4 | Improve password managers, appointment scheduling pricing, GitHub tools, e-signature, expense pricing, AI meeting pricing, free CRM; measure query-page pairs before title changes | Pending |
 | 5 | University admissions/cutoff guide, finder and stream/course discovery; verified UGC sources and admission caveats only; preserve private data gates | Cutoff guide prepared; remaining work pending |
 | 6 | Original how-to content and contextual links; consolidate genuine duplicates | Pending |
@@ -62,3 +62,8 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 - 50 of 67 discovered URLs are already 200, self-canonical and in sitemap. Four duplicate URLs are now self-canonical; both old redirect errors resolve. Account is obsolete 404; sitemap is valid XML, not a search landing page. Do not force-index parameter tools.
 - Recovered profiles use documentary research and official sources, not claimed hands-on testing. No fabricated vendor screenshots: existing images remain; new text-first profiles omit screenshot until legitimate source imagery is verified.
 - Release gate: no main merge or production deployment without owner approval. Verify CI and production after approval; no claim that Google has reindexed any page.
+
+### Batch 2B recovery implementation
+- All 20 formerly missing profile slugs now have original text-first software profiles on `feature/seo-growth`. Each of the 17 new entries references official vendor plan documentation, includes distinct guidance and has canonical catalogue/sitemap coverage and at least one contextual comparison backlink.
+- Verified vendor information is documentary, not hands-on evaluation. Limits and plan terms may change. No invented product screenshots or testimonials. Do not claim Google recovery before publication and recrawl.
+- The HTTP regression suite now covers all 20 recovered routes, their catalogue and sitemap entries, relevant comparison backlinks, the four canonical repairs, the cutoff guide and a genuine 404 control.
