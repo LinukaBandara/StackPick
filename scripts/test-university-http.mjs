@@ -3,10 +3,10 @@ const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const routes = [
   "/", "/best", "/software", "/categories", "/comparisons", "/guides",
   "/best/invoicing-software", "/university", "/university/methodology",
-  "/university/sri-lanka", "/university/sri-lanka/courses", "/university/sri-lanka/find", "/university/sri-lanka/cutoff-guide",
+  "/university/sri-lanka", "/university/sri-lanka/courses", "/university/sri-lanka/find", "/university/sri-lanka/cutoff-guide", "/university/sri-lanka/planner",
   "/university/sri-lanka/universities", "/university/sri-lanka/compare",
   "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
-  "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
+  "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/international/ireland", "/university/international/netherlands", "/university/international/new-zealand", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
   "/university/sri-lanka/sources", "/university/sri-lanka/history", "/university/sri-lanka/guide", "/university/sri-lanka/scholarships",
   "/university/sri-lanka/courses/quantity-surveying--university-of-moratuwa"
 ];
@@ -82,3 +82,17 @@ assert.ok(!sitemap.includes("/university/sri-lanka/scholarships"));
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(locs.length, new Set(locs).size);
 console.log(`HTTP smoke checks passed for ${routes.length} routes, cutoff release switch, and ${locs.length} sitemap URLs.`);
+
+const plannerPath="/university/sri-lanka/planner";
+const plannerHtml=await (await fetch(base+plannerPath)).text();
+assert.match(plannerHtml,/Plan your degree choices/);
+assert.doesNotMatch(plannerHtml,/districtCutoffs/);
+assert.ok(sitemap.includes(plannerPath+"</loc>"));
+for(const lang of ["si","ta"]){
+ const html=await (await fetch(base+plannerPath+"?lang="+lang)).text();
+ assert.match(html,new RegExp('<div lang="'+lang+'">'));
+ assert.match(html,/name="robots" content="noindex, follow"/);
+ assert.doesNotMatch(html,/districtCutoffs/);
+}
+for(const country of ["ireland","netherlands","new-zealand"])assert.ok(sitemap.includes("/university/international/"+country+"</loc>"));
+console.log("Degree planner translations, noindex previews, privacy and new international sitemap entries passed.");

@@ -10,6 +10,7 @@ import {sriLankaUGCInstitutions} from "@/lib/university/sri-lanka/institutions";
 export const metadata={title:"Sri Lanka A/L University Admission & Course Finder",description:"Explore Sri Lankan university course listings, check general UGC minimum conditions, compare degrees and plan your application. Source-linked guidance for the 2025/2026 cycle.",alternates:{canonical:"/university/sri-lanka"},openGraph:{title:"Sri Lanka University Finder | StackPick",description:"Explore degree options and check general admission conditions.",url:"/university/sri-lanka"}};
 const destinations=[
  {title:"Find a degree",text:"Discover course titles and the institutions that offer them.",href:"/university/sri-lanka/courses",action:"Browse courses",icon:"courses"},
+ {title:"Degree pathway planner",text:"Compare programme details and track admission research in English, Sinhala or Tamil preview.",href:"/university/sri-lanka/planner",action:"Plan degree choices",icon:"guide"},
  {title:"Degrees after A/L",text:"Explore the six A/L streams and how to check individual programme requirements.",href:"/university/sri-lanka/degrees-after-al",action:"Explore streams",icon:"guide"},
  {title:"Explore universities",text:"Get to know campuses and find their official websites.",href:"/university/sri-lanka/universities",action:"Browse universities",icon:"campus"},
  {title:"Compare & shortlist",text:"Keep your favourite courses together, then compare your options.",href:"/university/sri-lanka/shortlist",action:"Open my shortlist",icon:"bookmark"},

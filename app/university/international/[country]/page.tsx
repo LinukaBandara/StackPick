@@ -18,7 +18,7 @@ export default async function CountryGuide({params}:Props){
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.3fr_0.7fr]"><header>
       <p className="edu-kicker">{g.region} · Undergraduate study</p><h1 className="edu-display mt-4">Study in {g.name}</h1>
       <p className="edu-muted mt-5 max-w-xl text-lg leading-8">{g.introduction}</p>
-      <p className="edu-muted mt-4 text-sm">Official sources checked {GUIDE_REVIEW_DATE}. Individual course requirements may change.</p>
+      <p className="edu-muted mt-4 text-sm">Official sources checked {g.reviewedAt??GUIDE_REVIEW_DATE}. Individual course requirements may change.</p>
       <a className="edu-primary mt-6" href={g.search.url}>{g.search.label}</a>
     </header><aside className="edu-panel"><h2 className="text-xl font-semibold">Know before applying</h2><p className="mt-4 text-[#d0e4de] leading-7">Confirm the qualification requirements, provider, intake, total cost and funding conditions directly. StackPick does not calculate admission chances for {g.name}.</p></aside></div>
     <section className="mt-12"><h2 className="edu-heading">Your application research plan</h2>
