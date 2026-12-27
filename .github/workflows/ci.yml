@@ -53,6 +53,8 @@ jobs:
         run: node --experimental-strip-types scripts/test-student-finder.mjs
       - name: Test interactive calculators and software finder
         run: node --experimental-strip-types scripts/test-toolkit.mjs
+      - name: Test software profile catalogue
+        run: node --experimental-strip-types scripts/test-software-catalogue.mjs
       - name: Lint
         run: npm run lint
       - name: Production build

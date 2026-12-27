@@ -147,6 +147,10 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/software/zendesk": "2026-12-28",
+  "/best/help-desk-software": "2026-12-28",
+  "/best/mailchimp-vs-mailerlite": "2026-12-28",
+  "/best/online-form-builder-pricing": "2026-12-28",
   "/best/inventory-management-software": "2026-12-28",
   "/university/sri-lanka/planner": "2026-12-28", "/university/international/ireland": "2026-12-28", "/university/international/netherlands": "2026-12-28", "/university/international/new-zealand": "2026-12-28",
   "/resources": "2026-12-28", "/university/resources": "2026-12-28", "/university/international/compare": "2026-12-28",

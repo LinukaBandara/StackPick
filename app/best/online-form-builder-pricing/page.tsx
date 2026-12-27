@@ -43,6 +43,16 @@ export default function Page() {
           <p className="mt-4 leading-relaxed text-[#424245]">Compare total annual cost rather than the monthly label alone. Typeform's Basic, Plus and Business tiers have different response allowances and seat counts. Jotform has form, submission and storage caps. Fillout offers unlimited forms and seats on its plans, but the response limit changes by tier. These pricing models are not directly interchangeable.</p>
         </section>
 
+        <section className="mt-12 max-w-3xl rounded-2xl border border-[#d2d2d7] bg-slate-50 p-5 sm:p-8">
+          <h2 className="text-2xl font-semibold tracking-tight">Worked example: estimate monthly form capacity</h2>
+          <p className="mt-4 leading-7 text-slate-700">A fictional team expects 120 contact requests, 350 survey responses and 80 event registrations in one month. That totals 550 planned submissions. If the team adds a planning buffer of 20%, the working estimate is 660 submissions.</p>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[["Expected submissions","550"],["Planning buffer","110"],["Working estimate","660"]].map(([label,value]) => <div key={label} className="rounded-xl bg-white p-4"><dt className="text-sm text-slate-700">{label}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{value}</dd></div>)}
+          </dl>
+          <p className="mt-4 text-sm leading-6 text-slate-700">For the same expected volume, compare the vendor's response-count definition, number of active forms, storage, branding, user seats and export needs. A 1,000-response allowance may be sufficient numerically, while a 100-response allowance would not be. The 20% buffer is an example assumption, not an industry standard.</p>
+          <p className="mt-3 text-xs leading-6 text-slate-600">The published pricing table above was checked October 19, 2026; the worked example does not imply a fresh pricing review.</p>
+        </section>
+
         <section className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight">Which form builder should you consider?</h2>
           <div className="mt-5 space-y-5 text-[#424245]">

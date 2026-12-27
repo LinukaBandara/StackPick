@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ComparisonArticle from "@/components/ComparisonArticle";
 
 export const metadata: Metadata = {
@@ -94,6 +95,11 @@ export default function Page() {
             </table>
           </div>
 
+          <section className="mt-10 rounded-2xl border border-black/10 bg-slate-50 p-5 sm:p-8">
+            <h3 className="text-xl font-semibold">Add a handoff and reopened-ticket test</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-700">Use a fictional request about a missing delivery, with no real customer information. Agent A receives it and records what is known. Agent B takes ownership, records an internal note and replies. After resolution, send one more test reply to see whether the system reopens the request or creates a new linked ticket. Check visibility, duplicate replies, notifications and the path to recover the full conversation.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-700">For a structured ticket-based option, see the <Link href="/software/zendesk" className="font-medium underline">Zendesk profile and official plan sources</Link>. The scenario is an evaluation exercise, not a performed vendor test.</p>
+          </section>
           <h3 className="mt-12 text-2xl font-semibold tracking-tight">
             Shared inbox vs help desk
           </h3>

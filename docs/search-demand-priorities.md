@@ -75,3 +75,18 @@ research checklist that links to the planner and templates without inventing
 admission rules or probabilities. No search-demand claim for the University
 guide, no new routes, and no fabricated hands-on vendor tests. Added HTTP
 regression markers for content and internal links.
+
+### Batch 3 — recovered Zendesk and practical software scenarios
+
+The historical Zendesk landing URL (2,815 impressions) had no matching
+profile on the feature branch. Restored its original address with an
+independent sourced profile, official pricing and ticket lifecycle references,
+catalogue inclusion, internal comparison links and regression coverage.
+Added a help-desk handoff scenario and a worked sending-allowance example
+to the Mailchimp vs MailerLite guide (1,227 historical impressions), rechecking
+the two free-plan sending allowances directly. Added an illustrative form
+capacity example to the form-builder pricing guide (113 impressions).
+Its earlier pricing snapshot was not reverified and retains its date.
+The catalogue free-option filter now accepts explicit affirmative evidence,
+rather than inadvertently matching negative descriptions of free tiers.
+None of the scenarios represent performed vendor evaluations.
