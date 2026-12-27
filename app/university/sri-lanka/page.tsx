@@ -9,7 +9,6 @@ import {sriLankaUGCInstitutions} from "@/lib/university/sri-lanka/institutions";
 
 export const metadata={title:"Sri Lanka A/L University Admission & Course Finder",description:"Explore Sri Lankan university course listings, check general UGC minimum conditions, compare degrees and plan your application. Source-linked guidance for the 2025/2026 cycle.",alternates:{canonical:"/university/sri-lanka"},openGraph:{title:"Sri Lanka University Finder | StackPick",description:"Explore degree options and check general admission conditions.",url:"/university/sri-lanka"}};
 const destinations=[
- {title:"A/L results finder",text:"Enter your subjects, grades and Z-score to explore degree options.",href:"/university/sri-lanka/find",action:"Find my options",icon:"match"},
  {title:"Find a degree",text:"Discover course titles and the institutions that offer them.",href:"/university/sri-lanka/courses",action:"Browse courses",icon:"courses"},
  {title:"Explore universities",text:"Get to know campuses and find their official websites.",href:"/university/sri-lanka/universities",action:"Browse universities",icon:"campus"},
  {title:"Compare & shortlist",text:"Keep your favourite courses together, then compare your options.",href:"/university/sri-lanka/shortlist",action:"Open my shortlist",icon:"bookmark"},
@@ -27,7 +26,7 @@ export default async function SriLankaUniversityPage({searchParams}:{searchParam
  return <div className="min-h-screen">
   <div className="edu-wrap edu-student-dashboard">
    <section className="edu-app-intro"><p className="edu-eyebrow">Sri Lanka · {stats.admissionAcademicYear} admissions</p><h1 className="edu-display mt-6">Your results.<br/>Your <span className="edu-accent">next chapter.</span></h1><p className="edu-muted mt-4 max-w-lg text-base leading-6">Explore your university options and plan your next step after A/Ls.</p>
-    <div className="mt-5 flex flex-wrap gap-2"><Link className="edu-primary" href="/university/sri-lanka/find">Enter my A/L results <span aria-hidden="true">→</span></Link><Link href="/university/sri-lanka#minimum-check" className="edu-secondary">Check basic eligibility</Link>{preview&&<Link className="edu-secondary" href="/university/sri-lanka/cutoffs">Find my university matches (review preview)</Link>}</div>
+    <div className="edu-hero-actions mt-5 flex flex-wrap gap-2"><Link className="edu-primary" href="/university/sri-lanka/find">Enter my A/L results <span aria-hidden="true">→</span></Link><Link href="/university/sri-lanka#minimum-check" className="edu-secondary">Check basic eligibility</Link>{preview&&<Link className="edu-secondary" href="/university/sri-lanka/cutoffs">Find my university matches (review preview)</Link>}</div>
     <p className="edu-muted mt-3 text-sm">No account needed. Your shortlist stays on this device.</p>
    </section>
    <StudentHeroImage/>

@@ -295,3 +295,99 @@
 .sp-edu .edu-localized-match .edu-step-labels li,.sp-edu .edu-localized-match .edu-count span{overflow-wrap:anywhere}
 .sp-edu .edu-localized-match .edu-stream-choice{overflow-wrap:anywhere}
 .sp-edu .edu-localized-match[lang=si] .edu-stream-choice,.sp-edu .edu-localized-match[lang=ta] .edu-stream-choice{font-size:.82rem}
+
+/* Responsive refinement — shared student surfaces, isolated from software. */
+.sp-edu { --edu-line:#ded8e9; --edu-brand:#5942b7; }
+.sp-edu .edu-wrap { min-width:0; }
+.sp-edu :is(.edu-card,.edu-feature,.edu-result-card,.edu-app-intro,.edu-panel,.edu-source-details) { min-width:0; overflow-wrap:anywhere; }
+.sp-edu :is(.edu-primary,.edu-secondary) { max-width:100%; text-align:center; line-height:1.35; white-space:normal; }
+.sp-edu :is(.edu-primary,.edu-secondary) svg {flex-shrink:0}
+.sp-edu :is(input,select,textarea) {max-width:100%;min-width:0}
+.sp-edu .edu-hero-editorial {align-items:stretch;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.sp-edu .edu-hero-editorial>.edu-hero-visual {aspect-ratio:auto;min-height:270px}
+.sp-edu .edu-hero-visual img {object-position:center 40%}
+.sp-edu .edu-hero-international img {object-position:center 50%}
+.sp-edu .edu-hero-actions {align-items:center}
+.sp-edu .edu-student-dashboard {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro photo" "stats stats" "tiles tiles"}
+.sp-edu .edu-dashboard-stats .edu-strip {height:100%}
+.sp-edu .edu-feature h3,.sp-edu .edu-feature h2 {overflow-wrap:anywhere}
+.sp-edu .edu-feature-action {margin-top:auto;line-height:1.4}
+.sp-edu .edu-feature-icon,.sp-edu .edu-course-icon {flex-shrink:0}
+.sp-edu .edu-step-labels-three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-edu .edu-finder-page .edu-journey-header {width:100%}
+.sp-edu .edu-finder-page .edu-journey-header>.edu-secondary {min-height:44px;padding:9px 16px}
+.sp-edu .edu-finder-page .edu-journey-header .edu-display {font-size:clamp(2.15rem,5vw,3.6rem)}
+.sp-edu .edu-finder .edu-wizard {max-width:900px}
+.sp-edu .edu-finder .edu-stream-choice:last-child {grid-column:1/-1;min-height:68px;flex-direction:row;align-items:center;justify-content:flex-start;padding-right:46px}
+.sp-edu .edu-finder .edu-stream-choice:last-child .edu-choice-indicator {top:50%;transform:translateY(-50%)}
+.sp-edu .edu-finder .edu-result-list-card {display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.sp-edu .edu-finder-save {margin-top:auto;padding-top:16px}
+.sp-edu .edu-finder .edu-result-list-card .edu-source-details {padding:12px;min-width:0}
+.sp-edu .edu-cutoff-field {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sp-edu .edu-cutoff-field .edu-input {font-size: .9rem;padding-inline:10px}
+.sp-edu .edu-reference-page {background:var(--edu-canvas);color:var(--edu-ink)}
+.sp-edu .edu-reference-page .edu-section {max-width:1040px}
+.sp-edu .edu-reference-page :is(article,[class*="rounded-"][class*="border"]) {background:#fff;border-color:var(--edu-line);min-width:0;overflow-wrap:anywhere}
+.sp-edu .edu-reference-page .edu-display {font-size:clamp(2rem,5vw,3.7rem)}
+.sp-edu .edu-compare-scroll {max-width:100%;background:#fff}
+.sp-edu .edu-nav-menu nav {overscroll-behavior:contain}
+.sp-edu .edu-nav-menu [aria-current=page] {background:var(--edu-lavender)}
+.sp-edu .edu-nav-menu summary:focus-visible {outline-offset:3px}
+.sp-edu .edu-nav-links a {line-height:1.15}
+.sp-edu .edu-international-intro {padding:0;gap:20px}
+.sp-edu .edu-international-intro .edu-app-intro {display:flex;flex-direction:column;justify-content:center}
+@media(min-width:701px){
+ .sp-edu .edu-finder-grade-tile {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+ .sp-edu .edu-finder-grade-tile .edu-grade-choices {margin-top:0}
+ .sp-edu .edu-finder-grade-tile>label:not(.sr-only) {grid-column:1/-1}
+}
+@media(min-width:961px) and (max-width:1120px){
+ .sp-edu .edu-nav-inner {gap:10px}
+ .sp-edu .edu-nav-links {gap:2px;padding:4px}
+ .sp-edu .edu-nav-links a {font-size:.73rem;padding-inline:8px;gap:4px}
+ .sp-edu .edu-nav-links a svg {width:18px;height:18px}
+ .sp-edu .edu-nav-menu summary {padding-inline:11px}
+}
+@media(max-width:700px){
+ .sp-edu .edu-hero-editorial,.sp-edu .edu-student-dashboard {grid-template-columns:minmax(0,1fr)}
+ .sp-edu .edu-student-dashboard {grid-template-areas:"intro" "photo" "stats" "tiles";gap:16px}
+ .sp-edu .edu-hero-editorial>.edu-hero-visual,.sp-edu .edu-student-dashboard>.edu-hero-visual {aspect-ratio:1.65;min-height:0}
+ .sp-edu .edu-hero-actions>* {flex:1 1 145px}
+ .sp-edu .edu-app-intro {padding:22px 18px}
+ .sp-edu .edu-finder-page .edu-journey-header .edu-display {font-size:clamp(2rem,7.8vw,2.75rem);margin-top:14px}
+ .sp-edu .edu-finder-page .edu-journey-header>.edu-secondary {font-size:.82rem}
+ .sp-edu .edu-finder-page .edu-journey {margin-top:20px}
+ .sp-edu .edu-finder .edu-wizard-progress {padding-bottom:8px}
+ .sp-edu .edu-finder .edu-stream-choice:last-child {min-height:60px}
+ .sp-edu .edu-finder .edu-result-list-card .edu-source-details {padding:12px 10px}
+ .sp-edu .edu-cutoff-field {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+ .sp-edu .edu-result-edit {flex-shrink:0}
+ .sp-edu .edu-reference-page .edu-section {padding-top:20px;padding-bottom:28px}
+ .sp-edu .edu-reference-page .edu-section>nav {margin-bottom:20px;line-height:1.8}
+}
+@media(max-width:360px){
+ .sp-edu .edu-wrap {width:calc(100% - 24px)}
+ .sp-edu .edu-nav-inner{gap:8px}
+ .sp-edu .edu-nav-menu summary{padding-inline:10px}
+ .sp-edu .edu-wordmark{gap:7px;font-size:1.05rem}
+ .sp-edu .edu-brand-mark{width:36px;height:36px}
+ .sp-edu .edu-finder .edu-stream-choice {font-size:.8rem}
+ .sp-edu .edu-cutoff-field {grid-template-columns:1fr}
+ .sp-edu .edu-finder .edu-wizard {padding:14px}
+ .sp-edu .edu-finder .edu-grade-tile {padding:12px}
+ .sp-edu .edu-finder .edu-step-labels-three {font-size:.68rem}
+ .sp-edu .edu-finder .edu-result-stat {font-size:3rem}
+}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+ .sp-edu .edu-nav-links {bottom:6px}
+ .sp-edu .edu-nav-links a{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.sp-edu :is(.edu-primary,.edu-secondary,.edu-feature){transition:none}}
+
+/* Expanded comparisons must not stretch the adjacent result into a blank tile. */
+.sp-edu .edu-finder-results-grid {align-items:start}
+.sp-edu .edu-finder-results-grid>.edu-result-list-card {min-height:270px}
+.sp-edu .edu-history-progress {appearance:none;height:9px;border:0;border-radius:999px;overflow:hidden;background:#d9d0ed}
+.sp-edu .edu-history-progress::-webkit-progress-bar {background:#d9d0ed;border-radius:999px}
+.sp-edu .edu-history-progress::-webkit-progress-value {background:#5942b7;border-radius:999px}
+.sp-edu .edu-history-progress::-moz-progress-bar {background:#5942b7;border-radius:999px}

@@ -30,8 +30,8 @@ export default function CompareUniversitiesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white text-[#1D1D1F]">
-      <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+    <div className="edu-reference-page min-h-screen">
+      <div className="edu-wrap edu-section">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#6E6E73]">
           <Link href="/university" className="hover:text-[#001D39]">
             University
@@ -47,7 +47,7 @@ export default function CompareUniversitiesPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6E6E73]">
           SRI LANKA · INSTITUTION COMPARE
         </p>
-        <h1 className="mt-4 max-w-[800px] text-4xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-5xl">
+        <h1 className="edu-display mt-4 max-w-[900px]">
           Compare universities side by side.
         </h1>
         <p className="mt-5 max-w-[680px] text-lg leading-8 text-[#6E6E73]">

@@ -48,13 +48,14 @@ export default function CompareClient({ options }: Props) {
           { value: c, set: setC, label: "Institution C (optional)" },
         ].map((slot) => (
           <div key={slot.label}>
-            <label className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
+            <label htmlFor={"compare-"+slot.label.replace(/[^a-z]/gi,"").toLowerCase()} className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
               {slot.label}
             </label>
             <select
+              id={"compare-"+slot.label.replace(/[^a-z]/gi,"").toLowerCase()}
               value={slot.value}
               onChange={(e) => slot.set(e.target.value)}
-              className="mt-2 w-full rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-sm outline-none ring-[#001D39] focus:ring-2"
+              className="edu-input mt-2"
             >
               <option value="">— Select —</option>
               {options.map((o) => (
@@ -72,7 +73,7 @@ export default function CompareClient({ options }: Props) {
           Select at least two institutions to compare.
         </p>
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-[22px] border border-[#D2D2D7]">
+        <div className="edu-compare-scroll mt-8 overflow-x-auto rounded-[22px] border border-[#D2D2D7]" tabIndex={0} role="region" aria-label="Institution comparison table; scroll horizontally when needed">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-[#E5E5E7] bg-[#F5F5F7]">

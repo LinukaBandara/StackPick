@@ -35,8 +35,8 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
   const aptitudeCount = courses.filter((c) => c.aptitudeTest).length;
 
   return (
-    <div className="min-h-screen bg-white text-[#1D1D1F]">
-      <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
+    <div className="edu-reference-page min-h-screen">
+      <div className="edu-wrap edu-section">
         <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[#6E6E73]">
           <Link href="/university" className="hover:text-[#001D39]">University</Link>
           <span className="mx-2">/</span>
@@ -50,7 +50,7 @@ export default async function InstitutionProfilePage({ params }: PageProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6E6E73]">
           UGC DIRECTORY · 2025/2026 · {INSTITUTION_KIND_LABEL[institution.kind].toUpperCase()}
         </p>
-        <h1 className="mt-4 max-w-[900px] text-4xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-5xl">
+        <h1 className="edu-display mt-4 max-w-[900px]">
           {institution.name}
         </h1>
         <p className="mt-3 text-base text-[#6E6E73]">
