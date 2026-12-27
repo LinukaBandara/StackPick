@@ -36,6 +36,7 @@ if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  assert.match(html,/university matches\./);
  assert.ok(!html.includes("districtCutoffs"),"raw dataset serialized in preview HTML");
  assert.match(html,/name="robots" content="noindex, nofollow"/);
+ for(const lang of ["si","ta"]){const localized=await fetch(base+"/university/sri-lanka/cutoffs?lang="+lang);assert.equal(localized.status,200);const markup=await localized.text();assert.match(markup,new RegExp('edu-localized-match" lang="'+lang+'"'));assert.ok(!markup.includes("districtCutoffs"));}
 }else assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
 const endpoint=base+"/api/university/cutoff-match";
 const post=(body)=>fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});

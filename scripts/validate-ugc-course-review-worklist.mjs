@@ -227,3 +227,8 @@ assert.equal(records.size, identities.size, "Some source identities are missing 
 console.log("Sri Lanka UGC course-rule worklist validation passed.");
 console.log("Rows: " + records.size + "; identities with programme metadata: " + withProgrammeMetadata + "; verified/published rule drafts: " + completeDrafts + ".");
 console.log("No eligibility rules are published by this validator.");
+
+if(process.argv.includes("--require-complete")&&completeDrafts!==identities.size){
+ console.error("Release gate blocked: "+(identities.size-completeDrafts)+" programme records still require independent review and rights evidence.");
+ process.exitCode=1;
+}

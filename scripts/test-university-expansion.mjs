@@ -182,3 +182,28 @@ for(const district of actualData.districts){
  }
 }
 console.log("All 25 districts, 100 actual-data comparison scenarios, and result projection checks passed.");
+
+import {MATCH_COPY,matchText,matchDistrict} from "../lib/university/sri-lanka/match-language.ts";
+for(const [key,pair] of Object.entries(MATCH_COPY)){
+ assert.equal(pair.length,2);
+ const tokens=s=>[...s.matchAll(/\{(\w+)\}/g)].map(x=>x[1]).sort();
+ for(const localized of pair){assert.ok(localized.trim());assert.deepEqual(tokens(localized),tokens(key),key);}
+ if(!key.includes("{"))assert.equal(matchText("en",key),key);
+}
+for(const d of actualData.districts){
+ assert.ok(Object.hasOwn(MATCH_COPY,d));
+ assert.equal(matchDistrict("en",d),d);
+ assert.notEqual(matchDistrict("si",d),d);
+ assert.notEqual(matchDistrict("ta",d),d);
+}
+assert.equal(matchText("si","Step {step} of {total}",{step:2,total:4}),"පියවර 2 / 4");
+assert.equal(matchText("ta","{matched} of {numeric} numeric records",{matched:189,numeric:248}),"248 எண் பதிவுகளில் 189");
+console.log("Guided match language completeness, placeholders, and 25 canonical district label mappings passed.");
+import {createPreviewBudget} from "../lib/university/sri-lanka/preview-budget.ts";
+const budget=createPreviewBudget(2,1000);
+assert.equal(budget(0).allowed,true);
+assert.equal(budget(1).allowed,true);
+assert.deepEqual(budget(2),{allowed:false,retryAfter:1});
+assert.equal(budget(1000).allowed,true);
+assert.throws(()=>createPreviewBudget(0));
+console.log("Bounded preview request budget passes limit/reset checks.");

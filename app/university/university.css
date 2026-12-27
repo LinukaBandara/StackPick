@@ -288,3 +288,10 @@
  .sp-edu .edu-stream-choice .edu-feature-icon svg{width:21px;height:21px}
  .sp-edu .edu-stream-choice:last-child{min-height:60px}
 }
+.sp-edu .edu-match-language{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:.78rem;font-weight:650;color:var(--edu-muted)}
+.sp-edu .edu-match-language select{min-height:44px;max-width:147px;border:1px solid #d5cde8;border-radius:999px;color:var(--edu-ink);background:white;padding:8px 10px;font-size:.88rem}
+.sp-edu .edu-localized-match[lang=si] :is(.edu-display,.edu-heading),.sp-edu .edu-localized-match[lang=ta] :is(.edu-display,.edu-heading){letter-spacing:0;line-height:1.35;overflow-wrap:anywhere}
+.sp-edu .edu-localized-match .edu-wizard-actions button{white-space:normal;min-width:0}
+.sp-edu .edu-localized-match .edu-step-labels li,.sp-edu .edu-localized-match .edu-count span{overflow-wrap:anywhere}
+.sp-edu .edu-localized-match .edu-stream-choice{overflow-wrap:anywhere}
+.sp-edu .edu-localized-match[lang=si] .edu-stream-choice,.sp-edu .edu-localized-match[lang=ta] .edu-stream-choice{font-size:.82rem}
