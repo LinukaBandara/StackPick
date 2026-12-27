@@ -76,7 +76,7 @@ export default function Page() {
             Before choosing a password manager, run a short realistic test with one shared login and one recovery scenario. This surfaces friction that feature lists hide.
           </p>
 
-          <div className="mt-10 overflow-x-auto rounded-[28px] border border-black/10 bg-white">
+          <div tabIndex={0} role="region" aria-label="Password manager plan comparison" className="mt-10 overflow-x-auto rounded-[28px] border border-black/10 bg-white">
             <table className="w-full min-w-[700px] text-left text-sm">
               <thead>
                 <tr className="border-b border-black/10">

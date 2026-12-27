@@ -30,7 +30,7 @@ export default function Page() {
           <h2 className="text-lg font-semibold">How much does appointment scheduling software cost?</h2>
           <p className="mt-3 text-sm leading-7 text-[#424245]">For a single host, Calendly and Cal.com publish free plans. For team scheduling, Calendly Teams is $16 per host/month and Cal.com Teams is $12 per user/month on their published annual-billing offers. Acuity starts at $16/month billed annually for one calendar and costs $27/month for up to six; it prices by account rather than each host. All figures are USD before tax.</p>
         </section>
-        <section className="mt-10 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
+        <section tabIndex={0} role="region" aria-label="Appointment scheduling comparison" className="mt-10 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
           <table className="w-full min-w-[850px] border-collapse text-left text-sm">
             <thead className="bg-[#f5f5f7]"><tr><th className="p-4">Plan</th><th className="p-4">Published price</th><th className="p-4">Best fit</th><th className="p-4">Limit to check</th></tr></thead>
             <tbody>{plans.map((p) => <tr key={p.name} className="border-t border-[#d2d2d7] align-top"><td className="p-4"><a className="font-semibold text-[#001D39] underline" href={p.url} target="_blank" rel="noreferrer">{p.name}</a><p className="mt-2 text-[#6e6e73]">{p.billing}</p></td><td className="p-4 whitespace-nowrap">{p.price}</td><td className="p-4">{p.fit}</td><td className="p-4">{p.limits}</td></tr>)}</tbody>
@@ -41,7 +41,7 @@ export default function Page() {
         <section className="mt-12">
           <h2 className="text-2xl font-semibold tracking-tight">Example monthly costs: 1, 5 and 10 scheduling hosts</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-[#424245]">These are arithmetic illustrations using annual-billing equivalents above, not quotes. Calendar-based plans assume each staff member needs one calendar. Plan features differ.</p>
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
+          <div tabIndex={0} role="region" aria-label="Appointment scheduling comparison — cost examples" className="mt-5 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
             <table className="w-full min-w-[610px] text-left text-sm"><caption className="sr-only">Annual-billing equivalent subscription costs in USD per month</caption><thead className="bg-[#f5f5f7]"><tr><th scope="col" className="p-4">Plan</th><th scope="col" className="p-4">1 host</th><th scope="col" className="p-4">5 hosts</th><th scope="col" className="p-4">10 hosts</th></tr></thead><tbody>
               {[
                 ["Calendly Standard", "$10", "$50", "$100"],

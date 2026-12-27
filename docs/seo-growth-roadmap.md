@@ -14,6 +14,7 @@ Baseline audit: 27 December 2026 (Asia/Colombo). Target: top-five organic positi
 | University | Sri Lanka university Z-score cutoff marks 2025/2026 | /university/sri-lanka/cutoff-guide |
 | University | A/L results university course finder Sri Lanka | /university/sri-lanka/find |
 | University | Sri Lanka UGC admission requirements | /university/sri-lanka |
+| University | degrees after A/L in Sri Lanka by stream | /university/sri-lanka/degrees-after-al |
 | University | Sri Lanka university courses | /university/sri-lanka/courses |
 | University | university subject requirements Sri Lanka | /university/sri-lanka/requirements |
 | Software | free invoicing software for freelancers without credit card | /best/free-invoicing-without-credit-card |
@@ -48,11 +49,11 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 | 1 | Audit ten supplied exports; test 74 affected URLs and remaining account/sitemap URLs | Done |
 | 2A | Rebuild Slack, monday.com and Vercel at original URLs with official source references, stable canonical, catalogue and sitemap links | Implemented on feature branch |
 | 2B | Recover 17 more missing profiles, each with individually verified vendor claims and useful original content | Implemented on feature branch |
-| 3 | HTTP regression CI, full crawl of canonical sitemap, remove obsolete links, validate noindex exclusions | 20 recovered routes covered by HTTP tests; full crawl pending |
-| 4 | Improve password managers, appointment scheduling pricing, GitHub tools, e-signature, expense pricing, AI meeting pricing, free CRM; measure query-page pairs before title changes | First 3 of 7 implemented; page-filtered query data still needed |
-| 5 | University admissions/cutoff guide, finder and stream/course discovery; verified UGC sources and admission caveats only; preserve private data gates | Cutoff guide prepared; remaining work pending |
-| 6 | Original how-to content and contextual links; consolidate genuine duplicates | Pending |
-| 7 | Mobile/desktop accessibility, responsive layout, lab and field performance | Pending |
+| 3 | HTTP regression CI, full crawl of canonical sitemap, remove obsolete links, validate noindex exclusions | Implemented: full sitemap/robots/canonical regression in CI |
+| 4 | Improve password managers, appointment scheduling pricing, GitHub tools, e-signature, expense pricing, AI meeting pricing, free CRM; measure query-page pairs before title changes | 7 of 7 implemented; page-filtered query data still needed |
+| 5 | University admissions/cutoff guide, finder and stream/course discovery; verified UGC sources and admission caveats only; preserve private data gates | Implemented: cutoff guide, six-stream discovery, finder, catalogue, requirements and international hub |
+| 6 | Original how-to content and contextual links; consolidate genuine duplicates | Targeted scope implemented; editorial expansion ongoing |
+| 7 | Mobile/desktop accessibility, responsive layout, lab and field performance | Local browser audit and fixes; field data unavailable |
 | 8 | Release after explicit approval; recheck 200/canonical/sitemap; Search Console validation of changed URLs | Pending |
 | 9 | Weekly 28-day query/country/device comparisons; top-five target, not guaranteed | Ongoing after release |
 
@@ -74,3 +75,20 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 - Appointment pricing: recheck Calendly, Cal.com and Acuity official pricing; correct Acuity Premium from $49/$61 to $55/$69 (annual equivalent/monthly) and add transparent 1/5/10-host cost examples; contextual Calendly profile link.
 - GitHub tools: distinguish GitHub-specific CLI, Actions and Dependabot from hosting alternatives; official plan, billing and dependency documentation, direct answer, feature and usage caveats.
 - Preserve URLs and canonical tags; accurate last-modified dates; regression checks for 3 optimized routes and visible content. No fabricated benchmarks or guaranteed ranking. Remaining: e-signature, expense pricing, AI meeting pricing and free CRM. Compare page-filtered query/country/device exports after approved production release.
+
+## Final implementation batch — 27 December 2026
+
+- All seven priority software articles now answer their primary search intent, preserve existing routes and self-canonicals, and link official sources. E-signature distinguishes free sending from recipient signing; expense pricing uses comparable software subscriptions; meeting assistants compare paid-seat examples, limits and privacy; free CRM distinguishes documented no-card signup from free plans whose card policy is unverified. Research is documentary, not a claim of personal testing.
+- A new indexable six-stream A/L degree-discovery guide uses the UGC 2025/2026 handbook and admission notice. It links to the finder, subject conditions, directory and historical cutoff guide. The Sri Lanka hub, course directory, requirements, finder, admissions guide, cutoff guide and international hub have contextual links or intent improvements. No private cutoff values are released, and historical thresholds remain distinct from statistical admission probabilities.
+- Build sitemap includes only canonical public routes. Expanded production HTTP suite crawls **every** sitemap URL in batches of eight; checks 200, self-canonical, absence of noindex, uniqueness, correct origin, no query URLs, robots sitemap, and intentional private/workspace exclusions. The regression also checks all seven optimized articles and degree-guide links. Final local results: 210 sitemap URLs and 30 University HTTP routes passed; static internal links, TypeScript, production compilation and lint passed (two existing image warnings).
+- Browser audit covers 14 representative routes at 390 and 1440 px using local Chromium and axe WCAG 2.0/2.1 A/AA. Corrected shared comparison-text contrast, link differentiation and keyboard focus of horizontal comparison tables; reserved main-content viewport height to prevent the footer flashing above streamed content. Final sample: 28/28 page/viewports, one H1 each, no document horizontal overflow, zero automated WCAG A/AA violations, measured CLS 0 and maximum sampled LCP 608 ms. Default and enabled cutoff-preview HTTP guards both passed. This is a sampled automated audit, not full WCAG conformance. Third-party requests were blocked and lab timings do not represent real user Core Web Vitals.
+
+## Release and growth operations (after explicit approval)
+
+1. Check feature branch CI and preview; merge only with owner approval. Confirm the canonical production origin, sitemap, robots and key URLs against production. Keep private cutoff gates unchanged.
+2. In Search Console property for the canonical domain, submit /sitemap.xml if not already submitted. Inspect the recovered profile URLs, seven optimized guides and new degree-discovery URL; request indexing for changed canonical pages, paced within the tool's quota. Do not submit personal or noindex URLs. Track actual crawl/index state; indexing is not guaranteed.
+3. Export 28-day query/page performance with country and device dimensions, then review weekly: clicks, impressions, CTR, average position, indexed priority URLs, coverage categories, mobile/desktop field CWV. Compare against the recorded 8 Oct–25 Dec baseline with equivalent windows before asserting improvement. Prioritize pages in positions 6–20 with meaningful impressions.
+4. Update high-performing guides only when facts change; verify source freshness against official providers and UGC cycles. Extend local-language and international content only when the complete content is useful, original and sourced. Do not invent acceptance rates, mass-produce near-duplicate pages, or index private information.
+5. Build genuine visibility with relevant educators, communities and authoritative publications through useful original materials; no link buying, manufactured reviews, or ranking guarantees. These are continuing operational tasks and require real published content and search-engine recrawling, not code changes alone.
+
+**Release status:** implementation on the SEO feature branch only. Production deployment, Search Console submission, real-user performance data, backlink acquisition, and ranking movement are not claimed as complete.

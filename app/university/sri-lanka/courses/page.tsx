@@ -45,7 +45,7 @@ export default function SriLankaCoursesPage() {
           SRI LANKA · {stats.admissionAcademicYear}
         </p>
         <h1 className="edu-display mt-5 max-w-[850px]">
-          Find your <span className="edu-accent">next degree.</span>
+          Sri Lanka university <span className="edu-accent">course directory.</span>
         </h1>
         <p className="edu-muted mt-3 max-w-[760px] text-base leading-6">
           Explore {stats.total} course–institution listings from the UGC 2025/2026 tables. Confirm official requirements before applying.
@@ -80,6 +80,8 @@ export default function SriLankaCoursesPage() {
 
 </details>
         <section className="mt-12 flex flex-wrap gap-x-7 gap-y-3">
+          <Link href="/university/sri-lanka/degrees-after-al" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">Degrees by A/L stream →</Link>
+          <Link href="/university/sri-lanka/find" className="inline-flex text-sm font-semibold text-[#001D39] hover:underline">A/L results finder →</Link>
           <Link
             href="/university/sri-lanka"
             className="inline-flex text-sm font-semibold text-[#001D39] hover:underline"

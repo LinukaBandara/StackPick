@@ -21,6 +21,7 @@ const ROUTES = [
   "/university/sri-lanka/courses",
   "/university/sri-lanka/find",
   "/university/sri-lanka/cutoff-guide",
+  "/university/sri-lanka/degrees-after-al",
   "/university/sri-lanka/requirements",
   "/university/sri-lanka/sources",
   "/university/sri-lanka/guide",
@@ -143,6 +144,16 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/university/sri-lanka/guide": "2026-12-27",
+  "/university/international": "2026-12-27",
+  "/university/sri-lanka/requirements": "2026-12-27",
+  "/university/sri-lanka/courses": "2026-12-27",
+  "/university/sri-lanka": "2026-12-27",
+  "/university/sri-lanka/degrees-after-al": "2026-12-27",
+  "/best/free-crm-without-credit-card": "2026-12-27",
+  "/best/ai-meeting-assistant-pricing": "2026-12-27",
+  "/best/expense-management-software-pricing": "2026-12-27",
+  "/best/esignature-software": "2026-12-27",
   "/best/github-tools-for-developers": "2026-12-27",
   "/best/appointment-scheduling-software-pricing": "2026-12-27",
   "/best/password-managers": "2026-12-27",

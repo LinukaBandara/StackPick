@@ -383,14 +383,14 @@ export default function ComparisonArticle({
           <h1 className="sp-title mt-3 max-w-4xl text-[#1d1d1f]">{title}</h1>
           <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-[#6e6e73]">{intro}</p>
           {quickAnswer && <div className="mt-6 max-w-3xl rounded-2xl border border-[#d2d2d7] bg-[#f5f5f7] p-5 sm:p-6"><h2 className="text-base font-semibold text-[#1d1d1f]">Quick answer</h2><p className="mt-2 text-sm leading-7 text-[#424245]">{quickAnswer}</p></div>}
-          <p className="mt-5 text-xs text-[#86868b]">Independent research · Verify current pricing with each provider</p>
+          <p className="mt-5 text-xs text-[#6e6e73]">Independent research · Verify current pricing with each provider</p>
         </div>
       </header>
 
       {/* Sticky Table of Contents Pill Bar */}
       <div className="sticky top-14 z-30 border-b border-black/[0.06] bg-white/90 backdrop-blur-md">
         <div className="sp-container flex items-center gap-2 overflow-x-auto py-2.5 scrollbar-none text-xs">
-          <span className="text-[#86868b] font-medium shrink-0 pr-1">Jump to:</span>
+          <span className="text-[#6e6e73] font-medium shrink-0 pr-1">Jump to:</span>
           <button
             onClick={() => scrollToSection("glance")}
             className="shrink-0 rounded-full bg-[#f5f5f7] px-3 py-1 font-medium text-[#1d1d1f] hover:bg-[#e5e5ea] transition"
@@ -442,7 +442,7 @@ export default function ComparisonArticle({
                   className="grid gap-3 border-b border-black/[0.06] px-6 py-5 last:border-0 sm:grid-cols-[1.2fr_1fr_1.2fr_130px] sm:items-center"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-semibold text-[#86868b]">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="text-xs font-semibold text-[#6e6e73]">{String(index + 1).padStart(2, "0")}</span>
                     <SoftwareLogo name={tool.name} url={tool.url} size="small" />
                     <span className="text-base font-semibold text-[#1d1d1f]">{tool.name}</span>
                   </div>
@@ -527,7 +527,7 @@ export default function ComparisonArticle({
       {/* Final Verdict Section */}
       <section id="verdict" className="bg-black text-white scroll-mt-28 py-20 sm:py-28">
         <div className="sp-container">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#86868b]">StackPick verdict</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">StackPick verdict</p>
           <h2 className="mt-3 max-w-4xl text-3xl sm:text-5xl font-bold tracking-tight text-white">The bottom line.</h2>
           <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-[#a1a1a6]">{bottomLine}</p>
         </div>
@@ -554,9 +554,9 @@ export default function ComparisonArticle({
 
       {/* Affiliate disclosure footer */}
       <div className="sp-container py-8">
-        <p className="text-xs leading-6 text-[#86868b]">
+        <p className="text-xs leading-6 text-[#6e6e73]">
           The provider links on this page currently go directly to the vendors. If StackPick adds affiliate links in the future, we will clearly disclose them. Read our{" "}
-          <Link href="/affiliate-disclosure" className="text-[#004bb5] hover:underline">
+          <Link href="/affiliate-disclosure" className="text-[#004bb5] underline underline-offset-2">
             affiliate disclosure
           </Link>{" "}
           for details.
