@@ -147,6 +147,7 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/best/inventory-management-software": "2026-12-28",
   "/university/sri-lanka/planner": "2026-12-28", "/university/international/ireland": "2026-12-28", "/university/international/netherlands": "2026-12-28", "/university/international/new-zealand": "2026-12-28",
   "/resources": "2026-12-28", "/university/resources": "2026-12-28", "/university/international/compare": "2026-12-28",
   "/tools/alternatives": "2026-12-28", "/tools": "2026-12-28", "/tools/software-finder": "2026-12-28", "/university/tools": "2026-12-28",

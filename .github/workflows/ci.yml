@@ -48,6 +48,7 @@ jobs:
           python3 scripts/test-batch-ugc-review.py
           python3 scripts/test-cutoff-baseline.py
           python3 scripts/test-search-console-compare.py
+          python3 scripts/test-search-demand-audit.py
       - name: Test student results finder
         run: node --experimental-strip-types scripts/test-student-finder.mjs
       - name: Test interactive calculators and software finder
