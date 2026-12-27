@@ -1554,9 +1554,86 @@ export const SOFTWARE_PROFILES: SoftwareProfile[] = [
       }
     ],
     "reviewedOn": "December 27, 2026"
+  },
+  {
+    "slug": "zendesk",
+    "name": "Zendesk",
+    "category": "Customer Support",
+    "tagline": "Ticketing and customer support workflows for teams that need clear ownership and resolution history.",
+    "summary": "Zendesk is worth evaluating when an email inbox alone cannot keep requests, assignees and ticket status visible. Start with a representative support request, identify the channels and reporting your team actually needs, and compare the specific plan rather than assuming the trial reflects an entry-level subscription.",
+    "bestFor": [
+      "Teams coordinating incoming support requests across several agents",
+      "Businesses needing searchable ticket histories and explicit follow-up ownership",
+      "Teams evaluating shared ticket queues before adopting a broader support suite"
+    ],
+    "keyFeatures": [
+      "Email and ticketing system on the published Support Team plan",
+      "Ticket status and lifecycle management",
+      "Ticket views and filtering by fields such as priority or assignee",
+      "Broader support channels and features on eligible Suite plans"
+    ],
+    "strengths": [
+      "Explicit ticket status can help a team see requests that still need action",
+      "Views can help agents focus on assigned or unresolved tickets"
+    ],
+    "tradeoffs": [
+      "Per-agent subscriptions can become more expensive as the team grows",
+      "A trial may expose features not included in the selected plan",
+      "A small team with simple support needs may not need a full ticketing platform"
+    ],
+    "pricingSummary": "The official pricing page lists Support Team from $19 per agent per month when billed yearly. For illustration, three agents at that rate would be $57 per month equivalent ($684 annually), before taxes, optional features or regional differences. Confirm the specific plan and final terms directly.",
+    "freePlan": "Trial only. A permanent zero-cost support subscription was not verified in the reviewed vendor documentation.",
+    "officialUrl": "https://www.zendesk.com/",
+    "pricingUrl": "https://www.zendesk.com/pricing/",
+    "sources": [
+      {
+        "title": "Official Zendesk pricing",
+        "url": "https://www.zendesk.com/pricing/"
+      },
+      {
+        "title": "Zendesk ticket lifecycle",
+        "url": "https://support.zendesk.com/hc/en-us/articles/8263915942938-About-the-ticket-lifecycle-and-ticket-statuses"
+      },
+      {
+        "title": "Zendesk ticket views and filtering",
+        "url": "https://support.zendesk.com/hc/en-us/articles/5430058226330-Sorting-and-filtering-tickets-in-a-view-to-refine-results"
+      },
+      {
+        "title": "Official trial terms",
+        "url": "https://www.zendesk.com/free-trial/"
+      }
+    ],
+    "comparisons": [
+      {
+        "title": "Help desk software",
+        "href": "/best/help-desk-software"
+      },
+      {
+        "title": "Live chat software",
+        "href": "/best/live-chat-software"
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Help Scout",
+        "href": "/software/helpscout",
+        "reason": "Evaluate a shared inbox and knowledge base for email-focused support."
+      },
+      {
+        "name": "Intercom",
+        "href": "/software/intercom",
+        "reason": "Evaluate conversational support when the messaging workflow is central."
+      }
+    ],
+    "reviewedOn": "December 28, 2026"
   }
 ];
 
 export function getSoftwareProfile(slug: string) {
   return SOFTWARE_PROFILES.find((profile) => profile.slug === slug);
+}
+
+// Fail closed: negative or trial-only prose must not be treated as a permanent free option.
+export function hasConfirmedFreePlan(profile: Pick<SoftwareProfile, "freePlan">): boolean {
+  return /^(yes\b|a free edition is advertised\b)/i.test(profile.freePlan.trim());
 }

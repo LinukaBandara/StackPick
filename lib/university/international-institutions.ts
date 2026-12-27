@@ -1,7 +1,7 @@
 /** Source-linked examples, not a mirror of a government database or a claim of admission. */
 export const INSTITUTION_SOURCE_DATE = "2026-12-26";
 type Source = {label: string; url: string};
-export type InternationalInstitution = {id:string; name:string; country:string; source:Source; note:string};
+export type InternationalInstitution = {id:string; name:string; country:string; source:Source; note:string; reviewedAt?:string};
 export type DirectoryAuthority = {search:Source; recognition:Source; note:string};
 export const DIRECTORY_AUTHORITIES:Record<string,DirectoryAuthority>={
  "united-kingdom":{
@@ -28,7 +28,23 @@ export const DIRECTORY_AUTHORITIES:Record<string,DirectoryAuthority>={
   search:{label:"HRK Higher Education Compass degree search",url:"https://www.hochschulkompass.de/en/degree-programmes/study-in-germany-search.html"},
   recognition:{label:"Higher Education Compass source and coverage",url:"https://www.hochschulkompass.de/en/about-us.html"},
   note:"Use the HRK resource for public and state-recognised institutions, then confirm programme-level admission conditions with the university."
+  },
+ ireland:{
+  search:{label:"Education in Ireland higher education sector",url:"https://www.educationinireland.com/en/why-study-in-ireland/irish-higher-education-sector"},
+  recognition:{label:"QQI Irish Register of Qualifications",url:"https://www.qqi.ie/what-we-do/the-qualifications-system/irish-register-of-qualifications"},
+  note:"Check the qualification and awarding body in the national register, then contact the institution for the course and intake."
+ },
+ netherlands:{
+  search:{label:"Study in NL Studyfinder",url:"https://www.studyinnl.org/dutch-education/studies"},
+  recognition:{label:"NVAO accreditation organisation",url:"https://www.nvao.net/en/about-us"},
+  note:"Consult the Dutch accreditation authority for the programme's current recognition information; verify admission conditions separately."
+ },
+ "new-zealand":{
+  search:{label:"Study with New Zealand courses",url:"https://www.studywithnewzealand.govt.nz/en/study-options/courses-and-programmes"},
+  recognition:{label:"NZQA education organisation search",url:"https://www.nzqa.govt.nz/providers/index.do"},
+  note:"Check the provider and relevant qualification information with official sources and the institution."
  }
+
 };
 export const INTERNATIONAL_INSTITUTIONS:readonly InternationalInstitution[]=[
  {id:"warwick",name:"University of Warwick",country:"united-kingdom",source:{label:"Sri Lanka country admission guidance",url:"https://warwick.ac.uk/study/international/countryinformation/southasia/srilanka/"},note:"Check the undergraduate or foundation pathway and programme-specific conditions."},
@@ -56,7 +72,14 @@ export const INTERNATIONAL_INSTITUTIONS:readonly InternationalInstitution[]=[
  {id:"asu",name:"Arizona State University",country:"united-states",source:{label:"International first-year admissions",url:"https://admission.asu.edu/apply/international/first-year"},note:"Verify country-specific qualification evidence and programme-level academic and language conditions."},
  {id:"illinois",name:"University of Illinois Urbana-Champaign",country:"united-states",source:{label:"International undergraduate requirements",url:"https://www.admissions.illinois.edu/international-requirements/"},note:"Confirm first-year international requirements and the selected programme's policy."},
  {id:"tum",name:"Technical University of Munich",country:"germany",source:{label:"International entrance qualification guidance",url:"https://www.tum.de/en/studies/application/application-info-portal/higher-education-entrance-qualification/international-higher-education-entrance-qualification"},note:"Check qualification comparability and any required additional documentation with TUM."},
- {id:"heidelberg",name:"Heidelberg University",country:"germany",source:{label:"International first-semester enrolment guidance",url:"https://www.uni-heidelberg.de/en/study/application-enrolment/enrolment/enrolment-in-the-1st-academic-semester-1?overlay=menu"},note:"After admission, follow the programme-specific enrolment instructions; confirm entry conditions separately."}
+ {id:"heidelberg",name:"Heidelberg University",country:"germany",source:{label:"International first-semester enrolment guidance",url:"https://www.uni-heidelberg.de/en/study/application-enrolment/enrolment/enrolment-in-the-1st-academic-semester-1?overlay=menu"},note:"After admission, follow the programme-specific enrolment instructions; confirm entry conditions separately."},
+ {id:"trinity-dublin",name:"Trinity College Dublin",country:"ireland",source:{label:"Sri Lanka qualification guidance",url:"https://onprem.tcd.ie/study/country/sri-lanka/"},note:"Confirm the course-specific requirements and relevant direct or foundation entry route.",reviewedAt:"2026-12-28"},
+ {id:"galway",name:"University of Galway",country:"ireland",source:{label:"International entry requirements",url:"https://www.universityofgalway.ie/global-galway/studyinireland/entryrequirements/"},note:"Confirm the academic qualification, language evidence and selected programme.",reviewedAt:"2026-12-28"},
+ {id:"amsterdam",name:"University of Amsterdam",country:"netherlands",source:{label:"International qualification entry requirements",url:"https://www.uva.nl/en/education/admissions/entry-requirements-for-international-qualifications"},note:"Use the diploma finder and confirm the individual programme’s application and selection conditions.",reviewedAt:"2026-12-28"},
+ {id:"delft",name:"TU Delft",country:"netherlands",source:{label:"Specific diploma requirements",url:"https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements"},note:"Check the exact degree and diploma conditions; do not infer eligibility from another qualification.",reviewedAt:"2026-12-28"},
+ {id:"auckland",name:"University of Auckland",country:"new-zealand",source:{label:"International entry requirements",url:"https://www.auckland.ac.nz/en/study/international-students/entry-requirements-international-students.html"},note:"Confirm academic and English requirements for your specific degree.",reviewedAt:"2026-12-28"},
+ {id:"otago",name:"University of Otago",country:"new-zealand",source:{label:"International entrance requirements",url:"https://www.otago.ac.nz/future-students/entry-requirements/international-entrance-requirements"},note:"Check your entrance qualification and individual programme prerequisites.",reviewedAt:"2026-12-28"}
+
 ];
 export function getInternationalInstitutions(country:string, query=""){
  const search=query.trim().toLocaleLowerCase("en");

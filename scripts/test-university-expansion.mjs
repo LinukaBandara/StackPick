@@ -4,8 +4,8 @@ import { checkBasicMinimums } from "../lib/university/sri-lanka/basic-minimums.t
 import {readFileSync} from "node:fs";
 import {INTERNATIONAL_GUIDES,getInternationalGuide} from "../lib/university/international-guides.ts";
 import {compareHistoricalScore,parseScore} from "../lib/university/sri-lanka/historical-comparison.ts";
-assert.equal(INTERNATIONAL_GUIDES.length,5);
-assert.equal(new Set(INTERNATIONAL_GUIDES.map(g=>g.slug)).size,5);
+assert.equal(INTERNATIONAL_GUIDES.length,8);
+assert.equal(new Set(INTERNATIONAL_GUIDES.map(g=>g.slug)).size,8);
 assert.equal(getInternationalGuide("unknown"),undefined);
 for(const g of INTERNATIONAL_GUIDES){
  assert.ok(g.steps.length>=3);
@@ -52,14 +52,14 @@ for(const lang of ["si","ta"])assert.deepEqual(Object.keys(LOCALIZED_RESULTS[lan
 console.log("All seven eligibility result states have complete multilingual copy.");
 
 import { DIRECTORY_AUTHORITIES, INTERNATIONAL_INSTITUTIONS, getInternationalInstitutions } from "../lib/university/international-institutions.ts";
-assert.equal(INTERNATIONAL_INSTITUTIONS.length,25);
-assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,25);
+assert.equal(INTERNATIONAL_INSTITUTIONS.length,31);
+assert.equal(new Set(INTERNATIONAL_INSTITUTIONS.map(i=>i.id)).size,31);
 assert.deepEqual(Object.keys(DIRECTORY_AUTHORITIES).sort(),INTERNATIONAL_GUIDES.map(g=>g.slug).sort());
 for(const guide of INTERNATIONAL_GUIDES){
  const authority=DIRECTORY_AUTHORITIES[guide.slug];
  assert.equal(new URL(authority.search.url).protocol,"https:");
  assert.equal(new URL(authority.recognition.url).protocol,"https:");
- assert.equal(getInternationalInstitutions(guide.slug).length,5);
+ assert.equal(getInternationalInstitutions(guide.slug).length,["ireland","netherlands","new-zealand"].includes(guide.slug)?2:5);
  assert.equal(getInternationalInstitutions(guide.slug,"not found").length,0);
 }
 assert.equal(getInternationalInstitutions("canada"," waterloo ")[0].id,"waterloo");
@@ -207,3 +207,21 @@ assert.deepEqual(budget(2),{allowed:false,retryAfter:1});
 assert.equal(budget(1000).allowed,true);
 assert.throws(()=>createPreviewBudget(0));
 console.log("Bounded preview request budget passes limit/reset checks.");
+
+import {PLANNER_COPY,filterPlannerCourses,toggleComparison,toggleResearchCheck,CHECKS} from "../lib/university/sri-lanka/pathway-planner.ts";
+const plannerFixture=[
+ {id:"a",courseTitle:"Computing",institutionName:"University A",aptitudeTest:false,evidence:{review:"verified",faculty:"Science"}},
+ {id:"b",courseTitle:"Computing",institutionName:"University B",aptitudeTest:true,evidence:{review:"partial"}},
+ {id:"c",courseTitle:"Arts",institutionName:"University B",aptitudeTest:false},
+ {id:"d",courseTitle:"Engineering",institutionName:"University A",aptitudeTest:false}
+];
+assert.deepEqual(filterPlannerCourses(plannerFixture," computing ","",false).map(c=>c.id),["a","b"]);
+assert.deepEqual(filterPlannerCourses(plannerFixture,"science","University A",true).map(c=>c.id),["a"]);
+assert.deepEqual(filterPlannerCourses(plannerFixture,"","University B",true),[]);
+assert.deepEqual(toggleComparison(["a","b","c"],"d",plannerFixture),["a","b","c"]);
+assert.deepEqual(toggleComparison(["a","b"],"a",plannerFixture),["b"]);
+assert.deepEqual(toggleComparison(["a","invalid","a"],"unknown",plannerFixture),["a"]);
+assert.deepEqual(toggleResearchCheck(toggleResearchCheck([],"source"),"source"),[]);
+assert.equal(CHECKS.length,4);
+for(const lang of ["si","ta"]){assert.deepEqual(Object.keys(PLANNER_COPY[lang]).sort(),Object.keys(PLANNER_COPY.en).sort());assert.ok(Object.values(PLANNER_COPY[lang]).every(v=>v.length>0));}
+console.log("Degree planner filtering, bounded comparison, research checklist and translation key tests passed.");

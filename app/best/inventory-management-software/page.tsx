@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ComparisonArticle from "@/components/ComparisonArticle";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Best Inventory Management Software for Small Business (2026)",
@@ -21,7 +22,7 @@ export default function Page() {
           bestFor: "Online sellers on a budget, especially multi-channel (Shopify + Amazon + retail)",
           freeOption: "Free tier with a real order cap, not just a trial.",
           tradeoff:
-            "Genuinely capable multi-channel sync at a price point nothing else here matches, and it connects cleanly if you're already using Zoho Books or Zoho CRM. The interface has a steeper learning curve than Sortly's simpler visual approach.",
+            "Evaluate its channel sync and integration with Zoho Books or Zoho CRM using your own catalogue. The setup may need more configuration than a visual item-tracking workflow.",
           url: "https://www.zoho.com/inventory/",
         },
         {
@@ -29,7 +30,7 @@ export default function Page() {
           bestFor: "Small teams who want dead-simple visual, photo-based tracking",
           freeOption: "Free tier available for a small item count.",
           tradeoff:
-            "The photo-based, QR-label approach is the easiest of these four to onboard a non-technical team onto - genuinely faster to start using than a spreadsheet. It's asset/item tracking more than full inventory operations - don't expect purchase order automation or multi-channel sales sync.",
+            "Photo-based item tracking and QR labels may suit a team that wants visual stock identification. Verify purchase-order automation and channel integrations against the specific plan you need.",
           url: "https://www.sortly.com/",
         },
         {
@@ -45,11 +46,11 @@ export default function Page() {
           bestFor: "Wholesale and B2B sellers who need a customer-facing ordering showroom",
           freeOption: "No free tier.",
           tradeoff:
-            "The built-in B2B showroom - letting wholesale customers browse and place orders themselves - is a genuine differentiator few competitors offer. Flat pricing (not per-user) is friendlier for a small team than seat-based competitors, but it's overkill if you're not doing wholesale.",
+            "The B2B showroom lets customers browse and place orders. Check the included user count, locations and any additional fees; a simpler tool may suffice if you do not need wholesale ordering.",
           url: "https://www.inflowinventory.com/",
         },
       ]}
-      bottomLine="Selling across multiple online channels on a budget? Zoho Inventory. Just need simple visual tracking for a small team? Sortly. Already running Square for payments? Add Square for Retail rather than a second system. Doing wholesale/B2B orders? inFlow's showroom feature is worth the price on its own."
+      bottomLine="Selling across multiple online channels on a budget? Zoho Inventory. Just need simple visual tracking for a small team? Sortly. Already running Square for payments? Add Square for Retail rather than a second system. Doing wholesale/B2B orders? Include inFlow's showroom in your evaluation if customer ordering is important."
     >
       <section className="bg-white">
         <div className="sp-container py-10">
@@ -61,6 +62,40 @@ export default function Page() {
             <li><strong>Locations:</strong> If you have more than one location, verify transfers before buying.</li>
             <li><strong>Reporting:</strong> Check whether the stock view answers your daily question without exporting to a spreadsheet.</li>
           </ul>
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
+            <h3 className="text-xl font-semibold">A stock reconciliation test you can repeat</h3>
+            <p className="mt-3 text-slate-700">Use sample data rather than your live inventory while evaluating a new tool. Start with 12 units for one SKU and record these movements in order.</p>
+            <ol className="mt-4 space-y-2 text-sm text-slate-700">
+              {[
+                ["Receive a delivery", "+10", "22"],
+                ["Record a sale", "−3", "19"],
+                ["Record one damaged unit", "−1", "18"],
+                ["Return one saleable unit", "+1", "19"],
+              ].map(([event, movement, expected]) => (
+                <li key={event} className="grid grid-cols-[1fr_auto] gap-3 rounded-xl bg-white px-4 py-3">
+                  <span>{event}: {movement} units</span>
+                  <span className="font-semibold">Expected: {expected}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-sm leading-6 text-slate-700">The expected final quantity is 19. If a physical count gives 18, the discrepancy is one missing unit; the system should help you investigate rather than silently overwrite the movement history. Confirm whether stock reservations are separated from physical quantity.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-700">Repeat with two locations if relevant, transfer units between them, and verify that the total quantity stays the same. Try exporting the movement history and reimporting a sample catalogue before migrating your real data.</p>
+            <p className="mt-4 text-xs text-slate-600">Illustrative evaluation scenario, not a vendor benchmark or hands-on test.</p>
+          </div>
+          <h3 className="mt-10 text-xl font-semibold">Choose the required workflow before the vendor</h3>
+          <dl className="mt-4 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+            {[
+              ["Online seller", "Synchronised stock, returns, order reservations and reliable channel reconciliation."],
+              ["Retail shop", "Barcode scanning, location counts, returns and a clear end-of-day stock report."],
+              ["Wholesaler", "Purchase orders, units of measure, partial deliveries and customer-specific order processes."],
+              ["Small maker", "Raw material consumption, assemblies or bills of materials, and finished goods counts."],
+            ].map(([workflow, requirement]) => (
+              <div key={workflow} className="rounded-xl border border-slate-200 p-4">
+                <dt className="font-semibold text-slate-900">{workflow}</dt><dd className="mt-1">{requirement}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-sm leading-6 text-slate-700">Before switching, make a backup and verify the imported opening balances against a physical count. See our <Link className="font-medium underline underline-offset-2" href="/best/switch-business-software-without-losing-data">software migration checklist</Link> for the broader transition.</p>
         </div>
       </section>
     </ComparisonArticle>

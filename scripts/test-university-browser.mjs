@@ -266,7 +266,7 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 const translatedAxe=await new AxeBuilder({page}).include("#minimum-check").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
 assert.equal(translatedAxe.violations.length,0);
 console.log("Multilingual picker, same result in Sinhala and Tamil, reset and 320px reflow passed.");
-for(const slug of ["united-kingdom","australia","canada","united-states","germany"]){
+for(const slug of ["united-kingdom","australia","canada","united-states","germany","ireland","netherlands","new-zealand"]){
  await page.goto(base+"/university/international/"+slug,{waitUntil:"networkidle"});
  assert.equal(await page.locator("#international-school-search").count(),1);
  assert.equal(await page.locator("#institution-directory").count(),1);
@@ -277,7 +277,7 @@ for(const slug of ["united-kingdom","australia","canada","united-states","german
 await page.screenshot({path:"/tmp/stackpick-international-mobile.png",fullPage:true});
 await page.setViewportSize({width:1440,height:1000});
 await page.screenshot({path:"/tmp/stackpick-international-desktop.png",fullPage:true});
-console.log("All five international directory layouts passed 320px reflow and targeted axe checks.");
+console.log("All eight international directory layouts passed 320px reflow and targeted axe checks.");
 console.log("New score comparison, keyboard, privacy request, language, country and axe checks passed.");
 
 console.log(JSON.stringify({errors, desktopViolations:desktopAxe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})),mobileViolations:mobileAxe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))},null,2));

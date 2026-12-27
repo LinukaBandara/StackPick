@@ -1,6 +1,7 @@
 export type GuideSource = { label: string; url: string };
 export type InternationalGuide = {
   slug: string; name: string; region: string; introduction: string;
+  reviewedAt?: string;
   steps: readonly { title: string; text: string; source: GuideSource }[];
   funding: GuideSource; search: GuideSource;
 };
@@ -61,5 +62,39 @@ export const INTERNATIONAL_GUIDES: readonly InternationalGuide[] = [
     search:{label:"DAAD study guide Germany",url:"https://www.daad.de/en/studying-in-germany/advisory-service/daad-study-guide-germany/"},
     funding:{label:"DAAD scholarship database",url:"https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/"},
   },
+  {
+    slug:"ireland",name:"Ireland",region:"Europe",reviewedAt:"2026-12-28",
+    introduction:"Explore Ireland’s higher education sector and confirm the assessment of your qualifications with the institution offering the undergraduate programme.",
+    steps:[
+      {title:"Find recognised study options",text:"Explore the national education resource, then use the Irish Register of Qualifications to investigate the qualification and awarding body.",source:{label:"Irish higher education sector",url:"https://www.educationinireland.com/en/why-study-in-ireland/irish-higher-education-sector"}},
+      {title:"Check entry and application details",text:"Ask the institution which academic evidence and English-language evidence apply to your course. Confirm its own application route, dates and documents.",source:{label:"Education in Ireland application guidance",url:"https://www.educationinireland.com/en/plan-your-study-abroad/the-application-process"}},
+      {title:"Compare the total study cost",text:"Request a current fee quote for the course and intake. Research accommodation and other costs; do not rely on a general estimate.",source:{label:"Undergraduate tuition information",url:"https://www.educationinireland.com/en/plan-your-study-abroad/undergraduate-tuition-fees"}},
+    ],
+    search:{label:"Education in Ireland higher education sector",url:"https://www.educationinireland.com/en/why-study-in-ireland/irish-higher-education-sector"},
+    funding:{label:"Trinity example: undergraduate scholarship guidance",url:"https://www.tcd.ie/study/international/scholarships/undergraduate/geug.php"},
+  },
+  {
+    slug:"netherlands",name:"Netherlands",region:"Europe",reviewedAt:"2026-12-28",
+    introduction:"Use Study in NL to research English-taught programmes and check the institution's entry requirements and registration instructions for your qualification.",
+    steps:[
+      {title:"Explore study programmes",text:"Filter the national Studyfinder by level and subject. Check the qualification awarded, language and curriculum directly with the institution.",source:{label:"Study in NL programme search",url:"https://www.studyinnl.org/dutch-education/studies"}},
+      {title:"Verify diploma and language requirements",text:"The institution determines its admission requirements. Compare the requested diploma with your own qualification and ask about any programme-specific prerequisites.",source:{label:"Study in NL admission requirements",url:"https://www.studyinnl.org/plan-your-stay/admission-requirements"}},
+      {title:"Check the application channel",text:"Many programmes use Studielink, but international applicants should confirm the applicable registration process and exact deadline with the institution.",source:{label:"Study in NL application guidance",url:"https://www.studyinnl.org/plan-your-stay/how-to-apply"}},
+    ],
+    search:{label:"Studyfinder",url:"https://www.studyinnl.org/dutch-education/studies"},
+    funding:{label:"Study in NL scholarship guidance",url:"https://studyinnl.org/finances/scholarships"},
+  },
+  {
+    slug:"new-zealand",name:"New Zealand",region:"Oceania",reviewedAt:"2026-12-28",
+    introduction:"Research degree programmes using Education New Zealand’s study resources and confirm recognition, qualifications and the specific intake with the provider.",
+    steps:[
+      {title:"Explore courses and programmes",text:"Choose the level of study and relevant subject, then read the provider's official programme description.",source:{label:"Study with New Zealand course resources",url:"https://www.studywithnewzealand.govt.nz/en/study-options/courses-and-programmes"}},
+      {title:"Check the provider and admission route",text:"Use the NZQA recognition search and ask the university about the academic and language requirements for your own qualification.",source:{label:"NZQA education organisation search",url:"https://www.nzqa.govt.nz/providers/index.do"}},
+      {title:"Investigate funding and costs",text:"Research awards offered by individual providers, checking eligibility, study level and dates. Request current tuition and other cost details separately.",source:{label:"Study with New Zealand scholarships",url:"https://www.studywithnewzealand.govt.nz/en/plan-your-studies/scholarships"}},
+    ],
+    search:{label:"Study with New Zealand programme resources",url:"https://www.studywithnewzealand.govt.nz/en/study-options/courses-and-programmes"},
+    funding:{label:"Study with New Zealand scholarship search",url:"https://www.studywithnewzealand.govt.nz/en/plan-your-studies/scholarships"},
+  },
+
 ];
 export const getInternationalGuide = (slug: string) => INTERNATIONAL_GUIDES.find(g => g.slug === slug);

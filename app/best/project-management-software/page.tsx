@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 const PM_PROFILES = [
   { name: "Trello", url: "https://trello.com/", href: "/software/trello", note: "Simple visual boards for small teams" },
-  { name: "Asana", url: "https://asana.com/", href: "https://asana.com/", note: "Structured tasks and milestones for growing teams" },
-  { name: "ClickUp", url: "https://clickup.com/", href: "https://clickup.com/", note: "All-in-one workspace for tasks, docs and dashboards" },
-  { name: "monday.com", url: "https://monday.com/", href: "https://monday.com/", note: "Workflow automation for client-facing teams" },
+  { name: "Asana", url: "https://asana.com/", href: "/software/asana", note: "Structured tasks and milestones for growing teams" },
+  { name: "ClickUp", url: "https://clickup.com/", href: "/software/clickup", note: "All-in-one workspace for tasks, docs and dashboards" },
+  { name: "monday.com", url: "https://monday.com/", href: "/software/monday", note: "Workflow automation for client-facing teams" },
 ];
 
 export default function Page() {
@@ -22,12 +22,12 @@ export default function Page() {
     <ComparisonArticle
       title="Best Project Management Software for Small Teams"
       slug="project-management-software"
-      intro="Worth saying up front: the tool matters less than whether one person owns keeping it updated. A lot of small teams do not need dedicated project management software at all — a shared doc and a weekly call can cover it under about five people. When you do need a tool, choose based on how your team actually works, not on the longest feature list."
+      intro="Worth saying up front: the tool matters less than whether one person owns keeping it updated. For some teams, a shared document and a weekly check-in may be sufficient. The deciding factor is coordination complexity rather than an exact team size. When you do need a tool, choose based on how your team actually works, not on the longest feature list."
       pricingNote="Per-seat pricing and free-tier limits change often. Confirm current user, project, view and automation limits on the official pricing pages before migrating active work. Live pricing pages are the source of truth rather than numbers that go stale."
       tools={[
         {
           name: "Trello",
-          bestFor: "Very small teams who want simple, visual task tracking with almost no learning curve",
+          bestFor: "Teams that want simple visual task tracking",
           freeOption:
             "Generous free plan is available. Confirm current board, collaborator, automation and workspace limits against the number of projects you manage.",
           tradeoff:
@@ -36,20 +36,20 @@ export default function Page() {
         },
         {
           name: "Asana",
-          bestFor: "Teams of roughly 5+ who want a reliable, well-documented option",
+          bestFor: "Teams that need structured tasks and milestones",
           freeOption:
             "Free plan covers small teams with core task management. Confirm current collaborator, project view and reporting limits.",
           tradeoff:
-            "Considered a safe, well-documented default. More advanced timeline and workload views often require higher tiers that larger teams tend to want.",
+            "Evaluate the timeline, workload and reporting views in your intended plan before relying on them.",
           url: "https://asana.com/",
         },
         {
           name: "ClickUp",
           bestFor: "Teams that want one workspace covering tasks, docs and dashboards",
           freeOption:
-            "Free plan is unusually feature-rich compared with many competitors. Build a sample project and test storage, views and automation limits before moving active work.",
+            "Free plan is available. Build a sample project and test storage, views and automation limits before moving active work.",
           tradeoff:
-            "The breadth is both the draw and the catch. ClickUp can do almost everything, which also means a real setup investment before it feels organized rather than overwhelming.",
+            "The breadth is both the draw and the catch. A workspace with several views and features may take more effort to configure consistently.",
           url: "https://clickup.com/",
         },
         {
@@ -107,8 +107,25 @@ export default function Page() {
             When you may not need a dedicated PM tool yet
           </h3>
           <p className="mt-4 max-w-3xl text-base leading-7 text-[#6e6e73]">
-            If your team is under about five people, work is mostly sequential, and everyone already knows what they are responsible for, a shared document and a short weekly check-in may be enough. Introduce a dedicated tool when ownership becomes unclear, deadlines start slipping, or handoffs between people are regularly lost.
+            If your team is small, work is mostly sequential, and everyone already knows what they are responsible for, a shared document and a short weekly check-in may be enough. Introduce a dedicated tool when ownership becomes unclear, deadlines start slipping, or handoffs between people are regularly lost.
           </p>
+
+          <section className="mt-10 max-w-4xl">
+            <h3 className="text-2xl font-semibold tracking-tight">Test every tool with the same sample project</h3>
+            <p className="mt-4 leading-7 text-slate-700">Use a fictional website launch. Create four tasks, assign them to separate roles, then move one deadline and see whether the next person can identify the impact.</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {[
+                ["1. Draft requirements", "Owner: coordinator. Expected result: a clear brief and a named approver."],
+                ["2. Design the page", "Owner: designer. Expected result: a reviewable draft linked to the brief."],
+                ["3. Build and test", "Owner: developer. Expected result: an explicit handoff and visible blocking issues."],
+                ["4. Approve release", "Owner: reviewer. Expected result: a recorded approval and a completed checklist."],
+              ].map(([title, detail]) => (
+                <div key={title} className="rounded-xl border border-black/10 p-4"><h4 className="font-semibold">{title}</h4><p className="mt-2 text-sm leading-6 text-slate-700">{detail}</p></div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm leading-6 text-slate-700">Check six things: task ownership, deadline visibility, dependencies or manual blockers, guest permissions, notifications, and export. For each, mark pass, needs a workaround, or not available. Compare the same sample data on each plan. This is an illustrative acceptance test, not a vendor performance benchmark.</p>
+            <p className="mt-4 text-sm"><Link href="/best/free-project-management-software" className="font-medium underline">Compare free project management choices</Link> or open the <Link href="/resources" className="font-medium underline">software evaluation worksheet</Link>.</p>
+          </section>
 
           <div className="mt-10 rounded-[24px] border border-black/10 bg-[#f5f5f7] p-6 sm:p-8">
             <p className="sp-eyebrow">Product profiles</p>

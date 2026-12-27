@@ -103,6 +103,26 @@ export default function SriLankaAdmissionsGuidePage() {
           ))}
         </div>
 
+        <section className="mt-12 rounded-[22px] border border-[#D2D2D7] p-5 sm:p-8">
+          <h2 className="text-2xl font-semibold tracking-[-0.03em]">Your personal degree research checklist</h2>
+          <p className="mt-3 text-sm leading-7 text-[#424245]">Use this as a preparation guide, not as a list of mandatory documents or formal eligibility conditions. Always follow the current official handbook and notices for your intake.</p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              ["Collect your results", "Keep your actual A/L subjects and grades, examination year, district and Z-score available for checking. Do not share identification details unnecessarily."],
+              ["Explore plausible pathways", "Note degree interests, course names and institutions. Check exact programme-specific requirements against official information."],
+              ["Research missing evidence", "Mark a course as needing further research if its criteria are unclear. Missing data does not mean eligible or ineligible."],
+              ["Review the official instructions", "Confirm deadlines, preference rules, supporting documents and any separate aptitude-test notices before applying."],
+            ].map(([title, body]) => (
+              <li key={title} className="rounded-[18px] bg-[#F5F5F7] p-4"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#424245]">{body}</p></li>
+            ))}
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/university/sri-lanka/planner" className="rounded-full bg-[#001D39] px-5 py-3 text-sm font-semibold text-white">Open pathway planner</Link>
+            <Link href="/university/resources" className="rounded-full border border-[#D2D2D7] px-5 py-3 text-sm font-semibold text-[#001D39]">Student research templates</Link>
+          </div>
+          <p className="mt-4 text-xs leading-6 text-[#424245]">A historical Z-score comparison is not a selection probability. The planner supports research and does not make the official admissions decision.</p>
+        </section>
+
         <section className="mt-12">
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">Official sources</h2>
           <ul className="mt-6 space-y-4">

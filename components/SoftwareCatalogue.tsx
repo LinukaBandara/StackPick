@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import SoftwareLogo from "@/components/SoftwareLogo";
 import ProductScreenshot from "@/components/ProductScreenshot";
-import type { SoftwareProfile } from "@/lib/software";
+import { hasConfirmedFreePlan, type SoftwareProfile } from "@/lib/software";
 
 type Props = { software: SoftwareProfile[] };
 
@@ -21,11 +21,7 @@ export default function SoftwareCatalogue({ software }: Props) {
         item.category.toLowerCase().includes(normalized) ||
         item.tagline.toLowerCase().includes(normalized) ||
         item.summary.toLowerCase().includes(normalized);
-      const freeText = item.freePlan.toLowerCase();
-      const hasFreeOption =
-        freeText.includes("yes") ||
-        freeText.includes("free edition") ||
-        freeText.includes("free tier");
+      const hasFreeOption = hasConfirmedFreePlan(item);
       const matchesFilter =
         filter === "all" ||
         (filter === "free" && hasFreeOption) ||

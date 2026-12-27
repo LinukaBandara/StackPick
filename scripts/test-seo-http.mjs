@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const canonicalOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.stackpick.tech").replace(/\/$/, "");
-const recovered = ["/software/slack","/software/monday","/software/vercel","/software/activecampaign","/software/airtable","/software/brevo","/software/calendly","/software/canva","/software/docker","/software/helpscout","/software/intercom","/software/mailchimp","/software/make","/software/microsoft-365","/software/miro","/software/resend","/software/sentry","/software/supabase","/software/webflow","/software/zapier"];
+const recovered = ["/software/slack","/software/monday","/software/vercel","/software/activecampaign","/software/airtable","/software/brevo","/software/calendly","/software/canva","/software/docker","/software/helpscout","/software/intercom","/software/mailchimp","/software/make","/software/microsoft-365","/software/miro","/software/resend","/software/sentry","/software/supabase","/software/webflow","/software/zapier","/software/zendesk"];
 const canonicalRepairs = ["/comparisons", "/best/cloud-storage", "/best/track-business-expenses-without-spreadsheets", "/best/free-project-management-software"];
 const optimized = ["/best/password-managers", "/best/appointment-scheduling-software-pricing", "/best/github-tools-for-developers", "/best/esignature-software", "/best/expense-management-software-pricing", "/best/ai-meeting-assistant-pricing", "/best/free-crm-without-credit-card"];
 const pages = [...recovered, ...canonicalRepairs, ...optimized, "/university/sri-lanka/cutoff-guide", "/university/sri-lanka/degrees-after-al", "/university/sri-lanka", "/university/sri-lanka/find", "/university/sri-lanka/courses", "/university/sri-lanka/requirements", "/university/sri-lanka/guide", "/university/international"];
 const sitemap = await fetch(base + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
 const xml = await sitemap.text();
-assert.equal(new Set(recovered).size, 20, "all 20 recovered URLs must be unique");
+assert.equal(new Set(recovered).size, 21, "all 21 recovered URLs must be unique");
 for (const path of pages) {
   const response = await fetch(base + path, { redirect: "manual" });
   assert.equal(response.status, 200, path + " must return 200");
@@ -24,7 +24,7 @@ const catalogue = await fetch(base + "/software");
 assert.equal(catalogue.status, 200);
 const catalogueHtml = await catalogue.text();
 for (const route of recovered) assert.ok(catalogueHtml.includes('href="' + route + '"'), route + " missing from catalogue");
-for (const [guide, profile] of [["/best/slack-alternatives-small-teams","/software/slack"],["/best/clickup-vs-monday","/software/monday"],["/best/web-hosting","/software/vercel"],["/best/email-marketing-software","/software/activecampaign"],["/best/project-management-software","/software/airtable"],["/best/mailchimp-vs-brevo","/software/brevo"],["/best/appointment-scheduling-software","/software/calendly"],["/best/canva-vs-adobe-express","/software/canva"],["/best/devops-tools-small-teams","/software/docker"],["/best/help-desk-software","/software/helpscout"],["/best/live-chat-software","/software/intercom"],["/best/mailchimp-vs-brevo","/software/mailchimp"],["/best/n8n-vs-make-vs-zapier","/software/make"],["/best/business-email-hosting","/software/microsoft-365"],["/best/project-management-software","/software/miro"],["/best/email-marketing-software","/software/resend"],["/best/devops-tools-small-teams","/software/sentry"],["/best/devops-tools-small-teams","/software/supabase"],["/best/website-builders","/software/webflow"],["/best/n8n-vs-make-vs-zapier","/software/zapier"]]) {
+for (const [guide, profile] of [["/best/slack-alternatives-small-teams","/software/slack"],["/best/clickup-vs-monday","/software/monday"],["/best/web-hosting","/software/vercel"],["/best/email-marketing-software","/software/activecampaign"],["/best/project-management-software","/software/airtable"],["/best/mailchimp-vs-brevo","/software/brevo"],["/best/appointment-scheduling-software","/software/calendly"],["/best/canva-vs-adobe-express","/software/canva"],["/best/devops-tools-small-teams","/software/docker"],["/best/help-desk-software","/software/helpscout"],["/best/help-desk-software","/software/zendesk"],["/best/live-chat-software","/software/intercom"],["/best/mailchimp-vs-brevo","/software/mailchimp"],["/best/n8n-vs-make-vs-zapier","/software/make"],["/best/business-email-hosting","/software/microsoft-365"],["/best/project-management-software","/software/miro"],["/best/email-marketing-software","/software/resend"],["/best/devops-tools-small-teams","/software/sentry"],["/best/devops-tools-small-teams","/software/supabase"],["/best/website-builders","/software/webflow"],["/best/n8n-vs-make-vs-zapier","/software/zapier"]]) {
   const response = await fetch(base + guide);
   assert.equal(response.status, 200, guide);
   assert.ok((await response.text()).includes('href="' + profile + '"'), guide + " missing profile link");
@@ -38,6 +38,15 @@ for (const [route, markers] of [
   [optimized[5], ["Example cost for five paid seats", "Privacy, consent and data portability"]],
   [optimized[6], ["Which free CRM options explicitly say no card?", "HubSpot"]],
   ["/university/sri-lanka/degrees-after-al", ["Explore the six A/L streams", "Official sources"]],
+  ["/software/zendesk", ["Ticket status and lifecycle management", "Trial only", "Zendesk ticket lifecycle"]],
+  ["/best/help-desk-software", ["Add a handoff and reopened-ticket test"]],
+  ["/best/mailchimp-vs-mailerlite", ["Example: a newsletter with 150 subscribers"]],
+  ["/best/online-form-builder-pricing", ["Worked example: estimate monthly form capacity"]],
+  ["/best/inventory-management-software", ["A stock reconciliation test you can repeat"]],
+  ["/best/business-email-hosting", ["Business email migration: a practical acceptance test", "not automatically end-to-end encrypted"]],
+  ["/best/project-management-software", ["Test every tool with the same sample project", "/software/monday", "/software/asana", "/software/clickup"]],
+  ["/best/appointment-scheduling-software", ["A booking conflict and cancellation test"]],
+  ["/university/sri-lanka/guide", ["Your personal degree research checklist", "/university/sri-lanka/planner"]],
 ]) {
   const html = await (await fetch(base + route)).text();
   for (const marker of markers) assert.ok(html.includes(marker), route + " missing search-intent section: " + marker);

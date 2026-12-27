@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ComparisonArticle from "@/components/ComparisonArticle";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Best Appointment Scheduling Software for Small Business (2026)",
@@ -22,7 +23,7 @@ export default function Page() {
           freeOption:
             "Free plan is available and is typically limited to one event type and one connected calendar. Paid plans unlock more event types, team features, workflows and integrations.",
           tradeoff:
-            "Fastest, most frictionless setup for most people and a long integration list (Zoom, HubSpot, Stripe and many others). It is built primarily around meetings rather than full service-business bookings with deposits, packages and complex intake forms.",
+            "Evaluate the setup steps and required integrations on the plan you intend to use. It is built primarily around meetings rather than full service-business bookings with deposits, packages and complex intake forms.",
           url: "https://calendly.com/",
         },
         {
@@ -40,11 +41,11 @@ export default function Page() {
           freeOption:
             "Generous free tier that is genuinely usable for many solo users and small setups (confirm current limits on the official pricing page). Self-hosting is available for those who want full control.",
           tradeoff:
-            "Full code access and self-hosting are unique advantages in this category. It assumes more technical comfort than Calendly’s plug-and-play setup to get the most value out of it.",
+            "Review the current documentation for the hosted versus self-hosted feature differences and maintenance responsibilities. It assumes more technical comfort than Calendly’s plug-and-play setup to get the most value out of it.",
           url: "https://cal.com/",
         },
       ]}
-      bottomLine="Booking sales calls, demos or simple 1:1 meetings? Calendly is the default starting point for a reason. Running a service business that takes deposits, sells packages or needs detailed intake forms? Acuity Scheduling is built for that workflow. Technical team that wants open source or to self-host? Look at Cal.com. Always test one complete booking (including reschedule and cancel) before putting the link on your site."
+      bottomLine="Booking sales calls, demos or simple 1:1 meetings? Calendly is one option to evaluate. Running a service business that takes deposits, sells packages or needs detailed intake forms? Acuity Scheduling is built for that workflow. Technical team that wants open source or to self-host? Look at Cal.com. Always test one complete booking (including reschedule and cancel) before putting the link on your site."
     >
       <section className="bg-white">
         <div className="sp-container py-16 sm:py-20">
@@ -91,6 +92,19 @@ export default function Page() {
           <p className="mt-4 max-w-3xl text-base leading-7 text-[#6e6e73]">
             If your main need is letting people book a call or consultation, a meeting scheduler is usually enough and simpler. If clients pay at booking, choose packages, fill detailed intake forms, or book recurring sessions with specific staff, you are closer to a full appointment system and should evaluate tools built for that workflow.
           </p>
+          <section className="mt-10 max-w-3xl">
+            <h3 className="text-2xl font-semibold tracking-tight">A booking conflict and cancellation test</h3>
+            <p className="mt-4 leading-7 text-slate-700">Create a fictional 30-minute consultation with availability from 09:00 to 11:00 and a 15-minute buffer after each event. Place an existing busy calendar event from 10:00 to 10:30. With no overlapping appointments, the 09:00 slot should fit; a 09:30 appointment would have a buffer that overlaps the busy event. Confirm the tool handles the intended buffer rule, including when it applies.</p>
+            <ul className="mt-5 list-disc space-y-3 pl-6 text-sm leading-6 text-slate-700">
+              <li>Use two test browsers to request the same slot and check whether one booking is rejected before final confirmation.</li>
+              <li>Book from a second timezone and confirm the displayed local time corresponds to the same event.</li>
+              <li>Reschedule and verify that the first slot is released and the new calendar event replaces it.</li>
+              <li>Cancel the appointment and confirm reminders, availability and any customer-facing status update correctly.</li>
+              <li>Review what personal details are required and remove unnecessary intake questions.</li>
+            </ul>
+            <p className="mt-4 text-sm leading-6 text-slate-700">These are illustrative tests, not confirmed results for any named vendor. Check event-type behavior and calendar sync in your selected plan.</p>
+            <p className="mt-5 text-sm"><Link href="/best/appointment-scheduling-software-pricing" className="font-medium underline">Compare appointment scheduling plan structures</Link>.</p>
+          </section>
         </div>
       </section>
     </ComparisonArticle>

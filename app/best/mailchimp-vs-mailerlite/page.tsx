@@ -12,7 +12,7 @@ export default function Page() {
     <ComparisonArticle
       title="Mailchimp vs MailerLite"
       slug="mailchimp-vs-mailerlite"
-      intro="Both Mailchimp and MailerLite currently cap their free plans at 250 contacts/subscribers, but their send allowances differ: Mailchimp lists 500 sends per month (250 per day), while MailerLite's updated Free plan lists 2,500 monthly emails. MailerLite reduced its free subscriber cap from 500 to 250 on June 16, 2026. Verify whether an older account is on legacy terms. Official details checked October 17, 2026."
+      intro="Both Mailchimp and MailerLite currently cap their free plans at 250 contacts/subscribers, but their send allowances differ: Mailchimp lists 500 sends per month (250 per day), while MailerLite's updated Free plan lists 2,500 monthly emails. MailerLite reduced its free subscriber cap from 500 to 250 on June 16, 2026. Verify whether an older account is on legacy terms. Free contact and monthly sending limits rechecked December 28, 2026."
       pricingNote="Mailchimp counts subscribed, unsubscribed and non-subscribed contacts toward the Free contact cap; MailerLite's updated Free plan caps active subscribers at 250 and monthly email sends at 2,500. Compare automation, branding, user seats and cost at your expected list size; regional pricing and legacy accounts may differ."
       tools={[
         { name: "Mailchimp", bestFor: "Businesses that want a broad marketing ecosystem and need to compare it with an existing audience and tool stack.", freeOption: "Free: up to 250 contacts and 500 sends/month (250/day), with one seat and one audience.", tradeoff: "Unsubscribed and non-subscribed contacts count toward the free contact cap; model contact growth and paid tier costs carefully.", url: "https://mailchimp.com/" },
@@ -48,6 +48,15 @@ export default function Page() {
               </ul>
             </div>
           </div>
+          <section className="mt-10 rounded-2xl border border-[#d2d2d7] p-5 sm:p-8">
+            <h3 className="text-xl font-semibold">Example: a newsletter with 150 subscribers</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-700">Four issues in a month require 150 × 4 = 600 sends, before test or automated emails. If every issue reaches all 150 subscribers, the published Mailchimp free monthly allowance of 500 is too low. The published MailerLite allowance of 2,500 is sufficient in this simplified scenario, assuming the account also meets its subscriber and feature limits.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-semibold">Mailchimp · 500 sends</h4><p className="mt-2 text-sm text-slate-700">600 exceeds the monthly allowance by 100.</p></div>
+              <div className="rounded-xl bg-slate-50 p-4"><h4 className="font-semibold">MailerLite · 2,500 sends</h4><p className="mt-2 text-sm text-slate-700">600 leaves 1,900 before other eligible sends.</p></div>
+            </div>
+            <p className="mt-4 text-xs leading-6 text-slate-600">Illustrative arithmetic, not a vendor test. The contact definitions differ, and Mailchimp has a daily limit. Check actual account terms and send only to people who have agreed to receive your email.</p>
+          </section>
           <h2 className="mt-12 text-2xl font-bold tracking-tight text-[#1d1d1f]">Protect deliverability during a switch</h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#6e6e73]">
             Export only the contact data you are entitled to use, preserve consent and suppression
@@ -55,7 +64,7 @@ export default function Page() {
             engaged subscribers. Do not move an old list and immediately send to everyone; a new
             tool cannot fix poor list hygiene or a lack of permission to email.
           </p>
-          <p className="mt-5 text-sm leading-6 text-[#667085]">Official plan details checked October 17, 2026: <a className="underline" href="https://mailchimp.com/help/about-mailchimp-pricing-plans/">Mailchimp pricing and contact rules</a>, <a className="underline" href="https://mailchimp.com/pricing/marketing/">Mailchimp pricing</a> and <a className="underline" href="https://www.mailerlite.com/help/free-plan-update-faq">MailerLite Free plan changes</a>. Pricing and account eligibility may change; this is a desk-based comparison, not a deliverability test.</p>
+          <p className="mt-5 text-sm leading-6 text-[#667085]">Free contact and sending limits rechecked December 28, 2026; other plan details checked October 17, 2026: <a className="underline" href="https://mailchimp.com/help/about-mailchimp-pricing-plans/">Mailchimp pricing and contact rules</a>, <a className="underline" href="https://mailchimp.com/pricing/marketing/">Mailchimp pricing</a> and <a className="underline" href="https://www.mailerlite.com/help/free-plan-update-faq">MailerLite Free plan changes</a>. Pricing and account eligibility may change; this is a desk-based comparison, not a deliverability test.</p>
         </div>
       </section>
     </ComparisonArticle>

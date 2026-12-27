@@ -12,6 +12,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     {"href":"/software/intercom","title":"Intercom profile and plan details"},
   ],
   "help-desk-software": [
+    {href:"/software/zendesk",title:"Zendesk profile and plan details"},
     {"href":"/software/helpscout","title":"Help Scout profile and plan details"},
   ],
   "canva-vs-adobe-express": [

@@ -26,11 +26,12 @@ export default function Header() {
           <StackPickMark />
           <span>StackPick</span>
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:gap-7 md:flex" aria-label="Primary">
           <Link href="/software" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Software</Link>
           <Link href="/university" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">University</Link>
           <Link href="/categories" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Categories</Link>
           <Link href="/comparisons" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Comparisons</Link>
+          <Link href="/tools" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Tools</Link>
           <Link href="/guides" className="text-xs font-medium text-[#1d1d1f] transition-colors hover:text-[#001D39]">Guides</Link>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -48,6 +49,7 @@ export default function Header() {
               <Link href="/university" className="sp-mobile-nav-link">University admissions <span>Explore courses and requirements</span></Link>
               <Link href="/categories" className="sp-mobile-nav-link">Categories <span>Explore by need</span></Link>
               <Link href="/comparisons" className="sp-mobile-nav-link">Comparisons <span>Compare tools side by side</span></Link>
+              <Link href="/tools" className="sp-mobile-nav-link">Free tools <span>Calculators and software finder</span></Link>
               <Link href="/guides" className="sp-mobile-nav-link">Guides <span>Practical buying advice</span></Link>
               <Link href="/best#directory-search" className="sp-mobile-nav-link">Search software <span>Find a tool</span></Link>
               <Link href="/best" className="mt-1 flex min-h-11 items-center justify-center rounded-xl bg-[#001D39] px-4 text-sm font-semibold text-white">Browse all software</Link>

@@ -47,8 +47,14 @@ jobs:
           python3 scripts/test-ugc-scan-review.py
           python3 scripts/test-batch-ugc-review.py
           python3 scripts/test-cutoff-baseline.py
+          python3 scripts/test-search-console-compare.py
+          python3 scripts/test-search-demand-audit.py
       - name: Test student results finder
         run: node --experimental-strip-types scripts/test-student-finder.mjs
+      - name: Test interactive calculators and software finder
+        run: node --experimental-strip-types scripts/test-toolkit.mjs
+      - name: Test software profile catalogue
+        run: node --experimental-strip-types scripts/test-software-catalogue.mjs
       - name: Lint
         run: npm run lint
       - name: Production build
@@ -68,6 +74,7 @@ jobs:
           done
           node scripts/test-university-http.mjs
           node scripts/test-seo-http.mjs
+          node --experimental-strip-types scripts/test-toolkit-http.mjs
         env:
           NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech
 
