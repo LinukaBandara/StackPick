@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SoftwareChrome><Header /><BackNavigation /></SoftwareChrome>
-        <main id="main">{children}</main>
+        <main id="main" className="min-h-[calc(100svh-3.5rem)]">{children}</main>
         <SoftwareChrome><Footer /></SoftwareChrome>
         <AffiliateClickTracker />
         <CookieConsent />

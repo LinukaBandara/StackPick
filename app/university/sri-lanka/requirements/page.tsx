@@ -33,7 +33,7 @@ export default function SriLankaRequirementsPage() {
           SRI LANKA · OFFICIAL UNIVERSITY SOURCES
         </p>
         <h1 className="edu-display mt-4 max-w-[900px]">
-          Understand the subjects behind each science intake.
+          Sri Lanka university A/L subject requirements.
         </h1>
         <p className="mt-5 max-w-[760px] text-lg leading-8 text-[#6E6E73]">
           A growing set of subject-combination references published by Sri Lankan university faculties.
@@ -116,6 +116,7 @@ export default function SriLankaRequirementsPage() {
             and the university’s own current instructions.
           </p>
           <div className="mt-5 flex flex-wrap gap-5">
+            <Link href="/university/sri-lanka/degrees-after-al" className="text-sm font-semibold text-[#001D39] hover:underline">Explore all six A/L streams →</Link>
             <a
               href="https://www.ugc.ac.lk/downloads/admissions/paperAdvertisement/year2026/EnglishAd-2.pdf"
               target="_blank"

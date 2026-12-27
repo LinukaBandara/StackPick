@@ -26,6 +26,7 @@ const OFFICIAL = [
 ];
 
 const STEPS = [
+  { n:"00", title:"Explore degrees by A/L stream", body:"Understand the six A/L streams and how to check exact course prerequisites before choosing programmes.", href:"/university/sri-lanka/degrees-after-al", linkLabel:"Explore degrees after A/L", external:false },
   {
     n: "01",
     title: "Confirm minimum eligibility",

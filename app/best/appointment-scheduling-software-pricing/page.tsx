@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Appointment Scheduling Software Pricing (2026): Calendly, Acuity & Cal.com",
-  description: "Compare appointment scheduling software prices, free plans, staff calendars, booking payments and team scheduling for Calendly, Acuity and Cal.com.",
+  title: "Appointment Scheduling Software Pricing: Free Plans & Team Costs",
+  description: "Compare Calendly, Cal.com and Acuity pricing for solo appointments and teams: free plans, 1–10 host cost examples, staff calendars and annual billing.",
   alternates: { canonical: "/best/appointment-scheduling-software-pricing" },
 };
 
@@ -15,25 +15,44 @@ const plans = [
   { name: "Cal.com Teams", price: "$12/user/mo", billing: "Billed yearly", fit: "Teams needing round-robin, managed events, routing forms and booking analytics", limits: "Organization-level controls and SSO are on the higher Organizations plan.", url: "https://cal.com/pricing" },
   { name: "Acuity Starter", price: "$16/mo", billing: "Billed yearly; $20 monthly", fit: "Appointment businesses with one staff/location calendar and online payments", limits: "One calendar; no free plan after trial.", url: "https://www.acuityscheduling.com/pricing/" },
   { name: "Acuity Standard", price: "$27/mo", billing: "Billed yearly; $34 monthly", fit: "Small service businesses with multiple staff calendars, SMS reminders and packages", limits: "Up to six calendars; confirm text reminder availability in your region.", url: "https://www.acuityscheduling.com/pricing/" },
-  { name: "Acuity Premium", price: "$49/mo", billing: "Billed yearly; $61 monthly", fit: "Businesses managing many calendars, memberships and advanced booking needs", limits: "Up to 36 calendars; confirm which advanced features your workflow actually requires.", url: "https://www.acuityscheduling.com/pricing/" },
+  { name: "Acuity Premium", price: "$55/mo", billing: "Billed yearly; $69 monthly", fit: "Businesses managing many calendars, memberships and advanced booking needs", limits: "Up to 36 calendars; confirm which advanced features your workflow actually requires.", url: "https://www.acuityscheduling.com/pricing/" },
 ];
 
 export default function Page() {
   return (
     <main className="bg-white">
       <article className="sp-container py-14 sm:py-20">
-        <p className="sp-eyebrow">Software pricing · Updated October 19, 2026</p>
+        <p className="sp-eyebrow">Software pricing · Updated December 27, 2026</p>
         <h1 className="sp-display mt-4 max-w-4xl">Appointment scheduling software pricing: compare the cost of bookings</h1>
         <p className="sp-body-large mt-6 max-w-3xl">A solo consultant, a sales team and a salon with several staff calendars need different booking features. This comparison separates per-user meeting schedulers from appointment-business platforms that price by account and calendar capacity. Compare the real workflow you need—reminders, payments, team routing, staff calendars and branding—rather than choosing by the starting price alone.</p>
 
-        <section className="mt-10 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
+        <section className="mt-8 rounded-2xl border border-[#d2d2d7] bg-[#f5f5f7] p-5 sm:p-6">
+          <h2 className="text-lg font-semibold">How much does appointment scheduling software cost?</h2>
+          <p className="mt-3 text-sm leading-7 text-[#424245]">For a single host, Calendly and Cal.com publish free plans. For team scheduling, Calendly Teams is $16 per host/month and Cal.com Teams is $12 per user/month on their published annual-billing offers. Acuity starts at $16/month billed annually for one calendar and costs $27/month for up to six; it prices by account rather than each host. All figures are USD before tax.</p>
+        </section>
+        <section tabIndex={0} role="region" aria-label="Appointment scheduling comparison" className="mt-10 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
           <table className="w-full min-w-[850px] border-collapse text-left text-sm">
             <thead className="bg-[#f5f5f7]"><tr><th className="p-4">Plan</th><th className="p-4">Published price</th><th className="p-4">Best fit</th><th className="p-4">Limit to check</th></tr></thead>
             <tbody>{plans.map((p) => <tr key={p.name} className="border-t border-[#d2d2d7] align-top"><td className="p-4"><a className="font-semibold text-[#001D39] underline" href={p.url} target="_blank" rel="noreferrer">{p.name}</a><p className="mt-2 text-[#6e6e73]">{p.billing}</p></td><td className="p-4 whitespace-nowrap">{p.price}</td><td className="p-4">{p.fit}</td><td className="p-4">{p.limits}</td></tr>)}</tbody>
           </table>
         </section>
-        <p className="mt-4 text-sm leading-relaxed text-[#6e6e73]">Prices are published US prices on official vendor pages checked October 19, 2026. Calendly and Cal.com figures shown for paid tiers are annual-billing equivalents; Acuity shows both annual and monthly billing. Taxes, promotions and packaging may change the final checkout amount.</p>
+        <p className="mt-4 text-sm leading-relaxed text-[#6e6e73]">Prices are published US prices on official vendor pages checked December 27, 2026. Calendly and Cal.com figures shown for paid tiers are annual-billing equivalents; Acuity shows both annual and monthly billing. Taxes, promotions and packaging may change the final checkout amount.</p>
 
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold tracking-tight">Example monthly costs: 1, 5 and 10 scheduling hosts</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-[#424245]">These are arithmetic illustrations using annual-billing equivalents above, not quotes. Calendar-based plans assume each staff member needs one calendar. Plan features differ.</p>
+          <div tabIndex={0} role="region" aria-label="Appointment scheduling comparison — cost examples" className="mt-5 overflow-x-auto rounded-2xl border border-[#d2d2d7]">
+            <table className="w-full min-w-[610px] text-left text-sm"><caption className="sr-only">Annual-billing equivalent subscription costs in USD per month</caption><thead className="bg-[#f5f5f7]"><tr><th scope="col" className="p-4">Plan</th><th scope="col" className="p-4">1 host</th><th scope="col" className="p-4">5 hosts</th><th scope="col" className="p-4">10 hosts</th></tr></thead><tbody>
+              {[
+                ["Calendly Standard", "$10", "$50", "$100"],
+                ["Calendly Teams", "$16", "$80", "$160"],
+                ["Cal.com Teams", "$12", "$60", "$120"],
+                ["Acuity account tier", "$16 Starter", "$27 Standard", "$55 Premium"],
+              ].map(([name, one, five, ten]) => <tr key={name} className="border-t border-[#d2d2d7]"><th scope="row" className="p-4 font-medium">{name}</th><td className="p-4">{one}</td><td className="p-4">{five}</td><td className="p-4">{ten}</td></tr>)}
+            </tbody></table>
+          </div>
+          <p className="mt-3 text-xs leading-6 text-[#6e6e73]">Calendly Standard does not include team round-robin. A one-host team plan is a mathematical example, not a recommendation or confirmation of account eligibility. Multiply the monthly equivalent by 12 to estimate an annual commitment; check actual billing and add-ons.</p>
+        </section>
         <section className="mt-12 max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight">Which pricing model fits your business?</h2>
           <div className="mt-5 space-y-5 text-[#424245]">
@@ -74,13 +93,14 @@ export default function Page() {
         <section className="mt-12 rounded-2xl bg-[#f5f5f7] p-6 sm:p-8">
           <h2 className="text-xl font-semibold">Related StackPick guides</h2>
           <ul className="mt-4 space-y-2 text-[#001D39]">
+            <li><Link className="underline" href="/software/calendly">Calendly profile and free-plan limits</Link></li>
             <li><Link className="underline" href="/best/appointment-scheduling-software">Best appointment scheduling software</Link></li>
             <li><Link className="underline" href="/best/project-management-software">Project management software for small teams</Link></li>
             <li><Link className="underline" href="/best/crm-software-pricing">CRM software pricing</Link></li>
             <li><Link className="underline" href="/best/invoicing-software">Invoicing software for small businesses</Link></li>
           </ul>
         </section>
-        <p className="mt-8 text-xs leading-relaxed text-[#6e6e73]">Editorial comparison of US pricing checked October 19, 2026. Product packaging and prices can change; verify the exact plan, billing term and final price on each official pricing page before purchasing.</p>
+        <p className="mt-8 text-xs leading-relaxed text-[#6e6e73]">Editorial comparison of US pricing checked December 27, 2026. Product packaging and prices can change; verify the exact plan, billing term and final price on each official pricing page before purchasing.</p>
       </article>
     </main>
   );

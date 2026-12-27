@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: software.tagline,
       url: `/software/${software.slug}`,
       type: "article",
-      images: [{ url: software.productImage.src, alt: software.productImage.alt }],
+      ...(software.productImage ? { images: [{ url: software.productImage.src, alt: software.productImage.alt }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: `${software.name}: Pricing, Fit & Trade-offs`,
       description: software.tagline,
-      images: [{ url: software.productImage.src, alt: software.productImage.alt }],
+      ...(software.productImage ? { images: [{ url: software.productImage.src, alt: software.productImage.alt }] } : {}),
     },
   };
 }
@@ -62,6 +62,7 @@ export default async function SoftwareProfilePage({ params }: PageProps) {
 
       <section className="sp-container grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
+          {software.productImage && (
           <section>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -83,6 +84,7 @@ export default async function SoftwareProfilePage({ params }: PageProps) {
               Product imagery is credited to the vendor or linked source. Screenshots may be older or vary by plan and region. StackPick is an independent guide, not the software provider.
             </p>
           </section>
+          )}
 
           <section className="mt-14">
             <p className="sp-eyebrow">At a glance</p>
@@ -146,7 +148,7 @@ export default async function SoftwareProfilePage({ params }: PageProps) {
                     <h3 className="font-semibold text-[#1d1d1f]">{item.name}</h3>
                     <p className="mt-2 text-sm leading-6 text-[#6e6e73]">{item.reason}</p>
                   </div>
-                  <Link href={item.href} className="mt-3 inline-flex shrink-0 text-sm font-semibold text-[#001D39] hover:underline sm:mt-0">View profile →</Link>
+                  <Link href={item.href} className="mt-3 inline-flex shrink-0 text-sm font-semibold text-[#001D39] hover:underline sm:mt-0">{item.href.startsWith('/software/') ? 'View profile' : 'Explore comparison'} →</Link>
                 </div>
               ))}
             </div>
@@ -173,6 +175,7 @@ export default async function SoftwareProfilePage({ params }: PageProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-[#6e6e73]">Official sources</p>
             <a href={software.officialUrl} target="_blank" rel="noreferrer" className="mt-3 block break-words text-sm text-[#001D39] underline underline-offset-4">Product website</a>
             <a href={software.pricingUrl} target="_blank" rel="noreferrer" className="mt-3 block break-words text-sm text-[#001D39] underline underline-offset-4">Pricing & plan details</a>
+            {software.sources?.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="mt-3 block break-words text-sm text-[#001D39] underline underline-offset-4">{source.title}</a>)}
           </div>
         </aside>
       </section>

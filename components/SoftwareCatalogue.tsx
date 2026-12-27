@@ -81,12 +81,12 @@ export default function SoftwareCatalogue({ software }: Props) {
               key={item.slug}
               className="flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#d2d2d7] bg-white transition-all hover:-translate-y-0.5 hover:border-[#001D39]/35 hover:shadow-[0_16px_40px_rgba(0,29,57,0.08)]"
             >
-              <ProductScreenshot
+              {item.productImage && <ProductScreenshot
                 src={item.productImage.src}
                 alt={item.productImage.alt}
                 fallbackHref={item.officialUrl}
                 className="border-b border-black/[0.06]"
-              />
+              />}
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                   <SoftwareLogo name={item.name} url={item.officialUrl} />

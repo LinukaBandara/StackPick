@@ -67,6 +67,7 @@ jobs:
             sleep 1
           done
           node scripts/test-university-http.mjs
+          node scripts/test-seo-http.mjs
         env:
           NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech
 
