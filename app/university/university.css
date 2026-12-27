@@ -391,3 +391,7 @@
 .sp-edu .edu-history-progress::-webkit-progress-bar {background:#d9d0ed;border-radius:999px}
 .sp-edu .edu-history-progress::-webkit-progress-value {background:#5942b7;border-radius:999px}
 .sp-edu .edu-history-progress::-moz-progress-bar {background:#5942b7;border-radius:999px}
+@media(min-width:640px){
+ .sp-edu .edu-finder-results-grid>.edu-result-list-card:has(>details[open]) {grid-column:1/-1}
+ .sp-edu .edu-finder-results-grid>.edu-result-list-card:has(>details[open]) .edu-cutoff-field {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
