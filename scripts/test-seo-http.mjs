@@ -38,6 +38,11 @@ for (const [route, markers] of [
   [optimized[5], ["Example cost for five paid seats", "Privacy, consent and data portability"]],
   [optimized[6], ["Which free CRM options explicitly say no card?", "HubSpot"]],
   ["/university/sri-lanka/degrees-after-al", ["Explore the six A/L streams", "Official sources"]],
+  ["/best/inventory-management-software", ["A stock reconciliation test you can repeat"]],
+  ["/best/business-email-hosting", ["Business email migration: a practical acceptance test", "not automatically end-to-end encrypted"]],
+  ["/best/project-management-software", ["Test every tool with the same sample project", "/software/monday", "/software/asana", "/software/clickup"]],
+  ["/best/appointment-scheduling-software", ["A booking conflict and cancellation test"]],
+  ["/university/sri-lanka/guide", ["Your personal degree research checklist", "/university/sri-lanka/planner"]],
 ]) {
   const html = await (await fetch(base + route)).text();
   for (const marker of markers) assert.ok(html.includes(marker), route + " missing search-intent section: " + marker);

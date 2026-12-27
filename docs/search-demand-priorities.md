@@ -61,3 +61,17 @@ Synthetic unit coverage and real-export local execution required. Track before
 and after on equivalent time windows once the pending feature PRs are approved
 and released. No new canonical routes, tracking, paid infrastructure,
 ad changes or production release in this batch. No ranking guarantees.
+
+### Batch 2 — original practical evaluations
+
+Expanded existing business email hosting (2,437 impressions), project
+management (1,622), and appointment scheduling (1,525) guides with fictional
+acceptance-test scenarios and relevant existing resources. Corrected the
+scope of Proton encryption and regional availability of Zoho Mail's free plan
+using the linked official documentation on 28 December 2026. Replaced three
+external links with existing internal product profiles on the project management
+guide and removed unsupported product superlatives. Added a Sri Lankan student
+research checklist that links to the planner and templates without inventing
+admission rules or probabilities. No search-demand claim for the University
+guide, no new routes, and no fabricated hands-on vendor tests. Added HTTP
+regression markers for content and internal links.
