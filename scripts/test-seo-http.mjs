@@ -3,7 +3,8 @@ const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const canonicalOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.stackpick.tech").replace(/\/$/, "");
 const recovered = ["/software/slack","/software/monday","/software/vercel","/software/activecampaign","/software/airtable","/software/brevo","/software/calendly","/software/canva","/software/docker","/software/helpscout","/software/intercom","/software/mailchimp","/software/make","/software/microsoft-365","/software/miro","/software/resend","/software/sentry","/software/supabase","/software/webflow","/software/zapier"];
 const canonicalRepairs = ["/comparisons", "/best/cloud-storage", "/best/track-business-expenses-without-spreadsheets", "/best/free-project-management-software"];
-const pages = [...recovered, ...canonicalRepairs, "/university/sri-lanka/cutoff-guide"];
+const optimized = ["/best/password-managers", "/best/appointment-scheduling-software-pricing", "/best/github-tools-for-developers"];
+const pages = [...recovered, ...canonicalRepairs, ...optimized, "/university/sri-lanka/cutoff-guide"];
 const sitemap = await fetch(base + "/sitemap.xml");
 assert.equal(sitemap.status, 200);
 const xml = await sitemap.text();
@@ -27,6 +28,14 @@ for (const [guide, profile] of [["/best/slack-alternatives-small-teams","/softwa
   const response = await fetch(base + guide);
   assert.equal(response.status, 200, guide);
   assert.ok((await response.text()).includes('href="' + profile + '"'), guide + " missing profile link");
+}
+for (const [route, markers] of [
+  [optimized[0], ["Personal, family and business vaults", "Official family plans", "Quick answer"]],
+  [optimized[1], ["Example monthly costs", "$55/mo", "/software/calendly"]],
+  [optimized[2], ["GitHub Free vs paid plans", "GitHub Actions", "Quick answer"]],
+]) {
+  const html = await (await fetch(base + route)).text();
+  for (const marker of markers) assert.ok(html.includes(marker), route + " missing search-intent section: " + marker);
 }
 const unknown = await fetch(base + "/software/seo-regression-nonexistent-slug", { redirect: "manual" });
 assert.equal(unknown.status, 404, "unknown software must remain a real 404");

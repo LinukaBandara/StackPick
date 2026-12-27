@@ -49,7 +49,7 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 | 2A | Rebuild Slack, monday.com and Vercel at original URLs with official source references, stable canonical, catalogue and sitemap links | Implemented on feature branch |
 | 2B | Recover 17 more missing profiles, each with individually verified vendor claims and useful original content | Implemented on feature branch |
 | 3 | HTTP regression CI, full crawl of canonical sitemap, remove obsolete links, validate noindex exclusions | 20 recovered routes covered by HTTP tests; full crawl pending |
-| 4 | Improve password managers, appointment scheduling pricing, GitHub tools, e-signature, expense pricing, AI meeting pricing, free CRM; measure query-page pairs before title changes | Pending |
+| 4 | Improve password managers, appointment scheduling pricing, GitHub tools, e-signature, expense pricing, AI meeting pricing, free CRM; measure query-page pairs before title changes | First 3 of 7 implemented; page-filtered query data still needed |
 | 5 | University admissions/cutoff guide, finder and stream/course discovery; verified UGC sources and admission caveats only; preserve private data gates | Cutoff guide prepared; remaining work pending |
 | 6 | Original how-to content and contextual links; consolidate genuine duplicates | Pending |
 | 7 | Mobile/desktop accessibility, responsive layout, lab and field performance | Pending |
@@ -67,3 +67,10 @@ Weekly: impressions, clicks, CTR, average position by target query and country, 
 - All 20 formerly missing profile slugs now have original text-first software profiles on `feature/seo-growth`. Each of the 17 new entries references official vendor plan documentation, includes distinct guidance and has canonical catalogue/sitemap coverage and at least one contextual comparison backlink.
 - Verified vendor information is documentary, not hands-on evaluation. Limits and plan terms may change. No invented product screenshots or testimonials. Do not claim Google recovery before publication and recrawl.
 - The HTTP regression suite now covers all 20 recovered routes, their catalogue and sitemap entries, relevant comparison backlinks, the four canonical repairs, the cutoff guide and a genuine 404 control.
+
+### Phase 4A — high-potential software search content
+- Prioritized existing URL performance (8 Oct–25 Dec): password managers 417 impressions, position 12.76; appointment scheduling pricing 328, position 14.66; GitHub tools 200, position 20. Query exports independently include relevant family-password-manager queries, appointment scheduling pricing and GitHub plans/tools, but cannot prove query-to-page relationships without filtered exports.
+- Password managers: distinguish personal, household and business vaults, add official family plan references, remove unsupported qualitative ranking and unverified business prices, add direct answer.
+- Appointment pricing: recheck Calendly, Cal.com and Acuity official pricing; correct Acuity Premium from $49/$61 to $55/$69 (annual equivalent/monthly) and add transparent 1/5/10-host cost examples; contextual Calendly profile link.
+- GitHub tools: distinguish GitHub-specific CLI, Actions and Dependabot from hosting alternatives; official plan, billing and dependency documentation, direct answer, feature and usage caveats.
+- Preserve URLs and canonical tags; accurate last-modified dates; regression checks for 3 optimized routes and visible content. No fabricated benchmarks or guaranteed ranking. Remaining: e-signature, expense pricing, AI meeting pricing and free CRM. Compare page-filtered query/country/device exports after approved production release.

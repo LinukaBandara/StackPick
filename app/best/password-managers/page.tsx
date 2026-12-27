@@ -2,25 +2,26 @@ import type { Metadata } from "next";
 import ComparisonArticle from "@/components/ComparisonArticle";
 
 export const metadata: Metadata = {
-  title: "Best Password Managers for Freelancers & Small Business (2026)",
+  title: "Best Password Managers for Freelancers, Families & Small Teams",
   description:
-    "Compare Bitwarden, 1Password, NordPass and Keeper for freelancers and small teams. Clear free-plan limits, business seat costs, sharing controls and recovery options.",
+    "Compare Bitwarden, 1Password, NordPass and Keeper for personal, family and freelance accounts. Free options, family sharing, team costs and recovery.",
   alternates: { canonical: "/best/password-managers" },
 };
 
 export default function Page() {
   return (
     <ComparisonArticle
-      title="Best Password Managers for Freelancers and Small Business"
+      title="Best Password Managers for Freelancers, Families and Small Teams"
       slug="password-managers"
       intro="A solo freelancer mainly needs secure storage of unique passwords across client accounts and tools. A small team also needs controlled sharing, simple onboarding and offboarding, recovery options, and a clear view of who can access what. This comparison separates individual free plans from paid business plans so a low personal price is not mistaken for a team-ready solution."
-      pricingNote="Plan details were checked against official provider pages in late October 2026. Free individual plans are not the same as business plans. Shared vaults, admin policies, access reports and employee management usually require paid seats. Before rollout, confirm current seat minimums, trial length, recovery options, export format and whether pricing requires annual billing."
+      quickAnswer="For one freelancer, Bitwarden has a permanent free option. For separate personal and household accounts, compare Bitwarden Families, 1Password Families, NordPass Family and Keeper Family. For client or employee credentials, compare business vault permissions and offboarding instead of sharing one personal account."
+      pricingNote="Selected plan details were rechecked against official provider pages on December 27, 2026. Free individual plans are not the same as business plans. Shared vaults, admin policies, access reports and employee management usually require paid seats. Before rollout, confirm current seat minimums, trial length, recovery options, export format and whether pricing requires annual billing."
       tools={[
         {
           name: "Bitwarden",
           bestFor: "Freelancers and budget-conscious or technical teams who want a strong free plan or open-source option",
           freeOption:
-            "Bitwarden offers a permanent free plan for individuals with unlimited passwords and unlimited devices. Free sharing is limited to one other user (two users total) and a small number of collections. Premium is approximately $19.80 per year and adds a built-in authenticator, file attachments, emergency access and security reports. Teams and Enterprise plans are available for organizations.",
+            "Bitwarden offers a permanent free plan for individuals with unlimited passwords and unlimited devices. Free sharing is limited to one other user (two users total) and a small number of collections. Premium is approximately $19.80 per year and adds a built-in authenticator, file attachments, emergency access and security reports. The published Families plan covers up to six people at $47.88 per year, and Teams is listed at $4 per user/month with annual billing.",
           tradeoff:
             "The free plan is genuinely useful for solo freelancers. The interface and admin tools are more utilitarian than 1Password, which can matter when less technical people need to use the product daily.",
           url: "https://bitwarden.com/",
@@ -31,30 +32,40 @@ export default function Page() {
           freeOption:
             "1Password has no permanent free plan. It offers a 14-day free trial. Business plans start with a Teams Starter Pack (flat rate for up to 10 members) and a per-user Business plan. Individual and Families plans are available separately for personal use.",
           tradeoff:
-            "It is generally the most polished experience and reduces friction for mixed teams. The trade-off is higher per-seat cost than Bitwarden or NordPass for comparable team features.",
+            "Compare the onboarding experience with your actual team; flat-rate Starter Pack and per-user Business pricing make team size important.",
           url: "https://1password.com/business",
         },
         {
           name: "NordPass Business",
           bestFor: "Small teams that want a simple, fast rollout with lower seat cost",
           freeOption:
-            "NordPass has a free individual plan limited to one active device at a time. Business plans start at roughly $3.59–$3.99 per user per month (billed annually, minimum seats apply) and include an admin panel, sharing and company-wide settings. A short business trial is usually available.",
+            "NordPass has a free individual plan limited to one active device at a time. The personal comparison lists a free single-user plan and a Family plan for six accounts. Business pricing varies by subscription and promotion; verify current seat requirements.",
           tradeoff:
-            "It is quick to deploy and competitively priced for small teams. The feature set is shallower than 1Password or Keeper once needs become more complex (advanced policies, deeper integrations, or heavy compliance).",
+            "Compare how device access, sharing and policy controls meet the actual team workflow. Do not assume personal-plan features carry over to business plans.",
           url: "https://nordpass.com/business/",
         },
         {
           name: "Keeper Business",
           bestFor: "Teams that need stronger governance, audit controls or compliance features",
           freeOption:
-            "Keeper does not offer a permanent free business plan. Business Starter and Business plans are available (typically starting around $2–$4 per user per month when billed annually, with seat minimums). Enterprise features such as advanced SSO and provisioning are quote-based. Many business users receive a free Family plan for personal use.",
+            "Keeper's personal comparison lists a free option limited to one mobile device and ten password or passkey records, and a Family plan with five private vaults. Business plans are separate; confirm current prices and required seats.",
           tradeoff:
             "It provides granular policy and audit capabilities useful for regulated or more formal environments. Those controls can be unnecessary overhead for a very small team without compliance requirements.",
           url: "https://www.keepersecurity.com/business.html",
         },
       ]}
-      bottomLine="Solo freelancer: start with Bitwarden’s free plan and upgrade only if you need the built-in authenticator, emergency access or more sharing. Small team that values polish and easy adoption: test 1Password. Small team focused on lower seat cost and simplicity: compare NordPass Business. Team that can name specific governance or compliance needs: evaluate Keeper. Always test account recovery and offboarding before moving real credentials. Do not buy a business plan just because the feature list is longer."
+      bottomLine="Solo freelancer: start with Bitwarden’s free plan and upgrade only if you need the built-in authenticator, emergency access or more sharing. For households, choose a plan with separate vaults and explicit sharing. For small teams, compare 1Password, NordPass and Keeper against the actual seat count and required controls. Team that can name specific governance or compliance needs: evaluate Keeper. Always test account recovery and offboarding before moving real credentials. Do not buy a business plan just because the feature list is longer."
     >
+      <section className="rounded-3xl border border-[#d2d2d7] bg-white p-6 sm:p-9">
+        <h2 className="sp-title mt-3">Personal, family and business vaults: what changes?</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl bg-[#f5f5f7] p-5"><h3 className="font-semibold">Bitwarden Families</h3><p className="mt-2 text-sm leading-6">Six accounts; published annual price $47.88 before tax. Useful when household members keep individual logins and share selected items.</p><a className="mt-3 inline-block text-sm underline" href="https://bitwarden.com/pricing/" target="_blank" rel="noreferrer">Official pricing</a></div>
+          <div className="rounded-2xl bg-[#f5f5f7] p-5"><h3 className="font-semibold">1Password Families</h3><p className="mt-2 text-sm leading-6">Five included users and shared vault capabilities. Compare standard annual pricing rather than temporary introductory offers.</p><a className="mt-3 inline-block text-sm underline" href="https://1password.com/personal-family-security" target="_blank" rel="noreferrer">Official family plans</a></div>
+          <div className="rounded-2xl bg-[#f5f5f7] p-5"><h3 className="font-semibold">NordPass Family</h3><p className="mt-2 text-sm leading-6">Six accounts on the family plan. Check device access and renewal terms against the personal Free tier.</p><a className="mt-3 inline-block text-sm underline" href="https://nordpass.com/plans/" target="_blank" rel="noreferrer">Official plan comparison</a></div>
+          <div className="rounded-2xl bg-[#f5f5f7] p-5"><h3 className="font-semibold">Keeper Family</h3><p className="mt-2 text-sm leading-6">Five private vaults. Its limited personal Free tier is not equivalent to a family or business subscription.</p><a className="mt-3 inline-block text-sm underline" href="https://www.keepersecurity.com/personal.html" target="_blank" rel="noreferrer">Official personal plans</a></div>
+        </div>
+        <p className="mt-5 text-sm leading-6 text-[#6e6e73]">Keep household credentials and client work separate. Share only the items the recipient needs, use unique passwords, and confirm supported account-recovery methods before migrating. No product is a universal security guarantee. This is a documentary plan comparison, not a hands-on security audit.</p>
+      </section>
       <section className="bg-white">
         <div className="sp-container py-16 sm:py-20">
           <p className="sp-eyebrow">Practical evaluation</p>

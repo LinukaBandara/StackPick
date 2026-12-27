@@ -306,6 +306,7 @@ export interface ComparisonArticleProps {
   slug: string;
   intro: string;
   pricingNote?: string;
+  quickAnswer?: string;
   tools: ComparisonTool[];
   bottomLine: string;
   children?: ReactNode;
@@ -316,6 +317,7 @@ export default function ComparisonArticle({
   slug,
   intro,
   pricingNote,
+  quickAnswer,
   tools,
   bottomLine,
   children,
@@ -380,6 +382,7 @@ export default function ComparisonArticle({
           <p className="sp-eyebrow mt-8 uppercase tracking-wider text-xs">Software comparison</p>
           <h1 className="sp-title mt-3 max-w-4xl text-[#1d1d1f]">{title}</h1>
           <p className="mt-5 max-w-3xl text-base sm:text-lg leading-relaxed text-[#6e6e73]">{intro}</p>
+          {quickAnswer && <div className="mt-6 max-w-3xl rounded-2xl border border-[#d2d2d7] bg-[#f5f5f7] p-5 sm:p-6"><h2 className="text-base font-semibold text-[#1d1d1f]">Quick answer</h2><p className="mt-2 text-sm leading-7 text-[#424245]">{quickAnswer}</p></div>}
           <p className="mt-5 text-xs text-[#86868b]">Independent research · Verify current pricing with each provider</p>
         </div>
       </header>

@@ -143,6 +143,9 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/best/github-tools-for-developers": "2026-12-27",
+  "/best/appointment-scheduling-software-pricing": "2026-12-27",
+  "/best/password-managers": "2026-12-27",
   "/software/activecampaign": "2026-12-27",
   "/software/airtable": "2026-12-27",
   "/software/brevo": "2026-12-27",
