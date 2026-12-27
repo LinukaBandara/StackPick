@@ -3,7 +3,7 @@ const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const routes = [
   "/", "/best", "/software", "/categories", "/comparisons", "/guides",
   "/best/invoicing-software", "/university", "/university/methodology",
-  "/university/sri-lanka", "/university/sri-lanka/courses", "/university/sri-lanka/find",
+  "/university/sri-lanka", "/university/sri-lanka/courses", "/university/sri-lanka/find", "/university/sri-lanka/cutoff-guide",
   "/university/sri-lanka/universities", "/university/sri-lanka/compare",
   "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
   "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
@@ -64,6 +64,11 @@ if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
 assert.ok(sitemap.includes("/university/methodology"));
 assert.ok(sitemap.includes("/university/sri-lanka/find"));
+assert.ok(sitemap.includes("/university/sri-lanka/cutoff-guide"));
+const guideHtml=await (await fetch(base+"/university/sri-lanka/cutoff-guide")).text();
+assert.match(guideHtml,/UGC cutoff PDF/);
+assert.doesNotMatch(guideHtml,/districtCutoffs/);
+assert.doesNotMatch(guideHtml,/name="robots" content="noindex/);
 assert.ok(sitemap.includes("/best/invoicing-software"));
 assert.ok(!sitemap.includes("/university/sri-lanka/shortlist"));
 assert.ok(!sitemap.includes("/university/sri-lanka/z-score"));
