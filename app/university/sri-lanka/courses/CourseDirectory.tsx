@@ -88,7 +88,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Course title, institution, or directory id"
-          className="mt-3 w-full rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-base text-[#1D1D1F] outline-none ring-[#001D39] placeholder:text-[#86868B] focus:ring-2"
+          className="mt-3 w-full rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-base text-[#1D1D1F] outline-none ring-[#001D39] placeholder:edu-muted focus:ring-2"
           autoComplete="off"
         />
         <div className="mt-4 flex flex-wrap gap-3 sm:items-center">
@@ -148,7 +148,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
 
       <ul className="mt-6 space-y-3">
         {pageRows.map((course) => (
-          <li key={course.id} className="rounded-[20px] border border-[#D2D2D7] bg-white p-4 sm:p-5">
+          <li key={course.id} className="edu-card">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h2 className="text-lg font-semibold tracking-[-0.03em] text-[#1D1D1F]">
@@ -159,7 +159,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
               <div className="flex flex-wrap gap-2">
                 {course.aptitudeTest ? (
                   <span
-                    className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]"
+                    className="rounded-full bg-[#ece6fa] px-3 py-1.5 text-xs font-semibold text-[#443080]"
                     title="This programme may require an aptitude or practical test in addition to A/L results. Confirm on the official UGC or university notice."
                   >
                     May need aptitude test
@@ -167,21 +167,21 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
                 ) : null}
                 {course.allIslandMerit ? (
                   <span
-                    className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]"
+                    className="rounded-full bg-[#ece6fa] px-3 py-1.5 text-xs font-semibold text-[#443080]"
                     title="Listed with an all-island merit pathway in the source table. Confirm selection rules in the official handbook."
                   >
                     All-island merit flag
                   </span>
                 ) : null}
                 <span
-                  className="rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[11px] font-semibold text-[#6E6E73]"
+                  className="rounded-full bg-[#ece6fa] px-3 py-1.5 text-xs font-semibold text-[#443080]"
                   title="Directory entry from UGC table names only. Uni-Code mapping and course rules are not verified here."
                 >
                   {evidence[course.id] ? (evidence[course.id].review==="verified"?"Sourced fields reviewed":"Partial sourced fields") : "Name listing only"}
                 </span>
               </div>
             </div>
-            <p className="mt-3 text-xs leading-5 text-[#86868B]">
+            <p className="mt-3 text-xs leading-5 edu-muted">
               Cycle {course.admissionAcademicYear} (A/L {course.examinationYear}). No district cut-off
               or course-specific eligibility decision is shown here.
             </p>
@@ -190,13 +190,13 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
               <SaveCourse id={course.id}/>
               <Link
                 href={`/university/sri-lanka/courses/${course.id}`}
-                className="inline-flex rounded-full bg-[#001D39] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00305a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
+                className="edu-primary"
               >
                 View course details
               </Link>
               <Link
                 href={`/university/sri-lanka?course=${encodeURIComponent(course.id)}#minimum-check`}
-                className="inline-flex rounded-full border border-[#D2D2D7] px-4 py-2 text-xs font-semibold text-[#001D39] hover:bg-[#F5F5F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#001D39]"
+                className="edu-secondary"
               >
                 Check basic minimums
               </Link>

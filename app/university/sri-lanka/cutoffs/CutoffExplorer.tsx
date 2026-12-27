@@ -22,7 +22,7 @@ export default function CutoffExplorer({districts}:{districts:string[]}){
   finally{setPending(false);}
  }
  return <section className="mt-8" aria-label="University cutoff match">
-  <form className="edu-card" onSubmit={e=>{e.preventDefault();void submit();}}>
+  <form className="edu-card edu-match-form" onSubmit={e=>{e.preventDefault();void submit();}}>
    <h2 className="edu-heading">Find your options</h2>
    <p className="edu-muted mt-2">Enter your official Z-score to compare against published cutoffs. Check your A/L grades below.</p>
    <fieldset disabled={pending} className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -35,15 +35,15 @@ export default function CutoffExplorer({districts}:{districts:string[]}){
    {error&&<p role="alert" className="mt-4">{error}</p>}
   </form>
   <div aria-live="polite" aria-busy={pending} className="mt-6">
-   {result&&<><div className="edu-panel"><h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold scroll-mt-24">Your 2025/2026 cutoff match rate</h2>
-    <p className="mt-4 text-5xl font-semibold tabular-nums">{result.percentage===null?"Not available":result.percentage+"%"}</p>
-    {result.percentage!==null&&<progress aria-label="Published cutoff match rate" className="mt-4 w-full accent-[#b5e9d8]" value={result.percentage} max={100}/>}
+   {result&&<><div className="edu-result-card"><h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold scroll-mt-24">Your 2025/2026 cutoff match rate</h2>
+    <p className="edu-result-stat mt-4 tabular-nums">{result.percentage===null?"Not available":result.percentage+"%"}</p>
+    {result.percentage!==null&&<progress aria-label="Published cutoff match rate" className="mt-5 h-3 w-full accent-[#b5e9d8]" value={result.percentage} max={100}/>}
     <p className="mt-4 text-[#d0e4de]">{result.matched} of {result.numeric} numerical course–institution cutoffs met in {district}{interest?" for this search":""}.</p>
     <p className="mt-2 text-sm text-[#d0e4de]">{result.numeric-result.matched} below the published cutoff · {result.nqc} NQC · {result.missing} missing. NQC and missing entries are excluded from the percentage.</p>
     <p className="mt-4 font-semibold">Not your probability of admission. Subject, grade, merit and aptitude conditions still apply.</p>
    </div>
    <div className="mt-6"><h2 className="edu-heading">Matching records to explore</h2><p className="edu-muted mt-2 text-sm">Alphabetical examples, not recommendations or verified eligibility. {result.matched>12?"Showing 12 examples; narrow your search for more.":""}</p>
-    {result.examples.length?<ul className="mt-4 grid gap-3 sm:grid-cols-2">{result.examples.map(c=><li className="edu-card" key={c.course+"\u0000"+c.university}><h3 className="text-lg font-semibold">{c.id?<Link className="underline" href={"/university/sri-lanka/courses/"+c.id}>{c.course}</Link>:c.course}</h3><p className="edu-muted mt-1">{c.university}</p><p className="mt-3 text-sm font-semibold">Published cutoff met</p><p className="edu-muted mt-2 text-xs">{c.allIslandMerit?"All-island merit flag · ":""}{c.aptitudeTest?"Aptitude/practical flag · ":""}Check official conditions.</p>{c.id&&<div className="mt-4"><SaveCourse id={c.id}/></div>}</li>)}</ul>:<p className="edu-card mt-4">No matching numeric records. Try another interest or check your score.</p>}
+    {result.examples.length?<ul className="mt-4 grid gap-3 sm:grid-cols-2">{result.examples.map(c=><li className="edu-card edu-result-list-card" key={c.course+"\u0000"+c.university}><h3 className="text-lg font-semibold">{c.id?<Link className="underline" href={"/university/sri-lanka/courses/"+c.id}>{c.course}</Link>:c.course}</h3><p className="edu-muted mt-1">{c.university}</p><p className="edu-result-badge mt-3">✓ Published cutoff met</p><p className="edu-muted mt-2 text-xs">{c.allIslandMerit?"All-island merit flag · ":""}{c.aptitudeTest?"Aptitude/practical flag · ":""}Check official conditions.</p>{c.id&&<div className="mt-4"><SaveCourse id={c.id}/></div>}</li>)}</ul>:<p className="edu-card mt-4">No matching numeric records. Try another interest or check your score.</p>}
    </div></>}
   </div>
   <LocalGradeCheck/>

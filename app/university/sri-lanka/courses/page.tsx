@@ -27,9 +27,9 @@ export default function SriLankaCoursesPage() {
   const evidence = Object.fromEntries(verifiedProgrammeFields.map(p=>[p.courseIdentityId,{review:p.review,duration:p.duration,qualification:p.qualificationAwarded,faculty:p.faculty,url:p.officialCoursePage}]));
 
   return (
-    <div className="min-h-screen bg-white text-[#1D1D1F]">
-      <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16">
-        <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[#6E6E73]">
+    <div className="min-h-screen">
+      <div className="edu-wrap edu-section">
+        <nav aria-label="Breadcrumb" className="mb-6 edu-muted text-sm">
           <Link href="/university" className="hover:text-[#001D39]">
             University
           </Link>
@@ -41,35 +41,35 @@ export default function SriLankaCoursesPage() {
           <span>Courses</span>
         </nav>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6E6E73]">
+        <p className="edu-eyebrow">
           SRI LANKA · COURSE IDENTITY DIRECTORY · {stats.admissionAcademicYear}
         </p>
-        <h1 className="mt-4 max-w-[850px] text-4xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-6xl">
-          Find a course and institution.
+        <h1 className="edu-display mt-5 max-w-[850px]">
+          Find your <span className="edu-accent">next degree.</span>
         </h1>
-        <p className="mt-5 max-w-[760px] text-lg leading-8 text-[#6E6E73]">
+        <p className="edu-muted mt-5 max-w-[760px] text-lg leading-8">
           Search the {stats.total} course–institution pairs listed in the UGC 2025/2026 cut-off tables.
           Selected listings include sourced programme fields. District cut-offs and course-specific eligibility
           remain under review and are not published here.
         </p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-[20px] border border-[#D2D2D7] p-4">
+        <div className="edu-strip mt-8">
+          <div>
             <p className="text-xs font-semibold text-[#6E6E73]">Pairs</p>
             <p className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{stats.total}</p>
           </div>
-          <div className="rounded-[20px] border border-[#D2D2D7] p-4">
+          <div>
             <p className="text-xs font-semibold text-[#6E6E73]">Institutions</p>
             <p className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{stats.institutions}</p>
           </div>
-          <div className="rounded-[20px] border border-[#D2D2D7] p-4">
+          <div>
             <p className="text-xs font-semibold text-[#6E6E73]">Aptitude flagged</p>
             <p className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{stats.aptitudeTest}</p>
           </div>
         </div>
 
-        <div className="mt-6 rounded-[20px] border border-[#D2D2D7] bg-[#F5F5F7] p-5">
-          <p className="text-sm leading-7 text-[#6E6E73]">
+        <div className="mt-6 rounded-[20px] bg-[#ece6fa] p-5">
+          <p className="edu-muted text-sm leading-7">
             <strong className="font-semibold text-[#1D1D1F]">What this is not:</strong> an eligibility
             checker, a cut-off explorer, or a prediction tool. Meeting a historical cut-off or seeing a
             course listed here does not guarantee admission.

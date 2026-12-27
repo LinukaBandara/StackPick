@@ -15,6 +15,10 @@ for (const path of routes) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   assert.match(html, /<h1[\s>]/, path + " should have a visible-heading element");
+  if(path.startsWith("/university")){
+    assert.match(html,/aria-label="Student navigation"/);
+    assert.doesNotMatch(html,/aria-label="Search comparisons"/);
+  }else assert.match(html,/aria-label="Search comparisons"/);
   if (path.startsWith("/university/international/")) assert.match(html,/Find and check institutions/);
   if (path.endsWith("/shortlist") || path.endsWith("/z-score") || path.endsWith("/languages") || path.endsWith("/history")) assert.match(html, /name="robots" content="noindex, follow"/);
   if (path.endsWith("/scholarships")) assert.match(html, /name="robots" content="noindex, follow"/);
@@ -29,7 +33,7 @@ const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
 if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  assert.equal(blocked.status,200,"Explicitly enabled local review preview");
  const html=await blocked.text();
- assert.match(html,/Find your university matches/);
+ assert.match(html,/university matches\./);
  assert.ok(!html.includes("districtCutoffs"),"raw dataset serialized in preview HTML");
  assert.match(html,/name="robots" content="noindex, nofollow"/);
 }else assert.equal(blocked.status, 404, "Unreleased cutoff explorer must not be public");
