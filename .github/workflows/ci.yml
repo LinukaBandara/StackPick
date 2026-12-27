@@ -49,6 +49,8 @@ jobs:
           python3 scripts/test-cutoff-baseline.py
       - name: Test student results finder
         run: node --experimental-strip-types scripts/test-student-finder.mjs
+      - name: Test interactive calculators and software finder
+        run: node --experimental-strip-types scripts/test-toolkit.mjs
       - name: Lint
         run: npm run lint
       - name: Production build
@@ -68,6 +70,7 @@ jobs:
           done
           node scripts/test-university-http.mjs
           node scripts/test-seo-http.mjs
+          node --experimental-strip-types scripts/test-toolkit-http.mjs
         env:
           NEXT_PUBLIC_SITE_URL: https://www.stackpick.tech
 

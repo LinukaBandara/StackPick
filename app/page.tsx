@@ -179,6 +179,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="sp-container py-10 sm:py-14"><div className="grid gap-5 rounded-3xl bg-[#f5f5f7] p-6 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center"><div><h2 className="text-2xl font-semibold tracking-tight">Find the right software before you pay.</h2><p className="mt-3 text-sm leading-6 text-[#424245]">Compare tools for your workflow and estimate real software costs with transparent, free calculators.</p></div><div className="flex flex-wrap gap-3 md:justify-end"><Link href="/tools/software-finder" className="rounded-full bg-[#001D39] px-5 py-3 text-sm font-semibold text-white">Find software</Link><Link href="/tools" className="rounded-full border border-[#939399] bg-white px-5 py-3 text-sm font-semibold">Explore tools</Link></div></div></section>
       {/* Popular software profiles */}
       <section className="border-y border-black/[0.06] bg-white">
         <div className="sp-container py-10 sm:py-14">

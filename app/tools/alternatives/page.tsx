@@ -1,0 +1,6 @@
+import Link from "next/link";
+import type {Metadata} from "next";
+import {SOFTWARE_PROFILES} from "@/lib/software";
+import SoftwareAlternatives from "@/components/SoftwareAlternatives";
+export const metadata:Metadata={title:"Software Alternatives Finder",description:"Explore curated alternatives to popular software using StackPick’s researched product catalogue and related comparisons.",alternates:{canonical:"/tools/alternatives"}};
+export default function Page(){const products=SOFTWARE_PROFILES.map(({slug,name,category,tagline,alternatives,comparisons})=>({slug,name,category,tagline,alternatives,comparisons})).sort((a,b)=>a.name.localeCompare(b.name));return <div className="sp-container py-12 sm:py-20"><Link href="/tools" className="text-sm font-semibold underline">Free software tools</Link><h1 className="sp-display mt-4 max-w-4xl">Find a better-fit alternative.</h1><p className="mt-4 max-w-3xl leading-7 text-[#55555d]">Select your current software to investigate curated alternatives and compare workflow trade-offs. The finder uses existing StackPick editorial research.</p><SoftwareAlternatives profiles={products}/><Link href="/resources" className="mt-8 inline-flex rounded-full border border-[#939399] px-5 py-3 text-sm font-semibold">Download a migration checklist</Link></div>;}

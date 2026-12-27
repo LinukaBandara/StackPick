@@ -1,3 +1,4 @@
+import { TOOLS, toolPath } from "@/lib/tools/catalog";
 import { INTERNATIONAL_GUIDES } from "@/lib/university/international-guides";
 import type { MetadataRoute } from "next";
 import { SOFTWARE_PROFILES } from "@/lib/software";
@@ -8,6 +9,7 @@ import { getCourseIdentities } from "@/lib/university/sri-lanka/load-course-iden
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stackpick.tech";
 
 const ROUTES = [
+  "/tools", "/tools/software-finder", "/tools/alternatives", "/university/tools", "/resources", "/university/resources", "/university/international/compare", ...TOOLS.map(toolPath),
   "/",
   "/best",
   "/categories",
@@ -144,6 +146,9 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/resources": "2026-12-28", "/university/resources": "2026-12-28", "/university/international/compare": "2026-12-28",
+  "/tools/alternatives": "2026-12-28", "/tools": "2026-12-28", "/tools/software-finder": "2026-12-28", "/university/tools": "2026-12-28",
+  ...Object.fromEntries(TOOLS.map(tool => [toolPath(tool), "2026-12-28"])),
   "/university/sri-lanka/guide": "2026-12-27",
   "/university/international": "2026-12-27",
   "/university/sri-lanka/requirements": "2026-12-27",

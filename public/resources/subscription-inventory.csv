@@ -1,0 +1,2 @@
+tool,seats,recurring_price,billing_interval,currency,renewal_date,owner,source_url
+Example tool,1,0,Monthly,USD,,,
