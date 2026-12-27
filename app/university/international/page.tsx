@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StudentHeroImage from "@/components/university/StudentHeroImage";
 import StudentIcon from "@/components/university/StudentIcon";
 import { INTERNATIONAL_GUIDES } from "@/lib/university/international-guides";
 export const metadata = {
@@ -9,8 +10,7 @@ export const metadata = {
 export default function InternationalPage() {
   return <div className="edu-wrap edu-section">
     <Link href="/university" className="edu-muted text-sm underline">← University</Link>
-    <h1 className="edu-display mt-6">Study beyond <span className="edu-accent">borders.</span></h1>
-    <p className="edu-muted mt-3 max-w-2xl text-base">Explore five study destinations, official university directories and funding guidance.</p>
+    <div className="edu-hero-editorial edu-international-intro mt-4"><div className="edu-app-intro"><h1 className="edu-display">Study beyond <span className="edu-accent">borders.</span></h1><p className="edu-muted mt-4 max-w-xl text-base leading-6">Explore five study destinations, official university directories and funding guidance.</p></div><StudentHeroImage scene="international"/></div>
     <div className="mt-6 edu-country-grid">
       {INTERNATIONAL_GUIDES.map(g=><article className="edu-feature" key={g.slug}>
         <span className="edu-feature-icon"><StudentIcon name="globe"/></span><p className="edu-eyebrow mt-4 self-start">{g.region}</p><h2 className="mt-3 text-2xl font-semibold">{g.name}</h2>

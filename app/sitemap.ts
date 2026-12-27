@@ -19,6 +19,7 @@ const ROUTES = [
   "/university/sri-lanka",
   "/university/sri-lanka/universities",
   "/university/sri-lanka/courses",
+  "/university/sri-lanka/find",
   "/university/sri-lanka/requirements",
   "/university/sri-lanka/sources",
   "/university/sri-lanka/guide",
