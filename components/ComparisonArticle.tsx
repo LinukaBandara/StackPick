@@ -5,6 +5,21 @@ import SoftwareLogo from "@/components/SoftwareLogo";
 import type { ReactNode } from "react";
 
 const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
+  "free-invoicing-without-credit-card": [
+    { href: "/best/free-invoicing-software", title: "Free invoicing software" },
+    { href: "/best/invoicing-software", title: "Compare invoicing software" },
+    { href: "/best/multi-currency-invoicing", title: "Multi-currency invoicing" },
+  ],
+  "free-crm-without-credit-card": [
+    { href: "/best/free-crm-software", title: "Free CRM software" },
+    { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
+    { href: "/best/hubspot-vs-zoho-crm", title: "HubSpot vs Zoho CRM" },
+  ],
+  "hubspot-vs-zoho-crm": [
+    { href: "/best/crm-software", title: "Compare CRM software" },
+    { href: "/best/free-crm-without-credit-card", title: "Free CRM without a credit card" },
+    { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
+  ],
   "accounting-for-freelancers": [
     { href: "/best/accounting-software", title: "Accounting for small businesses" },
     { href: "/best/free-accounting-software", title: "Free accounting software" },
@@ -44,6 +59,7 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: "/best/hubspot-vs-pipedrive", title: "HubSpot vs Pipedrive" },
   ],
   "free-crm-software": [
+    { href: "/best/free-crm-without-credit-card", title: "Free CRM without a credit card" },
     { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
     { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
     { href: "/best/hubspot-alternatives-small-businesses", title: "HubSpot alternatives" },
@@ -60,6 +76,8 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
     { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
   ],
   "free-invoicing-software": [
+    { href: "/best/free-invoicing-without-credit-card", title: "Free invoicing without a credit card" },
+    { href: "/best/multi-currency-invoicing", title: "Multi-currency invoicing for international clients" },
     { href: "/best/invoicing-software", title: "Invoicing software for freelancers" },
     { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
     { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
@@ -173,11 +191,15 @@ const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
   ],
 
   "invoicing-software": [
+    { href: "/best/multi-currency-invoicing", title: "Multi-currency invoicing software" },
+    { href: "/best/free-invoicing-without-credit-card", title: "Free invoicing without a credit card" },
     { href: "/best/free-invoicing-software", title: "Best free invoicing software" },
     { href: "/best/invoicing-for-small-businesses", title: "Invoicing for small businesses" },
     { href: "/best/zoho-invoice-vs-wave", title: "Zoho Invoice vs Wave" },
   ],
   "crm-software": [
+    { href: "/best/free-crm-without-credit-card", title: "Free CRM without a credit card" },
+    { href: "/best/hubspot-vs-zoho-crm", title: "HubSpot vs Zoho CRM" },
     { href: "/best/crm-for-freelancers", title: "CRM for freelancers" },
     { href: "/best/crm-for-small-businesses", title: "CRM for small businesses" },
     { href: "/best/free-crm-software", title: "Best free CRM software" },
