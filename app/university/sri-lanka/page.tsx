@@ -12,7 +12,7 @@ const destinations=[
  {title:"Find a degree",text:"Discover course titles and the institutions that offer them.",href:"/university/sri-lanka/courses",action:"Browse courses",icon:"courses"},
  {title:"Explore universities",text:"Get to know campuses and find their official websites.",href:"/university/sri-lanka/universities",action:"Browse universities",icon:"campus"},
  {title:"Compare & shortlist",text:"Keep your favourite courses together, then compare your options.",href:"/university/sri-lanka/shortlist",action:"Open my shortlist",icon:"bookmark"},
- {title:"2025/2026 Z-score",text:"Compare your score with the published cutoff for a programme.",href:"/university/sri-lanka/z-score",action:"Compare a score",icon:"match"},
+ {title:"UGC Z-score cutoff marks",text:"Find official 2025/2026 tables and learn how to compare your score.",href:"/university/sri-lanka/cutoff-guide",action:"View cutoff guide",icon:"match"},
  {title:"Application guide",text:"Understand the process and find official admission notices.",href:"/university/sri-lanka/guide",action:"Read guide",icon:"guide"},
  {title:"Language guidance",text:"Start in English, Sinhala or Tamil.",href:"/university/sri-lanka/languages",action:"Choose language",icon:"language"},
 ] as const;
