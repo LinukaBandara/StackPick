@@ -20,6 +20,7 @@ const ROUTES = [
   "/university/sri-lanka/universities",
   "/university/sri-lanka/courses",
   "/university/sri-lanka/find",
+  "/university/sri-lanka/cutoff-guide",
   "/university/sri-lanka/requirements",
   "/university/sri-lanka/sources",
   "/university/sri-lanka/guide",
@@ -142,6 +143,8 @@ const ROUTES = [
 ];
 
 const LAST_MODIFIED: Record<string, string> = {
+  "/university/sri-lanka/cutoff-guide": "2026-12-27",
+  "/university/sri-lanka/find": "2026-12-27",
   "/best/crm-for-freelancers": "2026-10-10",
   "/best/invoicing-software": "2026-10-10",
   "/best/multi-currency-invoicing": "2026-10-18",
