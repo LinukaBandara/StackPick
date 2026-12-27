@@ -103,3 +103,105 @@
 @media(max-width:700px){.sp-edu .edu-wrap{width:calc(100% - 32px)}.sp-edu .edu-hero-editorial,.sp-edu .edu-match-hero,.sp-edu .edu-result-layout{grid-template-columns:1fr;gap:22px}.sp-edu .edu-hero-visual{aspect-ratio:1.35;border-radius:24px}.sp-edu .edu-hero-caption{bottom:12px;left:12px;right:12px;padding:12px}.sp-edu .edu-strip{padding:14px 12px;gap:9px;border-radius:18px}.sp-edu .edu-strip>div+div{padding-left:9px}.sp-edu .edu-strip span{font-size:.69rem}.sp-edu .edu-footer-grid{grid-template-columns:1fr 1fr;gap:24px}.sp-edu .edu-footer-grid>div:first-child{grid-column:1/-1}.sp-edu .edu-feature{min-height:180px;padding:20px}.sp-edu .edu-match-visual{padding:22px}.sp-edu .edu-check-band{border-radius:24px}.sp-edu .edu-nav-links a{font-size:.78rem}.sp-edu .edu-nav-menu nav{max-height:65vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.sp-edu .edu-feature{transition:none}.sp-edu .edu-feature:hover{transform:none}}
 .sp-edu .edu-display .edu-accent {font-family:Georgia,"Times New Roman",serif;font-weight:500;font-style:italic;letter-spacing:-.045em}
+
+/* University app identity: independent of the software publication. */
+.sp-edu {
+  --edu-ink:#242137; --edu-muted:#56536a; --edu-brand:#5942b7;
+  --edu-canvas:#f5f4fa; --edu-line:#dedbe9;
+  --edu-lavender:#e8e0ff; --edu-peach:#ffe3e6; --edu-mint:#dcefe8; --edu-gold:#f5ebd5;
+  font-family:var(--font-inter),system-ui,sans-serif; background:var(--edu-canvas);
+  color-scheme:light; min-height:100dvh;
+}
+.sp-edu .edu-display{font-size:clamp(2.45rem,5.2vw,4.25rem);line-height:1.05;letter-spacing:-.062em;font-weight:730}
+.sp-edu .edu-display .edu-accent{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:var(--edu-brand)}
+.sp-edu .edu-heading{font-size:clamp(1.45rem,3vw,2.15rem);letter-spacing:-.045em}
+.sp-edu .edu-card{border:1px solid #e5e1ef;border-radius:26px;background:#fff;box-shadow:0 5px 18px #30204f07}
+.sp-edu .edu-primary{background:#5942b7;border-color:#5942b7;box-shadow:0 4px 10px #5942b716}
+.sp-edu .edu-primary:hover{background:#463292}
+.sp-edu .edu-secondary{border-color:#d5cde8;background:#fff}
+.sp-edu .edu-input{background:#f9f8fd;border:1px solid #aaa2be;border-radius:17px}
+.sp-edu .edu-nav{background:#f5f4faf5;border:0;backdrop-filter:blur(18px)}
+.sp-edu .edu-nav-inner{min-height:78px;gap:16px}
+.sp-edu .edu-brand-mark{background:#5942b7;border-radius:16px;font-family:inherit;font-style:normal;font-size:24px}
+.sp-edu .edu-nav-links{gap:5px;border-radius:22px;background:white;padding:5px;box-shadow:0 3px 20px #30204f08}
+.sp-edu .edu-nav-links a{gap:7px;border-radius:17px;font-size:.82rem;min-height:48px}
+.sp-edu .edu-nav-links svg{width:20px;height:20px}
+.sp-edu .edu-nav-links a[aria-current=page]{background:#e8e0ff;color:#45318f}
+.sp-edu .edu-nav-mobile-label{display:none}
+.sp-edu .edu-nav-menu summary{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e2ddeb;padding:10px 14px}
+.sp-edu .edu-nav-menu summary svg{width:18px;height:18px}
+.sp-edu .edu-nav-menu nav{border-radius:24px;max-height:68dvh;overflow:auto}
+.sp-edu .edu-hero-editorial{gap:24px;padding:28px 0;grid-template-columns:1.15fr .85fr}
+.sp-edu .edu-hero-visual{border-radius:32px;aspect-ratio:1.45}
+.sp-edu .edu-app-intro{padding:clamp(20px,4vw,44px);border-radius:32px;background:#e8e0ff;min-width:0}
+.sp-edu .edu-app-intro .edu-eyebrow{background:white}
+.sp-edu .edu-app-intro .edu-display{font-size:clamp(2.2rem,5vw,4rem)}
+.sp-edu .edu-app-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp-edu .edu-feature{position:relative;overflow:hidden;border:1px solid transparent;border-radius:28px;min-height:180px;background:var(--edu-lavender);padding:22px}
+.sp-edu .edu-feature:nth-child(4n+2){background:var(--edu-mint)}
+.sp-edu .edu-feature:nth-child(4n+3){background:var(--edu-peach)}
+.sp-edu .edu-feature:nth-child(4n+4){background:var(--edu-gold)}
+.sp-edu .edu-feature-icon{color:#45318f!important;background:#ffffffc9!important;border-radius:50%;width:46px;height:46px;font:inherit;font-weight:700}
+.sp-edu .edu-feature-action{color:#42318b;padding-top:16px;display:flex;align-items:center;gap:8px}
+.sp-edu .edu-feature-action svg{width:18px;height:18px}
+.sp-edu .edu-strip{padding:18px;border-radius:26px;border-color:#e5e1ef}
+.sp-edu .edu-check-band{background:#e8e0ff;border-radius:32px}
+.sp-edu .edu-match-visual{background:#fff;border:1px solid #e5e1ef;border-radius:28px}
+.sp-edu .edu-match-form{border-color:#e5e1ef;box-shadow:none}
+.sp-edu .edu-result-card{background:#30264e;border-radius:30px}
+.sp-edu .edu-result-list-card:nth-child(3n+1),.sp-edu .edu-directory-grid>.edu-card:nth-child(3n+1){background:#e8e0ff;border-color:#dfd6f8}
+.sp-edu .edu-result-list-card:nth-child(3n+2),.sp-edu .edu-directory-grid>.edu-card:nth-child(3n+2){background:#dcefe8;border-color:#d4e8dd}
+.sp-edu .edu-result-list-card:nth-child(3n+3),.sp-edu .edu-directory-grid>.edu-card:nth-child(3n+3){background:#ffe3e6;border-color:#f5d5db}
+.sp-edu .edu-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sp-edu .edu-directory-grid>.edu-card{min-width:0;overflow-wrap:anywhere}
+.sp-edu .edu-course-icon{display:grid;place-items:center;width:44px;height:44px;background:#ffffffc9;border-radius:50%;color:#45318f;margin-bottom:14px}
+.sp-edu .edu-footer{background:#ebe8f3;border:0}
+.sp-edu .edu-section{padding:30px 0}
+.sp-edu .edu-source-details{border:1px solid #e5e1ef;border-radius:20px;background:white;padding:15px 18px}
+.sp-edu .edu-source-details summary{cursor:pointer;font-weight:650;color:#49378d}
+.sp-edu .edu-source-details summary:focus-visible{outline-offset:5px}
+.sp-edu .edu-nav-links a:focus-visible{outline-offset:0}
+@media(max-width:960px){
+ .sp-edu{padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+ .sp-edu .edu-nav-inner{flex-wrap:nowrap;min-height:66px;padding-top:0}
+ .sp-edu .edu-nav-links{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));top:auto;left:50%;transform:translateX(-50%);width:min(400px,calc(100vw - 24px));z-index:55;padding:7px;display:flex;gap:4px;justify-content:space-between;overflow:visible;background:#29263b;box-shadow:0 8px 30px #28203738;border:1px solid #504860;border-radius:26px}
+ .sp-edu .edu-nav{position:static;backdrop-filter:none}
+ .sp-edu .edu-nav-links a{flex:1;min-width:0;min-height:54px;flex-direction:column;gap:4px;justify-content:center;padding:6px 2px;color:#f5f3ff;font-size:.66rem;border-radius:19px}
+ .sp-edu .edu-nav-links a svg{width:21px;height:21px}
+ .sp-edu .edu-nav-links a[aria-current=page]{background:#beafff;color:#281d58}
+ .sp-edu .edu-nav-links a:hover:not([aria-current=page]){background:#3c3950;color:white}
+ .sp-edu .edu-nav-links a:focus-visible{outline:2px solid #fff;outline-offset:1px}
+ .sp-edu .edu-nav-desktop-label{display:none}
+ .sp-edu .edu-nav-mobile-label{display:block}
+ body:has([aria-label="Cookie preferences"]) .sp-edu .edu-nav-links,body:has([aria-modal=true]) .sp-edu .edu-nav-links{visibility:hidden}
+ .sp-edu .edu-footer{padding-bottom:30px}
+}
+@media(max-width:700px){
+ .sp-edu .edu-wrap{width:calc(100% - 28px)}
+ .sp-edu .edu-hero-editorial{grid-template-columns:1fr;gap:14px;padding:12px 0 20px}
+ .sp-edu .edu-app-intro{padding:24px 20px;border-radius:28px}
+ .sp-edu .edu-app-intro .edu-display{font-size:clamp(2.15rem,9vw,2.8rem)}
+ .sp-edu .edu-display{font-size:clamp(2.05rem,8vw,2.8rem)}
+ .sp-edu .edu-hero-visual{aspect-ratio:2.2;border-radius:25px}
+ .sp-edu .edu-app-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sp-edu .edu-feature{padding:16px;min-height:166px;border-radius:24px}
+ .sp-edu .edu-feature h3{font-size:1.05rem;line-height:1.3}
+ .sp-edu .edu-feature p{font-size:.82rem;line-height:1.45}
+ .sp-edu .edu-feature-action{font-size:.75rem}
+ .sp-edu .edu-card{border-radius:24px}
+ .sp-edu .edu-directory-grid{grid-template-columns:1fr}
+ .sp-edu .edu-section{padding:24px 0}
+}
+@media print{.sp-edu{padding-bottom:0!important}}
+.sp-edu .edu-student-dashboard{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"intro photo" "tiles tiles" "stats stats";gap:24px;padding-top:24px}
+.sp-edu .edu-student-dashboard>.edu-app-intro{grid-area:intro;align-self:stretch}
+.sp-edu .edu-student-dashboard>.edu-hero-visual{grid-area:photo;align-self:stretch;aspect-ratio:auto;min-height:260px}
+.sp-edu .edu-dashboard-links{grid-area:tiles}
+.sp-edu .edu-dashboard-stats{grid-area:stats}
+@media(max-width:700px){
+ .sp-edu .edu-student-dashboard{grid-template-columns:1fr;grid-template-areas:"intro" "tiles" "photo" "stats";gap:18px;padding-top:12px}
+ .sp-edu .edu-student-dashboard>.edu-hero-visual{aspect-ratio:2.2;min-height:0}
+ .sp-edu .edu-student-dashboard .edu-app-intro .edu-display{margin-top:16px}
+ .sp-edu .edu-student-dashboard .edu-app-intro .edu-secondary{min-height:44px;padding-block:8px}
+ .sp-edu .edu-dashboard-links .edu-heading{font-size:1.4rem}
+}

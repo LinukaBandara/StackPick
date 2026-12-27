@@ -47,6 +47,8 @@ await page.getByText("1 of 5 completed").waitFor();
 await page.screenshot({path:"/tmp/stackpick-workspace-desktop.png",fullPage:true});
 const desktopAxe=await new AxeBuilder({page}).include(".sp-edu").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
 await page.setViewportSize({width:390,height:844});
+assert.equal(await page.locator(".edu-nav-links").evaluate(el=>getComputedStyle(el).position),"fixed","student navigation is a floating mobile dock");
+assert.ok(await page.getByRole("navigation",{name:"Student navigation"}).getByRole("link",{name:"Saved",exact:true}).isVisible());
 await page.screenshot({path:"/tmp/stackpick-workspace-mobile.png",fullPage:true});
 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "workspace mobile horizontal overflow");
 await page.getByRole("button",{name:"Clear shortlist"}).click();

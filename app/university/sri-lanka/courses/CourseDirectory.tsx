@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import StudentIcon from "@/components/university/StudentIcon";
 import SaveCourse from "@/components/university/SaveCourse";
 import type { CourseIdentity } from "@/lib/university/sri-lanka/course-identity";
 
@@ -78,7 +79,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
       <div className="rounded-[22px] border border-[#D2D2D7] bg-white p-4 sm:p-5">
         <label
           htmlFor="course-search"
-          className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]"
+          className="text-xs font-semibold uppercase tracking-[0.12em] edu-muted"
         >
           Search courses
         </label>
@@ -139,22 +140,22 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
             </button>
           ) : null}
         </div>
-        <p className="mt-3 text-xs leading-5 text-[#6E6E73]" aria-live="polite">
+        <p className="mt-3 text-xs leading-5 edu-muted" aria-live="polite">
           Showing {pageRows.length} of {filtered.length} matching pairs
           {filtered.length !== courses.length ? ` (from ${courses.length} total)` : ""}. Page{" "}
           {currentPage} of {totalPages}. No cut-offs or course rules.
         </p>
       </div>
 
-      <ul className="mt-6 space-y-3">
+      <ul className="mt-6 edu-directory-grid">
         {pageRows.map((course) => (
-          <li key={course.id} className="edu-card">
+          <li key={course.id} className="edu-card"><span className="edu-course-icon"><StudentIcon name="courses"/></span>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h2 className="text-lg font-semibold tracking-[-0.03em] text-[#1D1D1F]">
                   {course.courseTitle}
                 </h2>
-                <p className="mt-1 text-sm text-[#6E6E73]">{course.institutionName}</p>
+                <p className="mt-1 text-sm edu-muted">{course.institutionName}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {course.aptitudeTest ? (
@@ -204,7 +205,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
           </li>
         ))}
         {filtered.length === 0 ? (
-          <li className="rounded-[20px] border border-dashed border-[#D2D2D7] p-8 text-center text-sm text-[#6E6E73]">
+          <li className="rounded-[20px] border border-dashed border-[#D2D2D7] p-8 text-center text-sm edu-muted">
             No courses match this search. Try a shorter title, clear the institution filter, or{" "}
             <button
               type="button"
@@ -228,7 +229,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
           >
             Previous
           </button>
-          <p className="text-xs text-[#6E6E73]">
+          <p className="text-xs edu-muted">
             Page {currentPage} of {totalPages}
           </p>
           <button

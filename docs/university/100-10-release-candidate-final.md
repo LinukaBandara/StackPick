@@ -51,3 +51,6 @@ The current-cycle result-first preview now includes the self-reported local grad
 
 ## Student-first editorial redesign — 2026-12-27
 The University segment now has an isolated student navigation/footer, warm ivory and violet editorial visual system, responsive campus photography (original AI-generated illustrative asset, not a photograph of a named institution), refined home and local admission landing pages, course/institution discovery, international guides and result-first score cards. Software navigation/footer remain unchanged outside the University routes. The 2025/2026 data and calculator semantics, release guard, and no-deployment constraint remain unchanged. No claim of a full redesign of every legacy individual profile page or production publication approval.
+
+### Student app visual system
+All University routes inherit a distinct pastel, rounded-card design system, with a labelled five-item floating mobile navigation dock, desktop navigation, and student-focused directory layouts. The reference informed the visual direction, not an exact replica. Core admission rules, preview controls, official source disclosures and software pages are unchanged. The 2025/2026 source coverage details are progressively disclosed below the cutoff explorer.
