@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import StudentIcon from "@/components/university/StudentIcon";
 import { useShortlist } from "@/components/university/useShortlist";
 import SaveCourse from "@/components/university/SaveCourse";
 import { changeCompare, MAX_SAVED } from "@/lib/university/shortlist";
@@ -38,8 +39,8 @@ export default function StudentWorkspace({ items }: { items: Item[] }) {
   return <div className="mt-8 grid gap-6">
     <section className="edu-card edu-no-print">
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-semibold">Saved degrees</h2><p className="edu-muted mt-1 text-sm">{saved.length} saved · up to {MAX_SAVED}. Saving stores only public course IDs in this browser when storage is available.</p></div><button type="button" className="edu-secondary" disabled={!ids.length} onClick={clear}>Clear shortlist</button></div>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">{saved.map(p => <li key={p.id} className="rounded-xl border border-[#d6e0dc] p-4"><Link href={`/university/sri-lanka/courses/${p.id}`} className="font-semibold underline">{p.title}</Link><p className="edu-muted mb-3 text-sm">{p.institution}</p><SaveCourse id={p.id}/></li>)}</ul>
-      {!saved.length && <p className="edu-muted mt-4 text-sm">Nothing saved yet. Search below or browse the <Link href="/university/sri-lanka/courses" className="underline">course directory</Link>.</p>}
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">{saved.map(p => <li key={p.id} className="edu-saved-tile"><span className="edu-course-icon"><StudentIcon name="bookmark"/></span><Link href={`/university/sri-lanka/courses/${p.id}`} className="font-semibold underline">{p.title}</Link><p className="edu-muted mb-3 text-sm">{p.institution}</p><SaveCourse id={p.id}/></li>)}</ul>
+      {!saved.length && <div className="edu-empty-state mt-4"><span className="edu-course-icon"><StudentIcon name="bookmark"/></span><h3 className="font-semibold">Nothing saved yet.</h3><p className="edu-muted mt-2 text-sm">Save degrees you want to explore later.</p><Link href="/university/sri-lanka/courses" className="edu-primary mt-4">Browse courses</Link></div>}
       <label htmlFor="workspace-search" className="mt-6 block text-sm font-semibold">Search public course names</label>
       <input id="workspace-search" type="search" value={query} onChange={event => setQuery(event.target.value)} className="edu-input mt-2" placeholder="e.g. computing or Moratuwa" autoComplete="off"/>
       <p aria-live="polite" className="edu-muted mt-2 text-sm">{query.trim() ? matched.length ? `Showing up to ${matched.length} results` : "No matching courses" : "Enter a title or institution."}</p>
@@ -55,8 +56,8 @@ export default function StudentWorkspace({ items }: { items: Item[] }) {
     </section>
     <section className="edu-card">
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Application checklist</h2><p className="edu-muted text-sm" aria-live="polite">{checked.filter(Boolean).length} of {tasks.length} completed</p></div>
-      <progress className="mt-4 h-2 w-full accent-[#0d4c55]" value={checked.filter(Boolean).length} max={tasks.length} aria-label="Application checklist progress"/>
-      <ul className="mt-4 space-y-3">{tasks.map((task,i) => <li key={task}><label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-[#d6e0dc] p-3 text-sm"><input type="checkbox" checked={checked[i]} onChange={event => setChecked(old => old.map((v,j) => j===i ? event.target.checked : v))} className="mt-1 h-5 w-5 shrink-0 accent-[#0d4c55]"/><span>{task}</span></label></li>)}</ul>
+      <progress className="edu-checklist-progress mt-4 h-2 w-full accent-[#5942b7]" value={checked.filter(Boolean).length} max={tasks.length} aria-label="Application checklist progress"/>
+      <ul className="mt-4 space-y-3">{tasks.map((task,i) => <li key={task}><label className="edu-task flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-[#d6e0dc] p-3 text-sm"><input type="checkbox" checked={checked[i]} onChange={event => setChecked(old => old.map((v,j) => j===i ? event.target.checked : v))} className="mt-1 h-5 w-5 shrink-0 accent-[#0d4c55]"/><span>{task}</span></label></li>)}</ul>
       <p className="edu-muted mt-4 text-sm">Checklist and comparison selections reset on refresh. Print a copy if you want to keep them. No personal grades or scores are included.</p>
       <div className="edu-no-print mt-5 flex flex-wrap gap-3"><button className="edu-primary" type="button" onClick={() => window.print()}>Print workspace</button><button className="edu-secondary" type="button" onClick={() => setChecked(tasks.map(() => false))}>Reset checklist</button><a className="edu-secondary" href="https://www.ugc.ac.lk/" target="_blank" rel="noreferrer">Official UGC website</a></div>
     </section>

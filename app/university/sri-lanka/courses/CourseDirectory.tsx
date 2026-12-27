@@ -76,10 +76,10 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
 
   return (
     <div>
-      <div className="rounded-[22px] border border-[#D2D2D7] bg-white p-4 sm:p-5">
+      <div className="edu-card edu-directory-search">
         <label
           htmlFor="course-search"
-          className="text-xs font-semibold uppercase tracking-[0.12em] edu-muted"
+          className="font-semibold text-sm edu-muted"
         >
           Search courses
         </label>
@@ -88,8 +88,8 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Course title, institution, or directory id"
-          className="mt-3 w-full rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-base text-[#1D1D1F] outline-none ring-[#001D39] placeholder:edu-muted focus:ring-2"
+          placeholder="Search courses or universities"
+          className="edu-input mt-2"
           autoComplete="off"
         />
         <div className="mt-4 flex flex-wrap gap-3 sm:items-center">
@@ -101,7 +101,7 @@ export default function CourseDirectory({ courses, institutions, evidence }: Pro
               id="institution-filter"
               value={institution}
               onChange={(e) => onInstitutionChange(e.target.value)}
-              className="w-full rounded-2xl border border-[#D2D2D7] bg-white px-4 py-3 text-sm text-[#1D1D1F] outline-none ring-[#001D39] focus:ring-2 focus-visible:ring-2"
+              className="edu-input"
             >
               <option value="all">All institutions ({institutions.length})</option>
               {institutions.map((name) => (

@@ -54,3 +54,6 @@ The University segment now has an isolated student navigation/footer, warm ivory
 
 ### Student app visual system
 All University routes inherit a distinct pastel, rounded-card design system, with a labelled five-item floating mobile navigation dock, desktop navigation, and student-focused directory layouts. The reference informed the visual direction, not an exact replica. Core admission rules, preview controls, official source disclosures and software pages are unchanged. The 2025/2026 source coverage details are progressively disclosed below the cutoff explorer.
+
+### Mobile-first student journey
+The gated 2025/2026 comparison now uses four steps: stream, optional on-device subjects/grades and general minimums, district, then Z-score and optional interest. Stream and grades are never sent to the match endpoint or persisted. The results provide three explicitly historical categories, bounded alphabetical examples, editable profile, score/search scenario with restore, and shortlist. No numeric cutoff cells, future probabilities, inferred subject eligibility, or unsupported rankings are returned. The directory and shortlist prioritize student actions and the shared pastel interface. The feature remains disabled by default in production; reviewer/source-release approval and independently reviewed course-specific rules remain unresolved.

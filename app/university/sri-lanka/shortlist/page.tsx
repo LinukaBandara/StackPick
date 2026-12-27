@@ -10,8 +10,8 @@ export default function ShortlistPage() {
   });
   return <div className="edu-wrap edu-section">
     <Link href="/university/sri-lanka" className="edu-muted text-sm underline">Sri Lanka</Link>
-    <h1 className="edu-heading mt-5">Your university workspace</h1>
-    <p className="edu-muted mt-3 max-w-2xl">Save programmes, compare their published information and prepare your next steps. A directory listing is not a verified admission result.</p>
+    <h1 className="edu-display mt-4">Your university workspace</h1>
+    <p className="edu-muted mt-3 max-w-2xl">Save degrees, compare your options and plan your application. Always check official requirements.</p>
     <StudentWorkspace items={items}/>
   </div>;
 }

@@ -42,18 +42,20 @@ export default function SriLankaCoursesPage() {
         </nav>
 
         <p className="edu-eyebrow">
-          SRI LANKA · COURSE IDENTITY DIRECTORY · {stats.admissionAcademicYear}
+          SRI LANKA · {stats.admissionAcademicYear}
         </p>
         <h1 className="edu-display mt-5 max-w-[850px]">
           Find your <span className="edu-accent">next degree.</span>
         </h1>
-        <p className="edu-muted mt-5 max-w-[760px] text-lg leading-8">
-          Search the {stats.total} course–institution pairs listed in the UGC 2025/2026 cut-off tables.
-          Selected listings include sourced programme fields. District cut-offs and course-specific eligibility
-          remain under review and are not published here.
+        <p className="edu-muted mt-3 max-w-[760px] text-base leading-6">
+          Explore {stats.total} course–institution listings from the UGC 2025/2026 tables. Confirm official requirements before applying.
         </p>
 
-        <div className="edu-strip mt-8">
+        <div className="mt-5">
+          <CourseDirectory courses={courses} institutions={institutions} evidence={evidence} />
+        </div>
+
+        <details className="edu-source-details mt-6"><summary>About this directory and its coverage</summary>        <div className="edu-strip mt-4">
           <div>
             <p className="text-xs font-semibold text-[#6E6E73]">Pairs</p>
             <p className="mt-2 text-2xl font-semibold tracking-[-0.03em]">{stats.total}</p>
@@ -68,7 +70,7 @@ export default function SriLankaCoursesPage() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-[20px] bg-[#ece6fa] p-5">
+        <div className="mt-4 rounded-[20px] bg-[#ece6fa] p-5">
           <p className="edu-muted text-sm leading-7">
             <strong className="font-semibold text-[#1D1D1F]">What this is not:</strong> an eligibility
             checker, a cut-off explorer, or a prediction tool. Meeting a historical cut-off or seeing a
@@ -76,10 +78,7 @@ export default function SriLankaCoursesPage() {
           </p>
         </div>
 
-        <div className="mt-10">
-          <CourseDirectory courses={courses} institutions={institutions} evidence={evidence} />
-        </div>
-
+</details>
         <section className="mt-12 flex flex-wrap gap-x-7 gap-y-3">
           <Link
             href="/university/sri-lanka"

@@ -1,52 +1,87 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import LocalGradeCheck from "./LocalGradeCheck";
+import LocalGradeCheck,{emptyGradeProfile} from "./LocalGradeCheck";
 import SaveCourse from "@/components/university/SaveCourse";
-import type {MatchResult} from "@/lib/university/sri-lanka/cutoff-match";
+import StudentIcon,{type StudentIconName} from "@/components/university/StudentIcon";
+import type {MatchResult,MatchInput} from "@/lib/university/sri-lanka/cutoff-match";
 import {parseScore} from "@/lib/university/sri-lanka/historical-comparison";
+import {gradeCheck} from "@/lib/university/sri-lanka/grade-check";
+
+const streams=[{name:"Biological Science",icon:"check"},{name:"Physical Science",icon:"match"},{name:"Commerce",icon:"guide"},{name:"Arts",icon:"language"},{name:"Engineering Technology",icon:"campus"},{name:"Biosystems Technology",icon:"courses"},{name:"Other / not sure",icon:"menu"}] as const;
+const steps=["Stream","Subjects","District","Z-score"];
+const descriptions=["Which A/L stream did you study?","Add your subjects and grades","Which district are you applying from?","Enter your Z-score"];
+type ResultTab="met"|"below"|"unknown";
+type Scenario={input:MatchInput;result:MatchResult};
+
 export default function CutoffExplorer({districts}:{districts:string[]}){
+ const [step,setStep]=useState(0),[stream,setStream]=useState(""),[profile,setProfile]=useState(emptyGradeProfile);
  const [district,setDistrict]=useState(""),[score,setScore]=useState(""),[interest,setInterest]=useState("");
- const [result,setResult]=useState<MatchResult|null>(null),[pending,setPending]=useState(false),[error,setError]=useState("");
- const resultHeading=useRef<HTMLHeadingElement>(null);
- useEffect(()=>{if(result)resultHeading.current?.focus();},[result]);
+ const [original,setOriginal]=useState<Scenario|null>(null),[scenario,setScenario]=useState<Scenario|null>(null),[pending,setPending]=useState(false),[error,setError]=useState("");
+ const [showResults,setShowResults]=useState(false),[adjusted,setAdjusted]=useState(""),[search,setSearch]=useState(""),[tab,setTab]=useState<ResultTab>("met");
+ const heading=useRef<HTMLHeadingElement>(null),resultHeading=useRef<HTMLHeadingElement>(null),initial=useRef(true);
+ useEffect(()=>{if(initial.current){initial.current=false;return;}if(!showResults)heading.current?.focus();},[step,showResults]);
+ useEffect(()=>{if(showResults&&original)resultHeading.current?.focus();},[showResults,original]);
  const valid=parseScore(score)!==null&&districts.includes(district);
- async function submit(){
-  if(!valid||pending)return;
-  setPending(true);setResult(null);setError("");
+ const active=scenario??original;
+ const originalScaled=original?parseScore(original.input.score)??0:0;
+ const adjustedScaled=parseScore(adjusted)??originalScaled;
+ const quickMin=Math.max(-5000,-999999-originalScaled),quickMax=Math.min(5000,999999-originalScaled);
+ const quickOffset=Math.max(quickMin,Math.min(quickMax,adjustedScaled-originalScaled));
+ const minimum=gradeCheck(profile.grades,profile.approved,profile.attempts,profile.paper,profile.previous);
+ async function calculate(input:MatchInput,mode:"original"|"scenario"){
+  if(pending||parseScore(input.score)===null||!districts.includes(input.district))return;
+  setPending(true);setError("");
   try{
-   const response=await fetch("/api/university/cutoff-match",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({district,score,interest}),cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(12000)});
+   const response=await fetch("/api/university/cutoff-match",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input),cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw new Error("Unavailable");
-   setResult(await response.json() as MatchResult);
+   const answer={input,result:await response.json() as MatchResult};
+   if(mode==="original"){setOriginal(answer);setScenario(null);setAdjusted(input.score);setSearch(input.interest);setShowResults(true);}
+   else setScenario(answer);
+   setTab("met");
   }catch{setError("We couldn't calculate your match. Please try again.");}
   finally{setPending(false);}
  }
- return <section className="mt-8" aria-label="University cutoff match">
-  <form className="edu-card edu-match-form" onSubmit={e=>{e.preventDefault();void submit();}}>
-   <h2 className="edu-heading">Find your options</h2>
-   <p className="edu-muted mt-2">Enter your official Z-score to compare against published cutoffs. Check your A/L grades below.</p>
-   <fieldset disabled={pending} className="mt-5 grid gap-4 sm:grid-cols-2">
-    <label className="block text-sm font-semibold" htmlFor="cutoff-district">District<select id="cutoff-district" className="edu-input mt-2" value={district} onChange={e=>{setDistrict(e.target.value);setResult(null);}} required><option value="">Choose your district</option>{districts.map(d=><option key={d}>{d}</option>)}</select></label>
-    <label className="block text-sm font-semibold" htmlFor="cutoff-score">Your Z-score<input id="cutoff-score" className="edu-input mt-2" value={score} onChange={e=>{setScore(e.target.value);setResult(null);}} inputMode="decimal" autoComplete="off" maxLength={12} aria-invalid={Boolean(score.trim())&&parseScore(score)===null} placeholder="e.g. 1.6250" required/></label>
-    <label className="block text-sm font-semibold sm:col-span-2" htmlFor="cutoff-interest">Course or university interest (optional)<input id="cutoff-interest" className="edu-input mt-2" value={interest} onChange={e=>{setInterest(e.target.value);setResult(null);}} maxLength={80} autoComplete="off" placeholder="e.g. Engineering"/></label>
-   </fieldset>
-   <p id="cutoff-privacy" className="edu-muted mt-4 text-sm">Your district, score and optional search are sent to StackPick's server to calculate the result. The application does not store or intentionally track them. Hosting infrastructure may process request metadata. Do not enter your name or examination index.</p>
-   <div className="mt-5 flex flex-wrap gap-3"><button className="edu-primary" disabled={!valid||pending} type="submit" aria-describedby="cutoff-privacy">{pending?"Calculating…":"Find my matches"}</button><button type="button" className="edu-secondary" disabled={pending} onClick={()=>{setDistrict("");setScore("");setInterest("");setResult(null);setError("");}}>Reset</button></div>
-   {error&&<p role="alert" className="mt-4">{error}</p>}
-  </form>
-  <div aria-live="polite" aria-busy={pending} className="mt-6">
-   {result&&<><div className="edu-result-card"><h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold scroll-mt-24">Your 2025/2026 cutoff match rate</h2>
-    <p className="edu-result-stat mt-4 tabular-nums">{result.percentage===null?"Not available":result.percentage+"%"}</p>
-    {result.percentage!==null&&<progress aria-label="Published cutoff match rate" className="mt-5 h-3 w-full accent-[#b5e9d8]" value={result.percentage} max={100}/>}
-    <p className="mt-4 text-[#d0e4de]">{result.matched} of {result.numeric} numerical course–institution cutoffs met in {district}{interest?" for this search":""}.</p>
-    <p className="mt-2 text-sm text-[#d0e4de]">{result.numeric-result.matched} below the published cutoff · {result.nqc} NQC · {result.missing} missing. NQC and missing entries are excluded from the percentage.</p>
-    <p className="mt-4 font-semibold">Not your probability of admission. Subject, grade, merit and aptitude conditions still apply.</p>
-   </div>
-   <div className="mt-6"><h2 className="edu-heading">Matching records to explore</h2><p className="edu-muted mt-2 text-sm">Alphabetical examples, not recommendations or verified eligibility. {result.matched>12?"Showing 12 examples; narrow your search for more.":""}</p>
-    {result.examples.length?<ul className="mt-4 grid gap-3 sm:grid-cols-2">{result.examples.map(c=><li className="edu-card edu-result-list-card" key={c.course+"\u0000"+c.university}><h3 className="text-lg font-semibold">{c.id?<Link className="underline" href={"/university/sri-lanka/courses/"+c.id}>{c.course}</Link>:c.course}</h3><p className="edu-muted mt-1">{c.university}</p><p className="edu-result-badge mt-3">✓ Published cutoff met</p><p className="edu-muted mt-2 text-xs">{c.allIslandMerit?"All-island merit flag · ":""}{c.aptitudeTest?"Aptitude/practical flag · ":""}Check official conditions.</p>{c.id&&<div className="mt-4"><SaveCourse id={c.id}/></div>}</li>)}</ul>:<p className="edu-card mt-4">No matching numeric records. Try another interest or check your score.</p>}
-   </div></>}
-  </div>
-  <LocalGradeCheck/>
-  <aside className="edu-card mt-8"><h2 className="text-xl font-semibold">Check official requirements</h2><p className="edu-muted mt-2">The cutoff comparison and general grade check do not establish programme eligibility. Check the specific course requirements before applying.</p><Link className="edu-secondary mt-4" href="/university/sri-lanka/courses">Explore course requirements</Link><p className="edu-muted mt-4 text-sm">Source: <a className="underline" href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">official UGC 2025/2026 list</a>; attributed <a className="underline" href="https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks">transcription (CC BY 4.0)</a>. Automated cross-check only; preview is not a public release.</p></aside>
+ function reset(){
+  setStep(0);setStream("");setProfile(emptyGradeProfile());setDistrict("");setScore("");setInterest("");setOriginal(null);setScenario(null);setShowResults(false);setError("");setAdjusted("");setSearch("");setTab("met");
+ }
+ function edit(){setStep(0);setShowResults(false);setError("");}
+ const allowNext=step===2?districts.includes(district):step===3?valid:true;
+ function advance(){if(!allowNext||pending)return;if(step<3){setStep(step+1);setError("");}else void calculate({district,score,interest},"original");}
+ return <section className="edu-journey mt-6" aria-label="University cutoff match">
+  {!showResults&&<form className="edu-card edu-wizard" onSubmit={e=>{e.preventDefault();advance();}}>
+    <div className="edu-wizard-progress"><div className="flex items-center justify-between gap-4"><p className="text-sm font-semibold">Step {step+1} of {steps.length}</p><span className="edu-muted text-sm">{steps[step]}</span></div><progress max={steps.length} value={step+1} aria-label="Questionnaire progress"/><ol className="edu-step-labels">{steps.map((label,i)=><li key={label} aria-current={i===step?"step":undefined} className={i<=step?"edu-step-active":""}>{label}</li>)}</ol></div>
+    <h2 ref={heading} tabIndex={-1} className="edu-heading mt-6">{descriptions[step]}</h2>
+    {step===0&&<><p className="edu-muted mt-2 text-sm">Choose the stream for your personal summary, or skip if you prefer. We do not infer course eligibility from it.</p><div className="edu-stream-grid mt-5" role="group" aria-label="A/L stream">{streams.map(s=><button key={s.name} type="button" className="edu-stream-choice" aria-pressed={stream===s.name} onClick={()=>setStream(s.name)}><span className="edu-feature-icon"><StudentIcon name={s.icon as StudentIconName}/></span><span>{s.name}</span><span className="edu-choice-indicator" aria-hidden="true">{stream===s.name?"✓":""}</span></button>)}</div></>}
+    {step===1&&<div className="mt-3"><LocalGradeCheck profile={profile} onChange={setProfile}/></div>}
+    {step===2&&<><p className="edu-muted mt-2 text-sm">Select the district used for your official university application.</p><label className="block mt-5 text-sm font-semibold" htmlFor="cutoff-district">District<select id="cutoff-district" className="edu-input mt-2" value={district} onChange={e=>setDistrict(e.target.value)} required><option value="">Choose your district</option>{districts.map(d=><option key={d}>{d}</option>)}</select></label><Link className="edu-muted underline text-sm mt-4 inline-block" href="/university/sri-lanka/guide">Not sure? Read the application guide.</Link></>}
+    {step===3&&<><p className="edu-muted mt-2 text-sm">Use your official score or try a hypothetical value. The result compares against 2025/2026 published cutoffs.</p><label className="block mt-5 text-sm font-semibold" htmlFor="cutoff-score">Your Z-score<input id="cutoff-score" className="edu-input edu-score-input mt-2" value={score} onChange={e=>setScore(e.target.value)} inputMode="decimal" autoComplete="off" maxLength={12} aria-invalid={Boolean(score.trim())&&parseScore(score)===null} placeholder="e.g. 1.6250" required/></label>{score.trim()&&parseScore(score)===null&&<p className="mt-2 text-sm" role="alert">Use a number with up to four decimal places.</p>}<label className="block mt-5 text-sm font-semibold" htmlFor="cutoff-interest">Course or university interest (optional)<input id="cutoff-interest" className="edu-input mt-2" value={interest} onChange={e=>setInterest(e.target.value)} maxLength={80} autoComplete="off" placeholder="e.g. Engineering"/></label><p id="cutoff-privacy" className="edu-muted mt-4 text-sm">Only the district, score and optional search are sent to calculate this historical comparison. We do not store them intentionally; hosting infrastructure may process request metadata. Do not enter personal identifiers.</p></>}
+    {error&&<p role="alert" className="edu-error mt-4">{error}</p>}
+    <div className="edu-wizard-actions mt-5"><button type="button" className="edu-secondary" disabled={pending} onClick={()=>step>0?setStep(step-1):reset()}>{step===0?"Reset":"Back"}</button><button className="edu-primary" disabled={!allowNext||pending} type="submit" aria-describedby={step===3?"cutoff-privacy":undefined}>{pending?"Calculating…":step===3?"Find my matches":"Continue"}<StudentIcon name="arrow"/></button></div>
+    {(step===0||step===1)&&<button type="button" className="edu-skip mt-3" onClick={()=>setStep(step+1)}>Skip this step</button>}
+  </form>}
+  {showResults&&active&&original&&<div className="edu-results" aria-busy={pending}>
+    <div className="edu-result-card">
+     <div className="flex items-center justify-between gap-3"><p className="text-sm font-semibold text-[#e6dfff]">Your student profile</p><button className="edu-result-edit" type="button" disabled={pending} onClick={edit}>Edit profile</button></div>
+     <p className="edu-result-stat mt-3 tabular-nums">{Number(original.input.score).toFixed(4)}</p><p className="mt-2 text-sm text-[#e6dfff]">{original.input.district}{stream?" · "+stream:""} </p>
+     {profile.grades.some(Boolean)&&<ul className="edu-profile-grades mt-4">{profile.grades.map((g,i)=>g?<li key={i}>{profile.subjects[i]||"Subject "+(i+1)} <strong>{g}</strong></li>:null)}</ul>}
+     <h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold mt-6 scroll-mt-24">Your 2025/2026 cutoff match rate</h2>
+     {scenario&&<p className="text-sm mt-2 text-[#e6dfff]">Scenario: {Number(active.input.score).toFixed(4)}{active.input.interest?" · "+active.input.interest:""}</p>}
+     <div className="edu-result-metric mt-4" aria-live="polite"><p className="edu-result-stat tabular-nums">{active.result.percentage===null?"—":active.result.percentage+"%"}</p><div className="edu-result-metric-copy"><strong>Historical cutoffs met</strong><p>{active.result.matched} of {active.result.numeric} numeric records</p></div></div>
+     {active.result.percentage!==null&&<progress aria-label="Published cutoff match rate" value={active.result.percentage} max={100} className="edu-match-progress mt-4"/>}
+     <p className="mt-4 text-sm text-[#e6dfff]">Not your probability of admission. Subject, grade, merit and aptitude conditions still apply.</p>
+    </div>
+    <div className="edu-result-counts mt-3" role="group" aria-label="Filter results">
+     {([{id:"met",label:"Cutoff met",n:active.result.matched},{id:"below",label:"Below cutoff",n:active.result.numeric-active.result.matched},{id:"unknown",label:"No numeric value",n:active.result.nqc+active.result.missing}] as const).map(x=><button type="button" key={x.id} aria-pressed={tab===x.id} onClick={()=>setTab(x.id)} className={"edu-count edu-count-"+x.id}><strong>{x.n}</strong><span>{x.label}</span></button>)}
+    </div>
+    {minimum&&<div className="edu-minimum-feedback mt-4"><strong>{minimum.title}</strong><p className="edu-muted mt-2 text-sm">{minimum.body}</p></div>}
+    <details className="edu-card edu-scenario mt-4"><summary className="font-semibold">Try a different Z-score or course search</summary><p className="edu-muted mt-2 text-sm">Explore a hypothetical result. Your original profile stays unchanged. Each calculation sends only the district, score and search.</p><form onSubmit={e=>{e.preventDefault();void calculate({district:original.input.district,score:adjusted,interest:search},"scenario");}} className="mt-4 grid gap-3"><label className="text-sm font-semibold" htmlFor="scenario-score">Scenario Z-score<input className="edu-input mt-2" id="scenario-score" value={adjusted} maxLength={12} inputMode="decimal" autoComplete="off" aria-invalid={Boolean(adjusted.trim())&&parseScore(adjusted)===null} onChange={e=>setAdjusted(e.target.value)}/></label><div className="edu-quick-adjust"><label htmlFor="scenario-adjust" className="text-sm font-semibold">Quick score adjustment</label><input id="scenario-adjust" type="range" min={quickMin} max={quickMax} step={1} value={quickOffset} aria-valuetext={((originalScaled+quickOffset)/10000).toFixed(4)+" Z-score"} onChange={e=>setAdjusted(((originalScaled+Number(e.target.value))/10000).toFixed(4))}/><div className="flex justify-between edu-muted text-xs"><span>{((originalScaled+quickMin)/10000).toFixed(4)}</span><span>{((originalScaled+quickMax)/10000).toFixed(4)}</span></div><p className="edu-muted mt-2 text-xs">Adjust the draft, then compare to see the result.</p></div><label className="text-sm font-semibold" htmlFor="scenario-search">Search course or university<input className="edu-input mt-2" id="scenario-search" value={search} maxLength={80} autoComplete="off" placeholder="e.g. Computing" onChange={e=>setSearch(e.target.value)}/></label><div className="flex flex-wrap gap-2"><button className="edu-primary" type="submit" disabled={pending||parseScore(adjusted)===null}>{pending?"Calculating…":"Compare scenario"}</button><button type="button" className="edu-secondary" disabled={pending} onClick={()=>{setScenario(null);setAdjusted(original.input.score);setSearch(original.input.interest);setTab("met");setError("");}}>Restore original</button></div></form></details>
+    {error&&<p role="alert" className="edu-error mt-4">{error}</p>}
+    <section className="mt-6" aria-labelledby="edu-results-heading"><div className="flex flex-wrap items-center justify-between gap-2"><h2 id="edu-results-heading" className="edu-heading">{tab==="met"?"Matching records to explore":tab==="below"?"Below published cutoff":"No numerical comparison"}</h2><Link href="/university/sri-lanka/shortlist" className="font-semibold underline text-sm">My shortlist</Link></div><p className="edu-muted mt-2 text-sm">Alphabetical examples, up to 12 per group. Not recommendations or verified eligibility. Use the scenario search to narrow your results.</p>
+      {(()=>{const cards=tab==="met"?active.result.examples:tab==="below"?active.result.belowExamples:active.result.unavailableExamples;return cards.length?<ul className="mt-4 grid gap-3 sm:grid-cols-2">{cards.map(c=><li className="edu-card edu-result-list-card" key={c.course+"\u0000"+c.university}><span className="edu-course-icon"><StudentIcon name="courses"/></span><h3 className="text-lg font-semibold">{c.id?<Link className="underline" href={"/university/sri-lanka/courses/"+c.id}>{c.course}</Link>:c.course}</h3><p className="edu-muted mt-1">{c.university}</p><p className={"edu-result-badge mt-3 edu-status-"+tab}>{tab==="met"?"Published cutoff met":tab==="below"?"Below published cutoff":"No numeric cutoff available"}</p><p className="edu-muted mt-2 text-xs">{c.allIslandMerit?"All-island merit flag · ":""}{c.aptitudeTest?"Aptitude/practical flag · ":""}Check official conditions.</p>{c.id&&<div className="mt-4"><SaveCourse id={c.id}/></div>}</li>)}</ul>:<p className="edu-card mt-4">No records in this group. Try another course search or score.</p>})()}
+    </section>
+    <div className="mt-5 flex flex-wrap gap-2"><button type="button" className="edu-secondary" disabled={pending} onClick={reset}>Reset</button><Link className="edu-primary" href="/university/sri-lanka/shortlist">Open my shortlist</Link></div>
+  </div>}
+  <aside className="edu-source-details mt-6"><details><summary>Check official requirements and source</summary><p className="edu-muted mt-3 text-sm">The cutoff comparison and general grade check do not establish programme eligibility. Check specific requirements before applying. Source: <a className="underline" href="https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf">official UGC 2025/2026 list</a>; attributed <a className="underline" href="https://github.com/HiranthaSandaruwan/sri-lanka-university-cutoff-marks">transcription (CC BY 4.0)</a>. Automated cross-check only; preview is not a public release.</p><Link className="edu-secondary mt-4" href="/university/sri-lanka/courses">Explore course requirements</Link></details></aside>
  </section>;
 }

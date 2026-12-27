@@ -46,6 +46,8 @@ if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
  assert.equal(result.total,result.numeric+result.nqc+result.missing);
  assert.ok(result.percentage===null||(result.percentage>=0&&result.percentage<=100));
  assert.ok(result.examples.length<=12);
+ assert.ok(result.belowExamples.length<=12&&result.unavailableExamples.length<=12);
+ for(const card of [...result.examples,...result.belowExamples,...result.unavailableExamples])assert.deepEqual(Object.keys(card).sort(),["allIslandMerit","aptitudeTest","course","id","university"]);
  assert.ok(!JSON.stringify(result).includes("districtCutoffs"));
  assert.ok(!JSON.stringify(result).includes("sourcePage"));
  assert.match(matched.headers.get("cache-control"),/no-store/);

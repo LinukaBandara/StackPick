@@ -144,7 +144,7 @@ console.log("Current-cycle scope: optional archive retained, multi-year workflow
 
 import {matchCutoffs,validateMatchInput} from "../lib/university/sri-lanka/cutoff-match.ts";
 const result=matchCutoffs(fixture,{district:"Colombo",score:"1.0001",interest:""});
-assert.deepEqual(result,{total:2,numeric:1,matched:1,nqc:1,missing:0,percentage:100,examples:[{id:"a",course:"Synthetic A",university:"Synthetic University",aptitudeTest:false,allIslandMerit:false}]});
+assert.deepEqual(result,{total:2,numeric:1,matched:1,nqc:1,missing:0,percentage:100,examples:[{id:"a",course:"Synthetic A",university:"Synthetic University",aptitudeTest:false,allIslandMerit:false}],belowExamples:[],unavailableExamples:[{id:"b",course:"Synthetic B",university:"Synthetic University",aptitudeTest:false,allIslandMerit:false}]});
 assert.equal(matchCutoffs(fixture,{district:"Colombo",score:"1.0000",interest:""}).percentage,0);
 assert.equal(matchCutoffs(fixture,{district:"Colombo",score:"1",interest:"Synthetic B"}).percentage,null);
 assert.equal(validateMatchInput({district:"Colombo",score:"1e0",interest:""},["Colombo"]),null);
@@ -176,7 +176,9 @@ for(const district of actualData.districts){
   assert.equal(actual.total,actual.numeric+actual.nqc+actual.missing);
   assert.equal(actual.percentage,numeric?Math.round(expected/numeric*1000)/10:null);
   assert.ok(actual.examples.length<=12);
-  for(const card of actual.examples)assert.deepEqual(Object.keys(card).sort(),["allIslandMerit","aptitudeTest","course","id","university"]);
+  assert.equal(actual.belowExamples.length,Math.min(12,numeric-expected));
+  assert.equal(actual.unavailableExamples.length,Math.min(12,actual.nqc+actual.missing));
+  for(const card of [...actual.examples,...actual.belowExamples,...actual.unavailableExamples])assert.deepEqual(Object.keys(card).sort(),["allIslandMerit","aptitudeTest","course","id","university"]);
  }
 }
 console.log("All 25 districts, 100 actual-data comparison scenarios, and result projection checks passed.");
