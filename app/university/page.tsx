@@ -8,7 +8,7 @@ export const metadata={
 export default function UniversityHubPage(){
  return <div className="min-h-screen">
   <section className="edu-wrap edu-hero-editorial">
-   <div className="edu-app-intro"><p className="edu-eyebrow">Your future starts here</p><h1 className="edu-display mt-6">A world of <span className="edu-accent">possibilities.</span></h1><p className="edu-muted mt-4 max-w-lg text-base leading-6">Find the degree that feels right for you. Explore universities in Sri Lanka and abroad, understand admission requirements and make your own shortlist.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/university/sri-lanka" className="edu-primary">Explore Sri Lanka <span aria-hidden="true">→</span></Link><Link href="/university/international" className="edu-secondary">Study abroad</Link></div></div>
+   <div className="edu-app-intro"><p className="edu-eyebrow">Your future starts here</p><h1 className="edu-display mt-6">A world of <span className="edu-accent">possibilities.</span></h1><p className="edu-muted mt-4 max-w-lg text-base leading-6">Find the degree that feels right for you. Explore universities in Sri Lanka and abroad, understand admission requirements and make your own shortlist.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/university/sri-lanka/find" className="edu-primary">Find my degree <span aria-hidden="true">→</span></Link><Link href="/university/international" className="edu-secondary">Study abroad</Link></div></div>
    <StudentHeroImage/>
   </section>
   <section className="edu-wrap edu-section"><h2 className="edu-heading">Where would you like to study?</h2><div className="mt-6 grid gap-5 md:grid-cols-2">

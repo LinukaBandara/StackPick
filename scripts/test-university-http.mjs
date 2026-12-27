@@ -3,7 +3,7 @@ const base = process.env.STACKPICK_TEST_URL || "http://127.0.0.1:3010";
 const routes = [
   "/", "/best", "/software", "/categories", "/comparisons", "/guides",
   "/best/invoicing-software", "/university", "/university/methodology",
-  "/university/sri-lanka", "/university/sri-lanka/courses",
+  "/university/sri-lanka", "/university/sri-lanka/courses", "/university/sri-lanka/find",
   "/university/sri-lanka/universities", "/university/sri-lanka/compare",
   "/university/sri-lanka/shortlist", "/university/sri-lanka/requirements",
   "/university/international", "/university/international/united-kingdom", "/university/international/australia", "/university/international/canada", "/university/international/united-states", "/university/international/germany", "/university/sri-lanka/z-score", "/university/sri-lanka/languages",
@@ -27,6 +27,9 @@ for(const lang of ["si","ta"]){
  const html=await (await fetch(base+"/university/sri-lanka?lang="+lang)).text();
  assert.match(html,new RegExp('<section[^>]+lang="'+lang+'"'));
 }
+const finder=await (await fetch(base+"/university/sri-lanka/find")).text();
+assert.match(finder,/Choose your A\/L stream/);
+assert.ok(!finder.includes("districtCutoffs"),"Finder must not serialize private cutoff values");
 const malformed=await (await fetch(base+"/university/sri-lanka?lang=unknown")).text();
 assert.match(malformed,/<section[^>]+lang="en"/);
 const blocked = await fetch(base + "/university/sri-lanka/cutoffs");
@@ -60,6 +63,7 @@ if(process.env.STACKPICK_TEST_CUTOFF_PREVIEW==="1"){
 }else assert.equal(matched.status,404);
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
 assert.ok(sitemap.includes("/university/methodology"));
+assert.ok(sitemap.includes("/university/sri-lanka/find"));
 assert.ok(sitemap.includes("/best/invoicing-software"));
 assert.ok(!sitemap.includes("/university/sri-lanka/shortlist"));
 assert.ok(!sitemap.includes("/university/sri-lanka/z-score"));
