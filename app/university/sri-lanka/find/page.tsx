@@ -12,5 +12,6 @@ export default function FindDegreePage(){
   <p className="edu-muted mt-3 max-w-xl">Enter your A/L results to explore degree options, check your general minimums and compare historical Z-score thresholds.</p>
   </div>
   <ResultsFinder courses={courses}/>
+  <div className="edu-journey-header mt-6"><Link className="edu-secondary" href="/university/sri-lanka/cutoff-guide">Understand UGC Z-score cutoff marks</Link></div>
  </div>;
 }
