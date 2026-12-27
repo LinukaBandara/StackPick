@@ -27,7 +27,7 @@ export default async function SriLankaUniversityPage({searchParams}:{searchParam
  return <div className="min-h-screen">
   <div className="edu-wrap edu-student-dashboard">
    <section className="edu-app-intro"><p className="edu-eyebrow">Sri Lanka · {stats.admissionAcademicYear} admissions</p><h1 className="edu-display mt-6">Your results.<br/>Your <span className="edu-accent">next chapter.</span></h1><p className="edu-muted mt-4 max-w-lg text-base leading-6">Explore your university options and plan your next step after A/Ls.</p>
-    <div className="mt-5 flex flex-wrap gap-2"><Link className="edu-primary" href="/university/sri-lanka/find">Enter my A/L results <span aria-hidden="true">→</span></Link><Link href="/university/sri-lanka#minimum-check" className="edu-secondary">Check basic eligibility</Link></div>
+    <div className="mt-5 flex flex-wrap gap-2"><Link className="edu-primary" href="/university/sri-lanka/find">Enter my A/L results <span aria-hidden="true">→</span></Link><Link href="/university/sri-lanka#minimum-check" className="edu-secondary">Check basic eligibility</Link>{preview&&<Link className="edu-secondary" href="/university/sri-lanka/cutoffs">Find my university matches (review preview)</Link>}</div>
     <p className="edu-muted mt-3 text-sm">No account needed. Your shortlist stays on this device.</p>
    </section>
    <StudentHeroImage/>
