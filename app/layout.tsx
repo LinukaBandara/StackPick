@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import SoftwareChrome from "@/components/university/SoftwareChrome";
 import Footer from "@/components/Footer";
 import BackNavigation from "@/components/BackNavigation";
 import CookieConsent from "@/components/CookieConsent";
@@ -72,10 +73,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white px-4 py-2 rounded-card border border-borderc">
           Skip to content
         </a>
-        <Header />
-        <BackNavigation />
+        <SoftwareChrome><Header /><BackNavigation /></SoftwareChrome>
         <main id="main">{children}</main>
-        <Footer />
+        <SoftwareChrome><Footer /></SoftwareChrome>
         <AffiliateClickTracker />
         <CookieConsent />
       </body>

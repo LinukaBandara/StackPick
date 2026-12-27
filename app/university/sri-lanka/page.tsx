@@ -1,155 +1,44 @@
 import Link from "next/link";
+import StudentIcon,{type StudentIconName} from "@/components/university/StudentIcon";
 import EligibilityCheck from "./EligibilityCheck";
-import { getCourseIdentityById } from "@/lib/university/sri-lanka/load-course-identities";
+import StudentHeroImage from "@/components/university/StudentHeroImage";
+import {cutoffPreviewEnabled} from "@/lib/university/sri-lanka/cutoff-preview";
+import {normalizeCheckerLanguage} from "@/lib/university/sri-lanka/checker-language";
+import {getCourseIdentityById,getCourseIdentityStats} from "@/lib/university/sri-lanka/load-course-identities";
+import {sriLankaUGCInstitutions} from "@/lib/university/sri-lanka/institutions";
 
-export const metadata = {
-  title: "Sri Lanka A/L University Admission Guide",
-  description:
-    "Understand Sri Lanka UGC minimum admission conditions, Z-scores, district rules and historical cut-offs using official source references.",
-  alternates: { canonical: "/university/sri-lanka" },
-  openGraph: {
-    title: "Sri Lanka A/L University Admission Guide | StackPick",
-    description:
-      "Understand Sri Lanka UGC minimum admission conditions, Z-scores, district rules and historical cut-offs using official source references.",
-    url: "/university/sri-lanka",
-  },
-};
+export const metadata={title:"Sri Lanka A/L University Admission & Course Finder",description:"Explore Sri Lankan university course listings, check general UGC minimum conditions, compare degrees and plan your application. Source-linked guidance for the 2025/2026 cycle.",alternates:{canonical:"/university/sri-lanka"},openGraph:{title:"Sri Lanka University Finder | StackPick",description:"Explore degree options and check general admission conditions.",url:"/university/sri-lanka"}};
+const destinations=[
+ {title:"Find a degree",text:"Discover course titles and the institutions that offer them.",href:"/university/sri-lanka/courses",action:"Browse courses",icon:"courses"},
+ {title:"Explore universities",text:"Get to know campuses and find their official websites.",href:"/university/sri-lanka/universities",action:"Browse universities",icon:"campus"},
+ {title:"Compare & shortlist",text:"Keep your favourite courses together, then compare your options.",href:"/university/sri-lanka/shortlist",action:"Open my shortlist",icon:"bookmark"},
+ {title:"2025/2026 Z-score",text:"Compare your score with the published cutoff for a programme.",href:"/university/sri-lanka/z-score",action:"Compare a score",icon:"match"},
+ {title:"Application guide",text:"Understand the process and find official admission notices.",href:"/university/sri-lanka/guide",action:"Read guide",icon:"guide"},
+ {title:"Language guidance",text:"Start in English, Sinhala or Tamil.",href:"/university/sri-lanka/languages",action:"Choose language",icon:"language"},
+] as const;
 
-type PageProps = {
-  searchParams?: Promise<{ course?: string }>;
-};
-
-export default async function SriLankaUniversityPage({ searchParams }: PageProps) {
-  const params = searchParams ? await searchParams : {};
-  const courseId = typeof params.course === "string" ? params.course : "";
-  const identity = courseId ? getCourseIdentityById(courseId) : undefined;
-  const courseContext = identity
-    ? {
-        id: identity.id,
-        courseTitle: identity.courseTitle,
-        institutionName: identity.institutionName,
-      }
-    : null;
-
-  return (
-    <div className="min-h-screen bg-white text-[#1D1D1F]">
-      <div className="mx-auto max-w-[1040px] px-5 pb-20 pt-12 sm:px-8 sm:pt-16">
-        <nav aria-label="Breadcrumb" className="mb-10 text-xs text-[#6E6E73]">
-          <Link href="/university" className="hover:text-[#001D39]">
-            University
-          </Link>
-          <span className="mx-2">/</span>
-          <span>Sri Lanka</span>
-        </nav>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6E6E73]">
-          SRI LANKA · G.C.E. ADVANCED LEVEL
-        </p>
-        <h1 className="mt-4 max-w-[800px] text-4xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-6xl">
-          Understand your university options.
-        </h1>
-        <p className="mt-5 max-w-[680px] text-lg leading-8 text-[#6E6E73]">
-          Start with the official minimum requirements. Explore the institution and course directories and
-          subject guidance. Course-level selection estimates are not yet available.
-        </p>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <EligibilityCheck courseContext={courseContext} />
-          <aside className="h-fit rounded-[24px] bg-[#F5F5F7] p-6 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
-              IMPORTANT TO KNOW
-            </p>
-            <h2 className="mt-3 text-xl font-semibold tracking-[-0.03em]">
-              A past cut-off is a guide, not a promise.
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-[#6E6E73]">
-              The UGC explains that Z-scores and course cut-offs can change with yearly student
-              performance, course demand, available places and district population. Use previous-year
-              cut-offs as context only.
-            </p>
-            <a
-              href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex text-sm font-semibold text-[#001D39] hover:underline"
-            >
-              Read the official UGC handbook ↗
-            </a>
-          </aside>
-        </div>
-        <section className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
-          <Link
-            href="/university/sri-lanka/courses"
-            className="inline-flex text-sm font-semibold text-[#001D39] hover:underline"
-          >
-            Browse course–institution directory →
-          </Link>
-          <Link
-            href="/university/sri-lanka/universities"
-            className="inline-flex text-sm font-semibold text-[#001D39] hover:underline"
-          >
-            Explore the official UGC institution directory →
-          </Link>
-          <Link
-            href="/university/sri-lanka/requirements"
-            className="inline-flex text-sm font-semibold text-[#001D39] hover:underline"
-          >
-            Explore university subject guidance →
-          </Link>
-        </section>
-        <section className="mt-16 border-t border-[#E5E5E7] pt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6E6E73]">
-            HOW ADMISSION WORKS
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">
-            Three things must be checked separately.
-          </h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {[
-              [
-                "01",
-                "Minimum eligibility",
-                "Approved subject grades, attempt limits, Common General Paper and other current UGC conditions.",
-              ],
-              [
-                "02",
-                "Course requirements",
-                "The subjects and any additional requirements for each individual course and university.",
-              ],
-              [
-                "03",
-                "Selection competitiveness",
-                "Your Z-score compared with the correct course, district and admission-year cut-off information.",
-              ],
-            ].map(([n, t, b]) => (
-              <article key={n} className="rounded-[20px] border border-[#D2D2D7] p-5">
-                <p className="text-xs font-semibold text-[#6E6E73]">{n}</p>
-                <h3 className="mt-4 text-lg font-semibold">{t}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#6E6E73]">{b}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section className="mt-14 rounded-[24px] border border-[#D2D2D7] p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold tracking-[-0.04em]">Data status</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-[#6E6E73]">
-            The current UGC 2025/2026 handbook is based on the 2025 G.C.E. A/L examination and includes
-            previous-year cut-off tables for guidance. We treat those as historical reference data, not
-            current-year selection thresholds. Each course requirement and cut-off row must be checked
-            against the relevant official document before appearing in results.
-          </p>
-          <p className="mt-4 text-sm leading-6 text-[#6E6E73]">
-            No chance percentage or Safe / Target / Reach label is shown until the underlying data and
-            method pass verification.
-          </p>
-          <a
-            href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-flex text-sm font-semibold text-[#001D39] hover:underline"
-          >
-            Open official source document ↗
-          </a>
-        </section>
-      </div>
-    </div>
-  );
+export default async function SriLankaUniversityPage({searchParams}:{searchParams?:Promise<{course?:string;lang?:string}>}){
+ const params=searchParams?await searchParams:{};
+ const identity=typeof params.course==="string"?getCourseIdentityById(params.course):undefined;
+ const courseContext=identity?{id:identity.id,courseTitle:identity.courseTitle,institutionName:identity.institutionName}:null;
+ const stats=getCourseIdentityStats();
+ const preview=cutoffPreviewEnabled(process.env);
+ return <div className="min-h-screen">
+  <div className="edu-wrap edu-student-dashboard">
+   <section className="edu-app-intro"><p className="edu-eyebrow">Sri Lanka · {stats.admissionAcademicYear} admissions</p><h1 className="edu-display mt-6">Your results.<br/>Your <span className="edu-accent">next chapter.</span></h1><p className="edu-muted mt-4 max-w-lg text-base leading-6">Explore your university options and plan your next step after A/Ls.</p>
+    <div className="mt-5 flex flex-wrap gap-2">{preview?<Link className="edu-primary" href="/university/sri-lanka/cutoffs">Find my university matches <span aria-hidden="true">→</span></Link>:<Link className="edu-primary" href="/university/sri-lanka/courses">Explore degrees <span aria-hidden="true">→</span></Link>}<Link href="/university/sri-lanka#minimum-check" className="edu-secondary">Check basic eligibility</Link></div>
+    <p className="edu-muted mt-3 text-sm">No account needed. Your shortlist stays on this device.</p>
+   </section>
+   <StudentHeroImage/>
+  <div className="edu-dashboard-stats"><div className="edu-strip"><div><strong>{stats.total}</strong><span>Course–institution listings</span></div><div><strong>{sriLankaUGCInstitutions.length}</strong><span>Institution identities</span></div><div><strong>25</strong><span>Districts in the source</span></div></div></div>
+  <section className="edu-dashboard-links"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="edu-heading">Find your starting point.</h2><p className="edu-muted mt-2">Choose what you need today.</p></div><Link className="text-sm font-semibold underline" href="/university/sri-lanka/sources">Official sources</Link></div>
+   <div className="mt-5 edu-app-actions">{destinations.map(d=><Link className="edu-feature" key={d.href} href={d.href}><span className="edu-feature-icon" aria-hidden="true"><StudentIcon name={d.icon as StudentIconName}/></span><h3 className="mt-5 text-xl font-semibold tracking-tight">{d.title}</h3><p className="edu-muted mt-2 text-sm leading-6">{d.text}</p><span className="edu-feature-action">{d.action} <StudentIcon name="arrow"/></span></Link>)}</div>
+  </section>
+  </div>
+  <section className="edu-wrap edu-section"><div className="edu-check-band grid items-start gap-6 lg:grid-cols-[1.2fr_.8fr]">
+   <EligibilityCheck courseContext={courseContext} initialLanguage={normalizeCheckerLanguage(params.lang)}/>
+   <aside className="p-3 sm:p-5"><h2 className="edu-heading">Know what your results mean.</h2><p className="edu-muted mt-4 leading-7">Admission depends on more than your Z-score. Here’s what to check before applying.</p><ol className="mt-6 grid gap-5 text-sm"><li><strong>General minimums</strong><p className="edu-muted mt-1">General UGC conditions for the specified cycle.</p></li><li><strong>Course requirements</strong><p className="edu-muted mt-1">Specific subjects, aptitude and additional conditions. Verified programme rules are still pending.</p></li><li><strong>Published cutoff comparison</strong><p className="edu-muted mt-1">Compare the relevant 2025/2026 published value, not a guarantee of future admission.</p></li></ol><a className="edu-secondary mt-6" href="https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf">Official UGC handbook</a></aside>
+  </div></section>
+  <section className="edu-wrap edu-section"><div className="edu-card"><h2 className="text-xl font-semibold">Use official information before you apply.</h2><p className="edu-muted mt-2 text-sm leading-6">Directory identities are provisional. Course-specific requirements are not fully verified. {preview?"The 2025/2026 cutoff preview is automatically cross-checked against its linked source.":"The bulk cutoff explorer awaits publication approval."} Published cutoffs are not admission guarantees.</p><Link href="/university/methodology" className="inline-block font-semibold underline mt-4 text-sm">How we verify information</Link></div></section>
+ </div>;
 }

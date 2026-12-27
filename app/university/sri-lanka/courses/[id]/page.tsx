@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SaveCourse from "@/components/university/SaveCourse";
 import { notFound } from "next/navigation";
 import {
   getCourseIdentities,
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: `${course.courseTitle} · ${course.institutionName}`,
     description: `Identity listing for ${course.courseTitle} at ${course.institutionName} (${course.admissionAcademicYear}). Programme fields shown only when verified against official sources.`,
     alternates: { canonical: `/university/sri-lanka/courses/${course.id}` },
-    robots: { index: true, follow: true },
+    robots: { index: Boolean(getProgrammeFieldsByCourseId(id)), follow: true },
   };
 }
 
@@ -55,7 +56,7 @@ export default async function CourseIdentityDetailPage({ params }: PageProps) {
   ];
 
   return (
-    <main className="min-h-screen bg-white text-[#1D1D1F]">
+    <div className="min-h-screen bg-white text-[#1D1D1F]">
       <div className="mx-auto max-w-[1040px] px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
         <nav aria-label="Breadcrumb" className="mb-8 text-xs text-[#6E6E73]">
           <Link href="/university" className="hover:text-[#001D39]">University</Link>
@@ -152,6 +153,8 @@ export default async function CourseIdentityDetailPage({ params }: PageProps) {
           </p>
           <p className="mt-2 text-xs leading-5 text-[#86868B]">{COURSE_IDENTITY_STATUS_LABEL}</p>
           <div className="mt-5 flex flex-wrap gap-3">
+            <SaveCourse id={course.id}/>
+            <Link href="/university/sri-lanka/shortlist" className="edu-secondary">Compare degrees</Link>
             <Link href={checkerHref} className="inline-flex rounded-full bg-[#001D39] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#00305a]">
               Check basic minimum conditions
             </Link>
@@ -191,6 +194,6 @@ export default async function CourseIdentityDetailPage({ params }: PageProps) {
           </ul>
         </section>
       </div>
-    </main>
+    </div>
   );
 }

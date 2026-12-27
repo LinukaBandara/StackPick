@@ -165,3 +165,22 @@ const missingSubjectAllocation = validateCourseRuleReviewDraft({
 });
 assert.ok(missingSubjectAllocation.blockers.some((blocker) => blocker.includes("reused across requirement groups")));
 console.log("A/L alternative-branch and subject-allocation semantics tests passed.");
+
+import {evaluateReviewedRule} from "../lib/university/sri-lanka/reviewed-rule-engine.ts";
+const student={admissionYear:"2025/2026",al:[{subject:"Physics",grade:"A"},{subject:"Chemistry",grade:"B"},{subject:"Mathematics",grade:"S"}],ol:{English:"C"},generalMinimum:"pass",aptitude:"unknown"};
+assert.equal(evaluateReviewedRule(student,validSyntheticDraft).outcome,"meets_requirements");
+assert.equal(evaluateReviewedRule(student,{...validSyntheticDraft,rightsReview:{status:"pending"}}).outcome,"not_yet_supported");
+assert.equal(evaluateReviewedRule({...student,admissionYear:"2024/2025"},validSyntheticDraft).outcome,"not_yet_supported");
+const reuseRule={...validSyntheticDraft,alRequirements:{status:"reviewed",alternatives:[{label:"Two required groups",groups:[{subjects:["Physics"],count:1,minimumGrade:"S"},{subjects:["Physics"],count:1,minimumGrade:"S"}],distinctSubjectsAcrossGroups:true}]}};
+assert.equal(evaluateReviewedRule(student,reuseRule).outcome,"does_not_meet");
+assert.equal(evaluateReviewedRule(student,{...reuseRule,alRequirements:{status:"reviewed",alternatives:[{...reuseRule.alRequirements.alternatives[0],distinctSubjectsAcrossGroups:false}]}}).outcome,"meets_requirements");
+const alternativeRule={...reuseRule,alRequirements:{status:"reviewed",alternatives:[...reuseRule.alRequirements.alternatives,validSyntheticDraft.alRequirements.alternatives[0]]}};
+assert.equal(evaluateReviewedRule(student,alternativeRule).outcome,"meets_requirements");
+const extra={...validSyntheticDraft,olRequirements:{status:"reviewed",requirements:[{subject:"English",minimumGrade:"C"}]},aptitudeRequirement:{status:"reviewed",requirement:"required"}};
+assert.equal(evaluateReviewedRule(student,extra).outcome,"more_information_needed");
+assert.equal(evaluateReviewedRule({...student,aptitude:"pass"},extra).outcome,"meets_requirements");
+assert.equal(evaluateReviewedRule({...student,aptitude:"pass",ol:{English:"S"}},extra).outcome,"does_not_meet");
+assert.equal(evaluateReviewedRule({...student,al:[{subject:"Physics",grade:"unknown"},...student.al.slice(1)]},validSyntheticDraft).outcome,"more_information_needed");
+assert.equal(evaluateReviewedRule(student,{...validSyntheticDraft,exceptions:{status:"reviewed",items:["Synthetic exception"]}}).outcome,"more_information_needed");
+assert.equal(evaluateReviewedRule({...student,al:[student.al[0],student.al[0],student.al[1]]},validSyntheticDraft).outcome,"more_information_needed");
+console.log("Reviewed-rule adapter: OR/AND, distinct allocation, O/L, aptitude, exceptions, unknowns and publication gates passed.");

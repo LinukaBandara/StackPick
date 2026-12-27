@@ -63,3 +63,6 @@ These checks corroborate the transcription. They are **not** a completed StackPi
 - `docs/university/sri-lanka-cutoff-review-workflow.md`
 - `docs/university-ugc-permission-request.md`
 - `docs/sarungal-research-reference.md` (feature reference only — do not copy data)
+
+## Practical preview workflow update — 2026-12-26
+The owner requested simplified verification for preview functionality. The previously listed two-human independent cell review is now a recommended extra quality check rather than a precondition for the **explicit local review preview** of the existing attributed 2025/2026 source transcription. Automatic source reconciliation (6,500 matches, zero mismatches) is recorded, with the absence of human cell sign-off clearly disclosed. The production route remains disabled by default; the local developer flag is not a publication authorization. The publication basis field above remains pending for production. Other historical raw data and handbook-derived rules remain gated. See [2025/26 cutoff preview](2025-26-cutoff-preview.md).
